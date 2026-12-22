@@ -408,6 +408,7 @@ function updateMeta(){
   els.prev.disabled = state.deck.length < 2;
   els.next.disabled = state.deck.length < 2;
   els.under.hidden = state.deck.length < 2;
+  els.posBtn.disabled = !state.deck.length;
 }
 
 function resetFlipInstant(){
@@ -647,6 +648,16 @@ function cardSnippet(card){
   const text = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
   return text.length > 72 ? text.slice(0, 72) + '…' : text;
 }
+function jumpToCard(i){
+  if (state.busy || i < 0 || i >= state.deck.length) return false;
+  const moved = i !== state.idx;
+  state.flipped = false;
+  if (moved) state.idx = i;
+  render(true);
+  if (moved) Anim.enter(els.swipe);
+  closePosMenu(true);
+  return true;
+}
 function populatePosMenu(){
   els.posList.innerHTML = '';
   let lastChapter = null;
@@ -667,6 +678,7 @@ function populatePosMenu(){
     li.tabIndex = -1;
     li.textContent = '#' + (i + 1) + ' · ' + cardSnippet(card);
     li.setAttribute('aria-selected', i === state.idx ? 'true' : 'false');
+    li.addEventListener('click', function(){ jumpToCard(Number(li.dataset.idx)); });
     els.posList.appendChild(li);
   });
 }
@@ -709,6 +721,11 @@ els.posWrap.addEventListener('keydown', function(e){
   if (e.key === 'ArrowUp'){ e.preventDefault(); focusPosOption(posIndex - 1); return; }
   if (e.key === 'Home'){ e.preventDefault(); focusPosOption(0); return; }
   if (e.key === 'End'){ e.preventDefault(); focusPosOption(posOptions().length - 1); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('pos-option')){
+    e.preventDefault();
+    jumpToCard(Number(e.target.dataset.idx));
+    return;
+  }
 });
 document.addEventListener('click', function(e){
   if (!els.posWrap.contains(e.target)) closePosMenu(false);
@@ -754,6 +771,7 @@ function activate(id){
     state.loading = false;
     els.subjectBtn.removeAttribute('aria-busy');
     closeMenu(false);
+    closePosMenu(false);
   });
 }
 
@@ -766,7 +784,7 @@ els.mark.addEventListener('click', toggleKnown);
 
 document.addEventListener('keydown', function(e){
   const t = e.target;
-  if (t && (t.tagName === 'BUTTON' || t.tagName === 'SELECT' || t.classList.contains('subject-option'))) return;
+  if (t && (t.tagName === 'BUTTON' || t.tagName === 'SELECT' || t.classList.contains('subject-option') || t.classList.contains('pos-option'))) return;
   if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); doFlip(); }
   else if (e.key === 'ArrowRight'){ e.preventDefault(); animateNav(1); }
   else if (e.key === 'ArrowLeft'){ e.preventDefault(); animateNav(-1); }
