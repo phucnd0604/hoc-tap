@@ -356,8 +356,7 @@ const SUBJECT_DATA = window.SUBJECT_DATA;
 const SUBJECTS = Array.isArray(window.SUBJECTS) ? window.SUBJECTS : [];
 const loaders = {};
 
-const state = { id: null, deck: [], idx: 0, known: {}, flipped: false, busy: false, drag: null, loading: false, short: false, shortForId: null };
-const SHORT_SUBJECT = 'luat-ck-rut-gon';
+const state = { id: null, subjectId: null, deck: [], idx: 0, known: {}, flipped: false, busy: false, drag: null, loading: false, short: false };
 
 const $ = function(id){ return document.getElementById(id); };
 const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back'), under:$('under'),
@@ -376,15 +375,26 @@ function loadKnown(id){ try { return JSON.parse(localStorage.getItem(progressKey
 function saveKnown(){ try { localStorage.setItem(progressKey(state.id), JSON.stringify(state.known)); } catch(e){} }
 function countKnown(){ return state.deck.filter(function(d){ return state.known[d.id]; }).length; }
 
-// Chế độ ngắn: chỉ môn rút gọn; lựa chọn nhớ theo môn (mặc định bật ở môn rút gọn).
-function shortEligible(){ return state.id === SHORT_SUBJECT; }
-function loadShort(id){
-  try { const v = localStorage.getItem('fc:' + id + ':shortmode:v1'); if (v !== null) return v === '1'; } catch(e){}
-  return id === SHORT_SUBJECT;
+// Chế độ Dài/Ngắn: nút luôn hiện; Ngắn dùng deck rút gọn (short.id), Dài dùng deck gốc.
+function subjectMetaById(id){ return SUBJECTS.filter(function(s){ return s.id === id; })[0] || null; }
+function activeSubject(){ return subjectMetaById(state.subjectId) || subjectMetaById(state.id) || SUBJECTS[0] || null; }
+function shortEligible(){ const s = activeSubject(); return !!(s && s.short); }
+function modeStorageKey(id){ return 'fc:' + id + ':shortmode:v1'; }
+function loadShortFor(subject){
+  if (!subject || !subject.short) return false;
+  try {
+    const v = localStorage.getItem(modeStorageKey(subject.id));
+    if (v !== null) return v === '1';
+    const legacy = localStorage.getItem(modeStorageKey(subject.short.id));
+    if (legacy !== null) return legacy === '1';
+    if (localStorage.getItem('fc:last-subject') === subject.short.id) return true;
+  } catch(e){}
+  return false;
 }
-function saveShort(){ try { localStorage.setItem('fc:' + state.id + ':shortmode:v1', state.short ? '1' : '0'); } catch(e){} }
-function syncShortForSubject(){
-  if (state.shortForId !== state.id){ state.short = loadShort(state.id); state.shortForId = state.id; }
+function saveShort(){
+  const subject = activeSubject();
+  if (!subject) return;
+  try { localStorage.setItem(modeStorageKey(subject.id), state.short ? '1' : '0'); } catch(e){}
 }
 function shortOn(){ return shortEligible() && state.short; }
 function applyModeUI(){
@@ -392,19 +402,58 @@ function applyModeUI(){
   const on = eligible && state.short;
   els.modeWrap.hidden = !eligible;
   els.modeToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-  els.modeToggle.setAttribute('aria-label', on ? 'Chuyển sang chế độ đầy đủ' : 'Chuyển sang chế độ ngắn');
-  els.modeToggle.title = on ? 'Đang ở chế độ ngắn — bấm để chuyển sang đầy đủ' : 'Đang ở chế độ đầy đủ — bấm để chuyển sang ngắn';
-  els.modeLabel.textContent = on ? 'Ngắn' : 'Đầy đủ';
-  els.modeToggle.disabled = !current();
+  els.modeToggle.setAttribute('aria-label', on ? 'Chuyển sang chế độ dài' : 'Chuyển sang chế độ ngắn');
+  els.modeToggle.title = on ? 'Đang ở chế độ ngắn — bấm để chuyển sang dài' : 'Đang ở chế độ dài — bấm để chuyển sang ngắn';
+  els.modeLabel.textContent = on ? 'Ngắn' : 'Dài';
+  els.modeToggle.disabled = !current() || state.loading;
   els.flipWrap.hidden = on;
   els.hint.textContent = on ? 'Kéo để chuyển thẻ · câu hỏi và đáp án cùng hiển thị' : 'Kéo để chuyển thẻ · chạm để lật';
 }
+function deckMetaFor(subject, short){
+  if (short && subject.short) return { id: subject.short.id, src: subject.short.src };
+  return { id: subject.id, src: subject.src };
+}
+function loadDeck(meta, resetIdx){
+  const subject = activeSubject();
+  state.loading = true;
+  els.modeToggle.disabled = true;
+  if (els.subjectBtn) els.subjectBtn.setAttribute('aria-busy', 'true');
+  loadSubjectScript(meta).then(function(deck){
+    state.id = meta.id;
+    state.deck = deck || [];
+    if (resetIdx) state.idx = 0;
+    if (state.idx >= state.deck.length) state.idx = 0;
+    state.flipped = false;
+    state.known = loadKnown(meta.id);
+    render(true);
+  }).then(function(){
+    if (subject) { try { localStorage.setItem('fc:last-subject', subject.id); } catch(e){} }
+    syncSubjectUI();
+  }).catch(function(err){
+    state.id = meta.id;
+    state.deck = [];
+    state.known = {};
+    render(true);
+    els.front.innerHTML = '<p class="q">' + (err && err.message ? err.message : 'Lỗi tải dữ liệu') + '</p>';
+    els.back.innerHTML = '';
+    syncSubjectUI();
+  }).then(function(){
+    state.loading = false;
+    els.modeToggle.disabled = !current();
+    if (els.subjectBtn) els.subjectBtn.removeAttribute('aria-busy');
+    closeMenu(false);
+    closePosMenu(false);
+    els.posList.innerHTML = '';
+    els.posList.setAttribute('aria-hidden', 'true');
+    posIndex = 0;
+  });
+}
 function toggleShort(){
-  if (!shortEligible() || !current()) return;
+  const subject = activeSubject();
+  if (!subject || !subject.short || !current() || state.loading) return;
   state.short = !state.short;
-  state.flipped = false;
   saveShort();
-  render(true);
+  loadDeck(deckMetaFor(subject, state.short), false);
 }
 
 function updateMeta(){
@@ -430,7 +479,6 @@ function resetFlipInstant(){
 }
 
 function render(resetFlip){
-  syncShortForSubject();
   const c = current();
   const on = shortOn();
   els.front.innerHTML = c ? (on ? c.front + '<div class="short-a">' + c.back + '</div>' : c.front) : '<p class="q">Chưa có thẻ trong môn này.</p>';
@@ -569,10 +617,10 @@ function menuOpen(){ return els.subjectWrap.classList.contains('open'); }
 function menuOptions(){ return Array.prototype.slice.call(els.subjectList.querySelectorAll('.subject-option')); }
 
 function syncSubjectUI(){
-  const meta = SUBJECTS.filter(function(s){ return s.id === state.id; })[0];
+  const meta = activeSubject();
   els.subjectName.textContent = meta ? meta.name : 'Chọn môn';
   menuOptions().forEach(function(o){
-    o.setAttribute('aria-selected', o.dataset.id === state.id ? 'true' : 'false');
+    o.setAttribute('aria-selected', o.dataset.id === (meta ? meta.id : null) ? 'true' : 'false');
   });
 }
 
@@ -601,7 +649,7 @@ function openMenu(){
   const opts = menuOptions();
   if (!opts.length) return;
   let i = -1;
-  opts.forEach(function(o, k){ if (o.dataset.id === state.id) i = k; });
+  opts.forEach(function(o, k){ if (o.dataset.id === state.subjectId) i = k; });
   focusOption(i < 0 ? 0 : i);
 }
 
@@ -760,36 +808,12 @@ function loadSubjectScript(meta){
 }
 
 function activate(id){
-  const meta = SUBJECTS.filter(function(s){ return s.id === id; })[0];
+  const meta = subjectMetaById(id);
   if (!meta || state.loading) return;
-  state.loading = true;
-  els.subjectBtn.setAttribute('aria-busy', 'true');
-  loadSubjectScript(meta).then(function(deck){
-    state.id = id;
-    state.deck = deck || [];
-    state.idx = 0;
-    state.flipped = false;
-    state.known = loadKnown(id);
-    try { localStorage.setItem('fc:last-subject', id); } catch(e){}
-    render(true);
-    syncSubjectUI();
-  }).catch(function(err){
-    state.id = id;
-    state.deck = [];
-    state.known = {};
-    render(true);
-    els.front.innerHTML = '<p class="q">' + (err && err.message ? err.message : 'Lỗi tải dữ liệu') + '</p>';
-    els.back.innerHTML = '';
-    syncSubjectUI();
-  }).then(function(){
-    state.loading = false;
-    els.subjectBtn.removeAttribute('aria-busy');
-    closeMenu(false);
-    closePosMenu(false);
-    els.posList.innerHTML = '';
-    els.posList.setAttribute('aria-hidden', 'true');
-    posIndex = 0;
-  });
+  state.subjectId = meta.id;
+  state.short = loadShortFor(meta);
+  state.idx = 0;
+  return loadDeck(deckMetaFor(meta, state.short), true);
 }
 
 // ===== NÚT + BÀN PHÍM =====
@@ -812,7 +836,7 @@ document.addEventListener('keydown', function(e){
 populateMenu();
 var lastSubject = null;
 try { lastSubject = localStorage.getItem('fc:last-subject'); } catch(e){}
-var initial = SUBJECTS.filter(function(s){ return s.id === lastSubject; })[0] || SUBJECTS[0];
+var initial = SUBJECTS.filter(function(s){ return s.id === lastSubject || (s.short && s.short.id === lastSubject); })[0] || SUBJECTS[0];
 if (initial){ activate(initial.id); }
 else { render(true); }
 window.addEventListener('load', function(){

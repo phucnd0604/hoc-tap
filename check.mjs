@@ -197,6 +197,21 @@ async function pageSuite() {
 
     const meta = (typeof SUBJECTS !== 'undefined' ? SUBJECTS : []).filter((s) => s.id === state.id)[0];
     ok('subject name shown', !!meta && document.getElementById('subjectName').textContent === meta.name);
+    const subjectNames = (typeof SUBJECTS !== 'undefined' ? SUBJECTS : []).map(function(s){ return s.name; });
+    ok('subject registry has single option Luật Chứng khoán & TTCK',
+      Array.isArray(SUBJECTS) && SUBJECTS.length === 1 && subjectNames[0] === 'Luật Chứng khoán & TTCK' &&
+      !!SUBJECTS[0].short && SUBJECTS[0].short.id === 'luat-ck-rut-gon' && SUBJECTS[0].short.src === 'LUT/cards-rut-gon.js',
+      'subjects=' + JSON.stringify(subjectNames));
+    const modeBtnInit = document.getElementById('modeToggle');
+    const modeWrapInit = document.getElementById('modeWrap');
+    const modeLabelInit = document.getElementById('modeLabel');
+    ok('mode toggle always visible and defaults to Dài',
+      !!modeBtnInit && !!modeWrapInit && modeWrapInit.hidden === false &&
+      modeBtnInit.getAttribute('aria-pressed') === 'false' &&
+      !!modeLabelInit && modeLabelInit.textContent.trim() === 'Dài' &&
+      state.id === 'luat-ck' && state.short === false &&
+      document.getElementById('flipWrap').hidden === false,
+      'visible=' + (modeWrapInit ? !modeWrapInit.hidden : 'missing') + ' pressed=' + (modeBtnInit ? modeBtnInit.getAttribute('aria-pressed') : 'missing') + ' label=' + (modeLabelInit ? modeLabelInit.textContent.trim() : 'missing') + ' id=' + state.id + ' short=' + state.short);
 
     const card = document.getElementById('card');
     document.getElementById('flip').click();
@@ -265,6 +280,10 @@ async function pageSuite() {
     btn.click();
     await wait(250);
     ok('dropdown opens', wrap.classList.contains('open') && btn.getAttribute('aria-expanded') === 'true');
+    ok('subject dropdown renders only one option',
+      document.querySelectorAll('.subject-option').length === 1 &&
+      document.querySelector('.subject-option').textContent === 'Luật Chứng khoán & TTCK',
+      'opts=' + Array.prototype.slice.call(document.querySelectorAll('.subject-option')).map(function(o){ return o.textContent; }).join('|'));
     const focused = document.activeElement;
     ok('dropdown focuses option', !!focused && focused.classList.contains('subject-option'));
     if (focused && focused.classList.contains('subject-option')) focused.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -346,6 +365,13 @@ async function pageSuite() {
     const openPicker = function(){ const b = document.getElementById('posBtn'); const w = document.getElementById('posWrap'); if (b && w && !w.classList.contains('open')) b.click(); };
     const closePicker = function(){ const b = document.getElementById('posBtn'); const w = document.getElementById('posWrap'); if (b && w && w.classList.contains('open')) b.click(); };
     const waitIdle = async function(){ for (let i = 0; i < 60 && state.busy; i++) await wait(100); await wait(100); };
+    const toggleModeAndWait = async function(){
+      const b = document.getElementById('modeToggle'); if (!b) return;
+      b.click();
+      for (let i = 0; i < 60 && state.loading; i++) await wait(50);
+      await wait(150);
+      await waitIdle();
+    };
     const fireKeyOn = function(el, key){ if (el) el.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true })); };
     const pickOpt = function(idx){ const o = document.querySelector('.pos-option[data-idx="' + idx + '"]'); if (o) o.click(); return o; };
 
@@ -451,58 +477,36 @@ async function pageSuite() {
     state.known = loadKnown(state.id);
     state.idx = 0; state.flipped = false; render(true); await waitIdle();
 
-    // short mode: chọn thẻ vẫn giữ short mode, tắt short mode thì lật bình thường
-    const prevShortState = { id: state.id, idx: state.idx, flipped: state.flipped, short: state.short, shortForId: state.shortForId, shortStorage: localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') };
-    state.id = 'luat-ck-rut-gon';
-    state.idx = 0;
-    state.flipped = false;
-    render(true);
-    await wait(120);
+    // đổi Dài/Ngắn: picker giữ mode; đổi mode đổi deck + giữ nguyên số thẻ
+    const modeStorageBefore = localStorage.getItem('fc:luat-ck:shortmode:v1');
+    await toggleModeAndWait();
     const modeBtnEl = document.getElementById('modeToggle');
-    const shortOnNow = modeBtnEl.getAttribute('aria-pressed') === 'true' && state.short === true;
-    openPicker();
-    await wait(150);
-    pickOpt(10);
-    await wait(150);
+    const shortOnNow = modeBtnEl.getAttribute('aria-pressed') === 'true' && state.short === true && state.id === 'luat-ck-rut-gon';
+    state.idx = 0; state.flipped = false; render(true); await wait(80);
+    openPicker(); await wait(150); pickOpt(10); await wait(150);
     const shortFront = document.getElementById('front');
     const shortAns = shortFront.querySelector('.short-a');
-    const ansTxt = document.createElement('div');
-    ansTxt.innerHTML = state.deck[10].back;
+    const ansTxt = document.createElement('div'); ansTxt.innerHTML = state.deck[10].back;
     const shortJumpOk = state.idx === 10 && document.getElementById('pos').textContent === 'Thẻ 11/205' && !!shortAns &&
       shortAns.textContent.includes(ansTxt.textContent.trim().slice(0, 30)) && document.getElementById('flipWrap').hidden === true && state.short === true;
     closePicker();
-    modeBtnEl.click();
-    await wait(150);
-    document.getElementById('flip').click();
-    await wait(150);
-    const flippedBeforeJump = card.classList.contains('flipped');
-    openPicker();
-    await wait(150);
-    pickOpt(20);
-    await wait(150);
-    const front20 = document.getElementById('front');
-    const back20 = document.getElementById('back');
-    const f20 = document.createElement('div'); f20.innerHTML = state.deck[20].front;
-    const b20 = document.createElement('div'); b20.innerHTML = state.deck[20].back;
-    const normalJumpOk = flippedBeforeJump && state.idx === 20 && !card.classList.contains('flipped') && !state.flipped &&
-      document.getElementById('flipWrap').hidden === false && document.getElementById('pos').textContent === 'Thẻ 21/205' &&
-      front20.textContent.includes(f20.textContent.trim().slice(0, 30)) && back20.textContent.includes(b20.textContent.trim().slice(0, 30));
-    closePicker();
-    document.getElementById('flip').click();
-    await wait(150);
+    await toggleModeAndWait();
+    const front10 = document.getElementById('front');
+    const back10 = document.getElementById('back');
+    const f10 = document.createElement('div'); f10.innerHTML = state.deck[10].front;
+    const b10 = document.createElement('div'); b10.innerHTML = state.deck[10].back;
+    const idxPreserved = state.idx === 10 && state.id === 'luat-ck' && document.getElementById('pos').textContent === 'Thẻ 11/205';
+    const normalOk = document.getElementById('flipWrap').hidden === false && state.short === false &&
+      !front10.querySelector('.short-a') && front10.textContent.includes(f10.textContent.trim().slice(0, 30)) &&
+      back10.textContent.includes(b10.textContent.trim().slice(0, 30));
+    document.getElementById('flip').click(); await wait(150);
     const canFlipAgain = card.classList.contains('flipped') && state.flipped === true;
+    document.getElementById('flip').click(); await wait(150);
+    if (modeStorageBefore === null) localStorage.removeItem('fc:luat-ck:shortmode:v1'); else localStorage.setItem('fc:luat-ck:shortmode:v1', modeStorageBefore);
+    state.idx = 0; state.flipped = false; render(true); await waitIdle();
     ok('card picker works in short mode',
-      shortOnNow && shortJumpOk && normalJumpOk && canFlipAgain,
-      'shortOn=' + shortOnNow + ' shortJump=' + shortJumpOk + ' idx=' + state.idx + ' normalJump=' + normalJumpOk + ' flipAgain=' + canFlipAgain);
-    closePicker();
-    if (prevShortState.shortStorage === null) localStorage.removeItem('fc:luat-ck-rut-gon:shortmode:v1'); else localStorage.setItem('fc:luat-ck-rut-gon:shortmode:v1', prevShortState.shortStorage);
-    state.id = prevShortState.id;
-    state.idx = prevShortState.idx;
-    state.flipped = false;
-    state.short = prevShortState.short;
-    state.shortForId = prevShortState.shortForId;
-    render(true);
-    await waitIdle();
+      shortOnNow && shortJumpOk && idxPreserved && normalOk && canFlipAgain,
+      'shortOn=' + shortOnNow + ' shortJump=' + shortJumpOk + ' idx=' + state.idx + ' idxPreserved=' + idxPreserved + ' normalOk=' + normalOk + ' flipAgain=' + canFlipAgain);
 
     // deck rỗng thì disable nút; đổi môn thì đóng picker
     const savedDeckF = state.deck;
@@ -564,48 +568,72 @@ async function pageSuite() {
     closePicker();
     state.idx = 0; state.flipped = false; render(true); await waitIdle();
 
-    // short mode (môn luat-ck-rut-gon): câu hỏi + đáp án trên mặt trước, không lật
+    // mode Dài/Ngắn: nút luôn hiện; mặc định Dài, Ngắn load deck rút gọn + đáp án trên mặt trước, không lật
     const modeBtn = document.getElementById('modeToggle');
     const modeWrap = document.getElementById('modeWrap');
     ok('short mode toggle exists', !!modeBtn && !!modeWrap);
     if (modeBtn) {
-      const prevSubjectId = state.id;
-      state.id = 'luat-ck-rut-gon';
-      state.idx = 0;
-      state.flipped = false;
-      render(true);
-      await wait(80);
-      ok('short mode offered on rut-gon subject', !!modeWrap && !modeWrap.hidden, modeWrap ? String(modeWrap.hidden) : 'no wrap');
-      ok('short mode on by default for rut-gon', modeBtn.getAttribute('aria-pressed') === 'true');
       const modeLabel = document.getElementById('modeLabel');
       const icoOn = modeBtn.querySelector('.mode-ico-on');
       const icoOff = modeBtn.querySelector('.mode-ico-off');
-      const modeStyleOn = getComputedStyle(modeBtn);
-      const labelStyleOn = modeLabel ? getComputedStyle(modeLabel) : null;
-      const modeBgOn = modeStyleOn.backgroundColor;
-      const modeColorOn = modeStyleOn.color;
-      const labelColorOn = labelStyleOn ? labelStyleOn.color : '';
-      const labelWeightOn = labelStyleOn ? labelStyleOn.fontWeight : '';
-      const modeTextOn = modeLabel ? modeLabel.textContent.trim() : '';
-      const modeAriaOn = modeBtn.getAttribute('aria-label');
-      const modeTitleOn = modeBtn.title;
+      const originalShort = state.short;
+      const storageBefore = localStorage.getItem('fc:luat-ck:shortmode:v1');
+      const progressDaiBefore = localStorage.getItem('fc:luat-ck:progress:v1');
+      const progressNganBefore = localStorage.getItem('fc:luat-ck-rut-gon:progress:v1');
+      if (state.short) await toggleModeAndWait();
+      state.idx = 0; state.flipped = false; render(true); await wait(80);
+      const modeStyleDai = getComputedStyle(modeBtn);
+      const labelStyleDai = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgDai = modeStyleDai.backgroundColor;
+      const modeColorDai = modeStyleDai.color;
+      const labelColorDai = labelStyleDai ? labelStyleDai.color : '';
+      const labelWeightDai = labelStyleDai ? labelStyleDai.fontWeight : '';
+      const modeTextDai = modeLabel ? modeLabel.textContent.trim() : '';
+      const modeAriaDai = modeBtn.getAttribute('aria-label');
+      const modeTitleDai = modeBtn.title;
+      ok('mode toggle always shown on main subject (Dài state)',
+        !modeWrap.hidden && modeBtn.getAttribute('aria-pressed') === 'false' && modeTextDai === 'Dài' &&
+        state.id === 'luat-ck' && state.short === false &&
+        !!icoOn && !!icoOff && getComputedStyle(icoOn).display === 'none' && getComputedStyle(icoOff).display !== 'none' &&
+        document.getElementById('flipWrap').hidden === false && document.getElementById('front').querySelector('.short-a') === null,
+        'hidden=' + modeWrap.hidden + ' pressed=' + modeBtn.getAttribute('aria-pressed') + ' label=' + modeTextDai + ' id=' + state.id + ' short=' + state.short);
       ok('mode toggle is a 2-state button, not a dropdown',
         modeBtn.tagName === 'BUTTON' && !modeBtn.hasAttribute('aria-haspopup') && !modeBtn.hasAttribute('aria-controls') && modeBtn.getAttribute('role') === null,
         'tag=' + modeBtn.tagName + ' haspopup=' + modeBtn.hasAttribute('aria-haspopup') + ' controls=' + modeBtn.hasAttribute('aria-controls'));
+      const firstDaiId = state.deck[0] ? state.deck[0].id : null;
+      localStorage.setItem('fc:luat-ck:progress:v1', JSON.stringify(firstDaiId ? { [firstDaiId]: true } : {}));
+      localStorage.setItem('fc:luat-ck-rut-gon:progress:v1', '{}');
+      state.known = loadKnown('luat-ck'); render(true); await wait(80);
+      await toggleModeAndWait();
+      const modeStyleNgan = getComputedStyle(modeBtn);
+      const labelStyleNgan = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgNgan = modeStyleNgan.backgroundColor;
+      const modeColorNgan = modeStyleNgan.color;
+      const labelColorNgan = labelStyleNgan ? labelStyleNgan.color : '';
+      const labelWeightNgan = labelStyleNgan ? labelStyleNgan.fontWeight : '';
+      const modeTextNgan = modeLabel ? modeLabel.textContent.trim() : '';
+      const modeAriaNgan = modeBtn.getAttribute('aria-label');
+      const modeTitleNgan = modeBtn.title;
       ok('mode toggle on state: Ngắn label, compact icon, solid accent',
-        modeTextOn === 'Ngắn' && !!icoOn && !!icoOff &&
+        modeTextNgan === 'Ngắn' && !!icoOn && !!icoOff &&
         getComputedStyle(icoOn).display !== 'none' && getComputedStyle(icoOff).display === 'none' &&
-        modeBgOn === 'rgb(31, 93, 80)' && modeColorOn === 'rgb(255, 253, 247)' &&
-        labelColorOn === 'rgb(23, 70, 60)' && parseInt(labelWeightOn, 10) >= 700,
-        'label=' + modeTextOn + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing') + ' bg=' + modeBgOn + ' color=' + modeColorOn + ' labelColor=' + labelColorOn + ' weight=' + labelWeightOn);
+        modeBgNgan === 'rgb(31, 93, 80)' && modeColorNgan === 'rgb(255, 253, 247)' &&
+        labelColorNgan === 'rgb(23, 70, 60)' && parseInt(labelWeightNgan, 10) >= 700,
+        'label=' + modeTextNgan + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing') + ' bg=' + modeBgNgan + ' color=' + modeColorNgan + ' labelColor=' + labelColorNgan + ' weight=' + labelWeightNgan);
+      ok('mode toggle Ngắn loads rút gọn deck and keeps progress separate',
+        modeBtn.getAttribute('aria-pressed') === 'true' && state.id === 'luat-ck-rut-gon' && state.short === true &&
+        document.getElementById('flipWrap').hidden === true &&
+        localStorage.getItem('fc:luat-ck:shortmode:v1') === '1' &&
+        document.getElementById('knownCount').textContent === 'Đã thuộc 0/205' &&
+        !!state.deck[0] && String(state.deck[0].id).startsWith('rg-'),
+        'pressed=' + modeBtn.getAttribute('aria-pressed') + ' id=' + state.id + ' short=' + state.short + ' known=' + document.getElementById('knownCount').textContent + ' firstId=' + (state.deck[0] ? state.deck[0].id : null));
       const cShort = current();
       const aTxt = document.createElement('div'); aTxt.innerHTML = cShort.back;
       const frontEl = document.getElementById('front');
       const shortA = frontEl.querySelector('.short-a');
       ok('short mode shows answer on front', !!shortA && shortA.textContent.trim().length > 0 && frontEl.textContent.includes(aTxt.textContent.trim().slice(0, 40)));
       ok('short mode hides flip button', document.getElementById('flipWrap').hidden === true);
-      document.getElementById('flip').click();
-      await wait(80);
+      document.getElementById('flip').click(); await wait(80);
       ok('short mode: flip button does not flip', !card.classList.contains('flipped') && !state.flipped);
       pe(swipe, 'pointerdown', cx, cy); pe(swipe, 'pointerup', cx, cy);
       await wait(80);
@@ -617,39 +645,42 @@ async function pageSuite() {
       document.getElementById('next').click();
       for (let i = 0; i < 40 && state.busy; i++) await wait(100);
       await wait(100);
-      ok('short mode persists across cards', state.idx !== idxBefore && !!frontEl.querySelector('.short-a') && modeBtn.getAttribute('aria-pressed') === 'true', 'idx=' + state.idx);
-      modeBtn.click();
-      await wait(80);
-      ok('toggle off: normal mode restores flip', !frontEl.querySelector('.short-a') && document.getElementById('flipWrap').hidden === false && modeBtn.getAttribute('aria-pressed') === 'false');
+      ok('short mode persists across cards', state.idx !== idxBefore && !!frontEl.querySelector('.short-a') && modeBtn.getAttribute('aria-pressed') === 'true' && state.id === 'luat-ck-rut-gon', 'idx=' + state.idx);
+      const idxKeep = state.idx;
+      await toggleModeAndWait();
       await wait(220);
-      const modeStyleOff = getComputedStyle(modeBtn);
-      const labelStyleOff = modeLabel ? getComputedStyle(modeLabel) : null;
-      const modeBgOff = modeStyleOff.backgroundColor;
-      const modeColorOff = modeStyleOff.color;
-      const labelColorOff = labelStyleOff ? labelStyleOff.color : '';
-      const labelWeightOff = labelStyleOff ? labelStyleOff.fontWeight : '';
-      const modeTextOff = modeLabel ? modeLabel.textContent.trim() : '';
-      ok('mode toggle off state differs: Đầy đủ label, full icon, light button',
-        modeTextOff === 'Đầy đủ' && modeTextOff !== modeTextOn &&
-        modeBgOff !== modeBgOn && modeColorOff !== modeColorOn &&
+      const modeStyleDai2 = getComputedStyle(modeBtn);
+      const labelStyleDai2 = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgDai2 = modeStyleDai2.backgroundColor;
+      const modeColorDai2 = modeStyleDai2.color;
+      const labelColorDai2 = labelStyleDai2 ? labelStyleDai2.color : '';
+      const labelWeightDai2 = labelStyleDai2 ? labelStyleDai2.fontWeight : '';
+      const modeTextDai2 = modeLabel ? modeLabel.textContent.trim() : '';
+      ok('toggle to Dài loads full deck and keeps index',
+        modeBtn.getAttribute('aria-pressed') === 'false' && modeTextDai2 === 'Dài' &&
+        state.id === 'luat-ck' && state.short === false && state.idx === idxKeep &&
+        document.getElementById('flipWrap').hidden === false && !frontEl.querySelector('.short-a') &&
+        localStorage.getItem('fc:luat-ck:shortmode:v1') === '0' &&
+        String(state.deck[0].id).indexOf('cd1-') === 0 &&
+        document.getElementById('knownCount').textContent === 'Đã thuộc 1/205',
+        'pressed=' + modeBtn.getAttribute('aria-pressed') + ' label=' + modeTextDai2 + ' id=' + state.id + ' idx=' + state.idx + ' keep=' + idxKeep + ' known=' + document.getElementById('knownCount').textContent);
+      ok('mode toggle off state differs: Dài label, full icon, light button',
+        modeTextDai2 === 'Dài' && modeTextDai2 !== modeTextNgan &&
+        modeBgDai2 !== modeBgNgan && modeColorDai2 !== modeColorNgan &&
         !!icoOn && !!icoOff && getComputedStyle(icoOn).display === 'none' && getComputedStyle(icoOff).display !== 'none' &&
-        modeBtn.getAttribute('aria-label') !== modeAriaOn && modeBtn.title !== modeTitleOn &&
-        (labelColorOff !== labelColorOn || labelWeightOff !== labelWeightOn),
-        'label=' + modeTextOff + ' bg=' + modeBgOff + ' vs ' + modeBgOn + ' color=' + modeColorOff + ' vs ' + modeColorOn + ' labelColor=' + labelColorOff + ' vs ' + labelColorOn + ' weight=' + labelWeightOff + ' vs ' + labelWeightOn + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing'));
-      document.getElementById('flip').click();
-      await wait(80);
+        modeBtn.getAttribute('aria-label') !== modeAriaNgan && modeTitleNgan !== modeTitleDai && modeBtn.title === modeTitleDai &&
+        (labelColorDai2 !== labelColorNgan || labelWeightDai2 !== labelWeightNgan),
+        'label=' + modeTextDai2 + ' bg=' + modeBgDai2 + ' vs ' + modeBgNgan + ' color=' + modeColorDai2 + ' vs ' + modeColorNgan + ' labelColor=' + labelColorDai2 + ' vs ' + labelColorNgan + ' weight=' + labelWeightDai2 + ' vs ' + labelWeightNgan + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing'));
+      document.getElementById('flip').click(); await wait(80);
       ok('normal mode flips again', card.classList.contains('flipped'));
-      document.getElementById('flip').click();
-      await wait(80);
-      ok('short choice stored (off)', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '0');
-      modeBtn.click();
-      await wait(80);
-      ok('toggle on stores pref', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '1');
+      document.getElementById('flip').click(); await wait(80);
+      await toggleModeAndWait();
       await wait(220);
       const modeLabelAgain = document.getElementById('modeLabel');
-      ok('mode toggle returns to on state after re-enable',
-        modeBtn.getAttribute('aria-pressed') === 'true' && !!modeLabelAgain && modeLabelAgain.textContent.trim() === 'Ngắn' && getComputedStyle(modeBtn).backgroundColor === modeBgOn,
-        'pressed=' + modeBtn.getAttribute('aria-pressed') + ' label=' + (modeLabelAgain ? modeLabelAgain.textContent.trim() : 'missing') + ' bg=' + getComputedStyle(modeBtn).backgroundColor + ' vs ' + modeBgOn);
+      ok('toggle Ngắn stores pref and returns to active state',
+        localStorage.getItem('fc:luat-ck:shortmode:v1') === '1' && modeBtn.getAttribute('aria-pressed') === 'true' &&
+        !!modeLabelAgain && modeLabelAgain.textContent.trim() === 'Ngắn' && getComputedStyle(modeBtn).backgroundColor === modeBgNgan,
+        'pressed=' + modeBtn.getAttribute('aria-pressed') + ' label=' + (modeLabelAgain ? modeLabelAgain.textContent.trim() : 'missing') + ' bg=' + getComputedStyle(modeBtn).backgroundColor + ' vs ' + modeBgNgan);
       state.deck.push({ id: '__shortlong__', front: '<p class="q">Câu hỏi kiểm tra dài</p>', back: '<ul>' + '<li>Ý kiểm tra dài được lặp lại nhiều lần để tạo tràn nội dung trong mặt trước thẻ ở chế độ ngắn</li>'.repeat(30) + '</ul><p class="src">Nguồn kiểm tra cuối thẻ</p>' });
       state.idx = state.deck.length - 1;
       render(true);
@@ -663,14 +694,14 @@ async function pageSuite() {
       const fsrc = frontEl.querySelector('.src').getBoundingClientRect();
       ok('short mode long card: bottom reachable by scroll', fsrc.bottom <= ff.bottom + 1 && fsrc.top >= ff.top - 1, Math.round(fsrc.top) + '..' + Math.round(fsrc.bottom));
       state.deck.pop();
-      modeBtn.click();
+      state.idx = 0; state.flipped = false; render(true); await wait(80);
+      if (state.short !== originalShort) await toggleModeAndWait();
+      if (storageBefore === null) localStorage.removeItem('fc:luat-ck:shortmode:v1'); else localStorage.setItem('fc:luat-ck:shortmode:v1', storageBefore);
+      if (progressDaiBefore === null) localStorage.removeItem('fc:luat-ck:progress:v1'); else localStorage.setItem('fc:luat-ck:progress:v1', progressDaiBefore);
+      if (progressNganBefore === null) localStorage.removeItem('fc:luat-ck-rut-gon:progress:v1'); else localStorage.setItem('fc:luat-ck-rut-gon:progress:v1', progressNganBefore);
+      state.idx = 0; state.flipped = false; state.known = loadKnown(state.id); render(true);
       await wait(80);
-      state.id = prevSubjectId;
-      state.idx = 0;
-      state.flipped = false;
-      render(true);
-      await wait(80);
-      ok('restore: original subject back to normal flip mode', document.getElementById('flipWrap').hidden === false && !card.classList.contains('flipped'));
+      ok('restore: original mode back to Dài normal flip', document.getElementById('flipWrap').hidden === false && !card.classList.contains('flipped') && state.short === false && state.id === 'luat-ck');
     }
   } catch (err) {
     results.push({ name: 'suite crashed', pass: false, detail: String((err && err.stack) || err) });
@@ -847,8 +878,8 @@ try {
   if (!mpass) failed++;
   await shot('04-mobile.png');
   try {
-    await evalExpr('(function(){ if (!document.getElementById("modeToggle")) return "missing"; state.id = "luat-ck-rut-gon"; state.idx = 0; state.flipped = false; render(true); var b = document.getElementById("modeToggle"); if (b.getAttribute("aria-pressed") !== "true") b.click(); return "ok"; })()');
-    await sleep(300);
+    await evalExpr('(function(){ var b = document.getElementById("modeToggle"); if (!b) return "missing"; if (b.getAttribute("aria-pressed") !== "true") b.click(); return "ok"; })()');
+    await sleep(700);
     const sfit = await evalExpr('(function(){ var f = document.getElementById("front"); f.scrollTop = 0; var q = f.querySelector(".q"); var fr = f.getBoundingClientRect(); var qr = q ? q.getBoundingClientRect() : null; return { fitOk: document.documentElement.scrollHeight <= window.innerHeight + 1 && document.documentElement.scrollWidth <= window.innerWidth, topOk: !!qr && qr.top >= fr.top - 1 && qr.bottom <= fr.bottom + 1, hasA: !!f.querySelector(".short-a") }; })()');
     const spass = sfit.fitOk && sfit.topOk && sfit.hasA;
     log((spass ? '  [PASS] ' : '  [FAIL] ') + 'short mode at 390x844 front fits - fitOk=' + sfit.fitOk + ' topOk=' + sfit.topOk + ' hasAnswer=' + sfit.hasA);
