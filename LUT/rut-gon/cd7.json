@@ -1,0 +1,97 @@
+[
+  {
+    "id": "rg-cd7-01",
+    "front": "<p class=\"q\">Hệ thống đăng ký chứng khoán, lưu ký chứng khoán, bù trừ và thanh toán giao dịch chứng khoán là gì? Vì sao không thể thiếu đối với thị trường chứng khoán? Nêu mục tiêu của từng khối nghiệp vụ.</p>",
+    "back": "<p class=\"tag\">Hạ-tầng trước/sau giao-dịch</p><ul><li>Đăng-ký/lưu-ký/bù-trừ/thanh-toán chứng-khoán: giao-dịch suôn-sẻ; thiếu → chỉ song-phương tự-phát.</li><li>Quản-lý tập-trung theo loại/nhà-đầu-tư; cập-nhật người sở-hữu, thực-hiện quyền phát-sinh từ sở-hữu.</li><li>Mục-tiêu: đăng-ký chính-xác số-lượng/người sở-hữu từng mã; lưu-ký an-toàn, bảo-mật, thuận-tiện; bù-trừ/thanh-toán chính-xác, nhanh, đầy-đủ, đúng-hạn.</li></ul><p class=\"src\">Nguồn: 2024s1; Dũng09.2025s6; TT145s6,36-37; Luật Chứng-khoán 2019; NĐ155/2020/NĐ-CP; TT119/2020/TT-BTC, TT68/2024/TT-BTC, TT18/2025/TT-BTC, TT145/2026/TT-BTC (hiệu-lực 16/11/2026; thay TT119) (chưa xác định căn cứ)</p>"
+  },
+  {
+    "id": "rg-cd7-02",
+    "front": "<p class=\"q\">Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC) do cơ quan nào quyết định thành lập, giải thể? Nhà nước nắm giữ bao nhiêu vốn? Điều lệ VSDC do ai phê chuẩn hoặc ban hành?</p>",
+    "back": "<p class=\"tag\">Thành-lập, sở-hữu, điều-lệ VSDC</p><ul><li>VSDC: doanh-nghiệp theo Luật Chứng-khoán, Luật Doanh-nghiệp; Nhà-nước giữ trên 50% vốn điều-lệ/cổ-phần biểu-quyết.</li><li>Thủ-tướng quyết-định thành-lập, giải-thể, mô-hình, sở-hữu, chức-năng, cơ-cấu tổ-chức theo đề-nghị Bộ-trưởng Tài-chính; UBCKNN giám-sát.</li><li>Điều-lệ, nhân-sự chủ-chốt: Bộ-trưởng phê-chuẩn/ban-hành/bổ-nhiệm/miễn-nhiệm theo đề-nghị Hội-đồng thành-viên/quản-trị và ý-kiến Chủ-tịch UBCKNN.</li></ul><p class=\"src\">Nguồn: 2024 slide 4-6; Luật Chứng-khoán 2019 (VSDC)</p>"
+  },
+  {
+    "id": "rg-cd7-03",
+    "front": "<p class=\"q\">Quyền và nghĩa vụ cốt lõi nào thuộc về Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC)? Quy chế nghiệp vụ của VSDC có nhiệm vụ gì và phải qua thủ tục nào?</p>",
+    "back": "<p class=\"tag\">Quyền/nghĩa-vụ VSDC</p><ul><li>Quyền: ban-hành quy-chế sau chấp-thuận UBCKNN; cấp mã/ISIN; chấp-thuận/hủy đăng-ký, tư-cách thành-viên; đình-chỉ lưu-ký; dùng nguồn hỗ-trợ khi mất khả-năng thanh-toán.</li><li>Nghĩa-vụ: giám-sát nghiệp-vụ/sở-hữu nước-ngoài/tuân-thủ thành-viên (điểm b,d,đ,g,h,i,l,m khoản 2 Điều 55); bảo-mật/tách-biệt khách-hàng/các quỹ.</li><li>Từ-chối phong-tỏa/cầm-giữ/trích-chuyển chưa đồng-ý, trừ cơ-quan thẩm-quyền/kiểm-toán-viên; chịu thiệt-hại do lỗi mình (khoản 3 Điều 3 Thông-tư 145/2026/TT-BTC), trừ bất-khả-kháng/lỗi bên-khác; quy-chế cụ-thể-hóa quy-trình nghiệp-vụ.</li></ul><p class=\"src\">Nguồn: 2024s7-11; Dũng09.2025s9; Luật Chứng-khoán 2019 (Điều 55); TT145 (khoản 3 Điều 3) (chưa xác định căn cứ)</p>"
+  },
+  {
+    "id": "rg-cd7-04",
+    "front": "<p class=\"q\">Thành viên lưu ký (TVLK) là ai? Điều kiện đăng ký hoạt động lưu ký chứng khoán khác nhau thế nào giữa công ty chứng khoán và ngân hàng thương mại? Thời hạn cấp giấy chứng nhận và đình chỉ hoạt động lưu ký là bao lâu?</p>",
+    "back": "<p class=\"tag\">TVLK: khái-niệm, điều-kiện, thời-hạn</p><ul><li>TVLK (khoản 1 Điều 56): công-ty chứng-khoán, ngân-hàng thương-mại/chi-nhánh nước-ngoài có Giấy chứng-nhận UBCKNN, VSDC chấp-thuận.</li><li>Điều-kiện: công-ty chứng-khoán được phép môi-giới; ngân-hàng có phép gồm lưu-ký, đạt an-toàn vốn tối-thiểu, lãi năm-cuối, đủ thiết-bị.</li><li>15 ngày cấp giấy; 12 tháng đăng-ký TVLK, hoạt-động; đình-chỉ tối-đa 90 ngày; thu-hồi khi không khắc-phục/không hoạt-động 12 tháng, mất phép, chấm-dứt/chuyển-đổi, tự-chấm-dứt-được-chấp-thuận, không đạt Điều 57.</li></ul><p class=\"src\">Nguồn: 2024s10-11,14-18; Luật Chứng-khoán 2019 (khoản 1 Điều 56; Điều 57)</p>"
+  },
+  {
+    "id": "rg-cd7-05",
+    "front": "<p class=\"q\">Thành viên bù trừ (TVBT) trực tiếp và thành viên bù trừ chung khác nhau thế nào? Vốn điều lệ, vốn chủ sở hữu tối thiểu và tỷ lệ an toàn tài chính để cung cấp dịch vụ bù trừ, thanh toán là bao nhiêu? UBCKNN cấp giấy chứng nhận trong bao lâu, đình chỉ tối đa bao lâu?</p>",
+    "back": "<p class=\"tag\">TVBT trực-tiếp/chung: vốn, đình-chỉ</p><ul><li>Trực-tiếp: tự bù-trừ mình/khách-hàng; chung: thêm TVLK-giao-dịch không bù-trừ + khách-hàng của họ (ngân-hàng: phái-sinh-cho-mình).</li><li>Vốn tối-thiểu: trực-tiếp 1.000 tỷ ngân-hàng/250 tỷ CTCK; chung 7.000/900 tỷ. CTCK: nợ/vốn chủ-sở-hữu ≤05 lần, vốn khả-dụng ≥260% liên-tục 12 tháng (ngân-hàng: an-toàn-vốn 12 tháng).</li><li>Cấp 15 ngày; đăng-ký trong 12 tháng; đình-chỉ tối-đa 12 tháng (giả-mạo/sai-mục-đích/không-đạt khoản 2, khoản 3 Điều 151 NĐ155/2020 trong 06-tháng liên-tiếp; khoản 5 Điều 151: khác).</li></ul><p class=\"src\">Nguồn: 2024s10,12,19-24; Luật Chứng-khoán 2019; NĐ155/2020/NĐ-CP (Điều 151)</p>"
+  },
+  {
+    "id": "rg-cd7-06",
+    "front": "<p class=\"q\">Đăng ký chứng khoán tại Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC) là gì? Chứng khoán nào phải đăng ký, ai thực hiện đăng ký và đăng ký những thông tin gì?</p>",
+    "back": "<p class=\"tag\">Đăng-ký chứng-khoán tập-trung tại VSDC</p><ul><li>Ghi-nhận tổ-chức phát-hành/công-ty đại-chúng, chứng-khoán, người sở-hữu; VSDC quản-lý tập-trung Sổ đăng-ký người sở-hữu; chứng-khoán ghi-sổ, cấp mã/ISIN (Điều 5 TT145/2026).</li><li>Khoản 1–3 Điều 149 NĐ155/2020/NĐ-CP phải đăng-ký tập-trung; tổ-chức đăng-ký theo Điều 4 Thông-tư 145, chịu trách-nhiệm chính-xác/đầy-đủ/kịp-thời.</li><li>TT145 không điều-chỉnh: công-cụ nợ Chính-phủ, trái-phiếu Chính-phủ bảo-lãnh/chính-quyền địa-phương/doanh-nghiệp riêng-lẻ, bù-trừ/thanh-toán phái-sinh; hiệu-lực 16/11/2026 (Điều 1).</li></ul><p class=\"src\">Nguồn: Dũng09.2025s13-15,49; TT145s10,12-14; 2024s30-31; NĐ155/2020/NĐ-CP (khoản 1–3 Điều 149); TT145/2026/TT-BTC (Điều 1,4,5; 16/11/2026) (chưa xác định căn cứ)</p>"
+  },
+  {
+    "id": "rg-cd7-07",
+    "front": "<p class=\"q\">Thời gian xử lý hồ sơ đăng ký chứng khoán lần đầu tại VSDC là bao lâu? VSDC cấp mã và giấy chứng nhận đăng ký gồm những gì? Khi nào phải điều chỉnh thông tin đã đăng ký?</p>",
+    "back": "<p class=\"tag\">Đăng-ký lần-đầu: 05 ngày làm-việc</p><ul><li>Cổ-phiếu/chứng-chỉ quỹ đóng/trái-phiếu doanh-nghiệp công-chúng: 05 ngày làm-việc; công-cụ nợ Chính-phủ: 01 ngày (quy-chế VSDC, TT145/2026).</li><li>Cấp mã/ISIN; giấy chứng-nhận: tên, mã, số-lượng đăng-ký, thời-gian bắt-đầu nhận lưu-ký.</li><li>Điều-chỉnh khi đổi số-lượng (phát-hành thêm/hủy/cổ-tức cổ-phiếu/chia-tách/hoán-đổi), tên, địa-chỉ, trụ-sở, thuế, người đại-diện, thông-tin nhà-đầu-tư; tổ-chức đăng-ký chịu trách-nhiệm, công-ty tư-vấn trong phạm-vi liên-quan.</li></ul><p class=\"src\">Nguồn: Dũng09.2025s16,54-57; TT145s15; 2024s7; TT145/2026/TT-BTC (quy-chế VSDC)</p>"
+  },
+  {
+    "id": "rg-cd7-08",
+    "front": "<p class=\"q\">Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC) thực hiện quyền của người sở hữu chứng khoán như thế nào? Ai mới được nhận các quyền phát sinh liên quan đến chứng khoán?</p>",
+    "back": "<p class=\"tag\">Nhận quyền: chỉ người trên Sổ ngày đăng-ký cuối-cùng</p><ul><li>VSDC lập danh-sách, tính/phân-bổ quyền theo tỷ-lệ tổ-chức phát-hành thông-báo; thay mặt chi-trả cổ-tức, trái-tức.</li><li>Ủy-quyền: bỏ-phiếu, nhận lãi/gốc trái-phiếu, cổ-tức tiền/cổ-phiếu, mua phát-hành thêm, chuyển-đổi trái-phiếu, đổi tên/tách/gộp cổ-phiếu.</li><li>Ý-nghĩa: bảo-vệ quyền hợp-pháp người sở-hữu; tiền-đề bắt-buộc để lưu-ký tại VSDC.</li></ul><p class=\"src\">Nguồn: 2024s30,32; Dũng09.2025s17; TT145s16; Luật Chứng-khoán 2019</p>"
+  },
+  {
+    "id": "rg-cd7-09",
+    "front": "<p class=\"q\">Chuyển quyền sở hữu chứng khoán đã đăng ký tập trung tại VSDC có hiệu lực khi nào? Phân biệt chuyển quyền qua Sở giao dịch chứng khoán và ngoài hệ thống giao dịch chứng khoán, cho ví dụ.</p>",
+    "back": "<p class=\"tag\">Hiệu-lực chuyển-quyền: ngày bút-toán ghi-sổ</p><ul><li>Đã lưu-ký: ngày bút-toán tài-khoản lưu-ký VSDC; khoản 1 Điều 61 Luật Chứng-khoán chưa lưu-ký: ngày ghi Sổ đăng-ký VSDC quản-lý.</li><li>Qua hệ-thống: mua-bán qua Sở, VSDC ghi-giảm bên bán/ghi-tăng bên mua. Ngoài hệ-thống: không mua-bán/không qua Sở được.</li><li>Ngoài hệ-thống gồm: cho tặng/thừa-kế, lô-lẻ, bản-án, chia/tách/hợp-nhất/sáp-nhập, góp vốn cổ-phần, hoán-đổi ETF, chào-mua công-khai, xử-lý bảo-đảm; khác/đổi tỷ-lệ ngoại cần chấp-thuận UBCKNN.</li></ul><p class=\"src\">Nguồn: 2024s33-39; Dũng09.2025s18-19,58-59; Luật Chứng-khoán 2019 (khoản 1 Điều 61)</p>"
+  },
+  {
+    "id": "rg-cd7-10",
+    "front": "<p class=\"q\">Mô hình lưu ký chứng khoán 2 cấp hoạt động thế nào? Tài khoản lưu ký chứng khoán khác tài khoản giao dịch chứng khoán ở đâu? Việc lưu ký chứng khoán tại VSDC có hiệu lực khi nào?</p>",
+    "back": "<p class=\"tag\">Lưu-ký 2 cấp: khách-hàng → TVLK → VSDC</p><ul><li>Cấp 1: tài-khoản+hợp-đồng lưu-ký tại TVLK. Cấp 2: TVLK tái lưu-ký tại VSDC (ủy-quyền khách-hàng); nhà-đầu-tư không mở trực-tiếp VSDC — trừ ngoại-lệ: Tổng-công-ty Đầu-tư/Kinh-doanh-vốn Nhà-nước, ngân-hàng/bảo-hiểm (trái-phiếu), trung-tâm ngoại.</li><li>Lưu-ký gồm: mở/quản-lý tài-khoản, ký-gửi/rút/chuyển-khoản, phong-tỏa/giải-tỏa, cầm-cố/giải-tỏa, vay/cho-vay; chứng-khoán đại-chúng/niêm-yết/đăng-ký-giao-dịch phải lưu-ký tập-trung trước (trừ Bộ Tài-chính).</li><li>Hiệu-lực: VSDC hạch-toán trên tài-khoản TVLK/mở-trực-tiếp; bút-toán ghi-sổ = chuyển-giao chứng-chỉ. Tài-khoản lưu-ký ≠ giao-dịch.</li></ul><p class=\"src\">Nguồn: 2024s40-41,47; Dũng09.2025s4,24,62-64; TT145s19-21; TT119/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd7-11",
+    "front": "<p class=\"q\">Tại mỗi thành viên lưu ký, nhà đầu tư được mở bao nhiêu tài khoản lưu ký chứng khoán? Nêu các ngoại lệ đối với thành viên lưu ký, công ty quản lý quỹ, quỹ đầu tư nước ngoài, doanh nghiệp bảo hiểm.</p>",
+    "back": "<p class=\"tag\">01 tài-khoản lưu-ký/TVLK — ngoại-lệ</p><ul><li>Nhà-đầu-tư: 01/TVLK (ngoại: sau mã giao-dịch); TVLK: 01 tại VSDC, không mở khác.</li><li>Ngoại-lệ: ETF; tự-doanh sót; ký-quỹ (không-TVBT); chứng-quyền/tạo-lập-thị-trường +01.</li><li>Quỹ: 01 tại 01 ngân-hàng lưu-ký/giám-sát duy-nhất (ngoại: 01/mã); QLQ tách công-ty/quỹ, ủy-thác 02 (01 nội/01 ngoại)/ngân-hàng, chi-nhánh-ngoại 02; CTCK ngoại 02; bảo-hiểm 02 (vốn/phí), ngoại giữ >50% vốn → vốn chủ-sở-hữu chịu ngoại.</li></ul><p class=\"src\">Nguồn: Dũng09.2025s27-30,65-68; 2024s42-46; TT119/2020/TT-BTC (Điều 14); TT145s22</p>"
+  },
+  {
+    "id": "rg-cd7-12",
+    "front": "<p class=\"q\">Ký gửi, rút, chuyển khoản chứng khoán không qua giao dịch và phong tỏa, giải tỏa chứng khoán thực hiện trong bao lâu? Người sở hữu chỉ được rút chứng khoán trong phạm vi nào?</p>",
+    "back": "<p class=\"tag\">Ký-gửi/rút/chuyển-khoản/phong-tỏa: 01 ngày làm-việc</p><ul><li>Chỉ chứng-khoán đã đăng-ký VSDC được ký-gửi (tự-do/hạn-chế chuyển-nhượng) qua TVLK; TVLK tái ký-gửi trong 01 ngày làm-việc.</li><li>Rút: chỉ trong số-lượng trên tài-khoản, trừ tạm-giữ/phong-tỏa; VSDC xác-nhận, ghi sang danh-sách chưa lưu-ký.</li><li>Chuyển-khoản không qua giao-dịch, phong-tỏa/giải-tỏa: 01 ngày làm-việc; chứng-từ điện-tử = giấy, TVLK chịu trách-nhiệm chính-xác (TT18/2025).</li></ul><p class=\"src\">Nguồn: Dũng09.2025s73-77; TT145s20; TT119/2020/TT-BTC; TT18/2025/TT-BTC (s32)</p>"
+  },
+  {
+    "id": "rg-cd7-13",
+    "front": "<p class=\"q\">Bù trừ song phương và bù trừ đa phương khác nhau thế nào? Nguyên tắc bù trừ chứng khoán, bù trừ tiền và thanh toán chuyển giao chứng khoán đồng thời với thanh toán tiền (DVP) là gì?</p>",
+    "back": "<p class=\"tag\">Song-phương/đa-phương — nghĩa-vụ ròng, DVP</p><ul><li>Song-phương: cùng ngày theo cặp đối-tác/loại chứng-khoán. Đa-phương: giữa mọi bên theo loại, không xác-định đối-tác cụ-thể.</li><li>Bù-trừ chứng-khoán theo từng mã, tách môi-giới nội/ngoại/tự-doanh; bù-trừ tiền chung nhận-trả cùng thời-gian/phương-thức.</li><li>DVP: chuyển chứng-khoán tại VSDC đồng-thời chuyển tiền tại ngân-hàng thanh-toán; TVBT chịu trách-nhiệm nghĩa-vụ khách-hàng (kể cả TVLK không bù-trừ).</li></ul><p class=\"src\">Nguồn: 2024s48-51; Dũng09.2025s35-37,82; TT145s25-27</p>"
+  },
+  {
+    "id": "rg-cd7-14",
+    "front": "<p class=\"q\">Chu kỳ thanh toán giao dịch cổ phiếu, chứng chỉ quỹ so với trái phiếu doanh nghiệp niêm yết là T+2 hay T+1? Vào những giờ nào thành viên lưu ký phải xác nhận đủ tiền, đủ chứng khoán thanh toán?</p>",
+    "back": "<p class=\"tag\">Cổ-phiếu T+2; trái-phiếu niêm-yết T+1</p><ul><li>Cổ-phiếu/chứng-chỉ quỹ/chứng-quyền: T+2 (11h00–11h30 ngày T+2); trái-phiếu doanh-nghiệp niêm-yết: T+1 (14h00–14h30), sau tức-thời từng giao-dịch (T+0→T+2).</li><li>Đa-phương netting: tiết-kiệm thanh-khoản, rủi-ro lan-truyền, cần quỹ hỗ-trợ/bù-trừ. Tức-thời gross DVP: phải có sẵn tiền/chứng-khoán.</li><li>10h45 ngày T+2 đủ tiền (thiếu: vay quỹ/ngân-hàng thanh-toán, không được sẽ lùi); thiếu chứng-khoán vay xong ≤14h45 ngày T+1.</li></ul><p class=\"src\">Nguồn: Dũng09.2025s83-84; TT145s26-28; 2024s65</p>"
+  },
+  {
+    "id": "rg-cd7-15",
+    "front": "<p class=\"q\">Đối chiếu, xác nhận giao dịch sau khi khớp lệnh thực hiện khi nào? Sửa lỗi sau giao dịch xử lý thế nào khi thành viên lưu ký là công ty chứng khoán có tài khoản tự doanh và khi không có tài khoản tự doanh?</p>",
+    "back": "<p class=\"tag\">Đối-chiếu cuối T+0; xác-nhận T+1; sửa-lỗi qua tự-doanh</p><ul><li>VSDC thông-báo cuối ngày T+0; TVLK đối-chiếu, xác-nhận T+1 16h30 (cổ-phiếu/chứng-chỉ quỹ)/08h30 (trái-phiếu); hồ-sơ sửa-lỗi 14h30/08h30 ngày T+1.</li><li>Sửa-lỗi: đặt nhầm/sai lệnh khách-hàng, thiếu số-dư thanh-toán, lỗi xác-nhận số-dư ngân-hàng lưu-ký–công-ty chứng-khoán.</li><li>Có tự-doanh: thành tự-doanh. Không: tài-khoản sửa-lỗi tạm hạch-toán, nhận chứng-khoán bán ngay phiên gần-nhất; vượt tỷ-lệ ngoại tối-đa phải bán giảm; khác chờ chấp-thuận UBCKNN.</li></ul><p class=\"src\">Nguồn: Dũng09.2025s38-39,85-86; 2024s66-69; TT145s29</p>"
+  },
+  {
+    "id": "rg-cd7-16",
+    "front": "<p class=\"q\">Theo Thông tư 145/2026/TT-BTC hiện hành, thành viên lưu ký được hỗ trợ thế nào khi thiếu tiền hoặc chứng khoán? Khi nào giao dịch bị lùi hay loại bỏ thanh toán, và bồi thường được xác định ra sao?</p>",
+    "back": "<p class=\"tag\">Thiếu tiền/chứng-khoán: Điều 54/28; lùi ≤03 ngày</p><ul><li>Thiếu tiền: quỹ hỗ-trợ (Điều 54), vay ngân-hàng. Thiếu chứng-khoán: vay; lùi trừ Điều 29; thanh-toán chung ngày kế; bồi-thường thỏa-thuận (5%/ngày cũ ≠ quy-tắc TT145).</li><li>Loại-bỏ (Điều 29): bán không-có-sẵn (trừ hướng-dẫn Bộ Tài-chính), bán trước xác-nhận, sau đình-chỉ thanh-toán, tin-trùng/sai, không-vay/hết-lùi-vẫn-thiếu, thiếu xác-nhận phong-tỏa; chỉ khoản2 Điều29 bồi-thường (trừ NPF/20% cũ) — NPF riêng Điều30, T+5 cũ bỏ.</li></ul><p class=\"src\">Nguồn: Dũng09.2025s40-44,88-89; TT145s31-32; TT145/2026/TT-BTC (Điều 24, Điều 28–30) (chưa xác định căn cứ)</p>"
+  },
+  {
+    "id": "rg-cd7-17",
+    "front": "<p class=\"q\">Quỹ hỗ trợ thanh toán (trước CCP) và Quỹ bù trừ (khi triển khai CCP) khác nhau thế nào về chủ thể đóng góp, mức đóng góp và mục đích? Khi thành viên bù trừ thiếu tiền theo cơ chế CCP, thứ tự sử dụng các nguồn bảo đảm thanh toán là gì?</p>",
+    "back": "<p class=\"tag\">Quỹ hỗ-trợ ≠ Quỹ bù-trừ (CCP)</p><ul><li>Quỹ hỗ-trợ: TVLK đóng — 120-triệu-ban-đầu, 0,01%/năm,≤2,5-tỷ/năm, lũy-kế-≤15-20-tỷ; hỗ-trợ mất-khả-năng-thanh-toán+tạm-thời; chỉ-hoàn-khi-thu-hồi-giấy-TVLK (chuyển-tiếp: không-cấp TVBT sau 12 tháng; 12 tháng đầu như quỹ bù-trừ).</li><li>Quỹ bù-trừ (TVBT đóng): ≥20-tỷ trực-tiếp/30-tỷ chung ban-đầu, đánh-giá-hằng-tháng; hoàn-tất nghĩa-vụ khi-mất-khả-năng-thanh-toán.</li><li>CCP: B1:ký-quỹ-mình → B2:quỹ-mình → B3:quỹ-TVBT-khác → B4:vốn trung-tâm; vẫn-thiếu: đóng bổ-sung bất-thường; hoàn-trả ngày-liền-sau +lãi/chi-phí.</li></ul><p class=\"src\">Nguồn: TT145s32-34; 2024s71,74-76; TT119/2020/TT-BTC (Điều 35)</p>"
+  },
+  {
+    "id": "rg-cd7-18",
+    "front": "<p class=\"q\">Cơ chế đối tác bù trừ trung tâm (CCP) là gì, áp dụng cho chứng khoán nào? Ký quỹ bù trừ của nhà đầu tư và của thành viên bù trừ khác nhau thế nào về tỷ lệ tiền, chứng khoán và tài sản đủ điều kiện làm ký quỹ?</p>",
+    "back": "<p class=\"tag\">CCP thế-vị: đa-phương cổ-phiếu/chứng-chỉ quỹ/chứng-quyền</p><ul><li>Tổ-chức bù-trừ trung-tâm thế-vị thành đối-tác, kế-thừa quyền/nghĩa-vụ; trước CCP VSDC đa-phương theo mã, cùng ngày thanh-toán.</li><li>Ký-quỹ nhà-đầu-tư: ban-đầu 100% giá-trị mua; chứng-khoán ≤40%; 01 tài-khoản ký-quỹ/mỗi tài-khoản giao-dịch; tài-sản thuộc sở-hữu nhà-đầu-tư.</li><li>TVBT: tiền ≥90%; không bổ-sung đủ/kịp-thời có thể đình-chỉ giao-dịch/từ-chối thế-vị. Chứng-khoán ký-quỹ: không cảnh-báo/kiểm-soát/tạm-ngừng, không bảo-đảm/phong-tỏa/tạm-giữ, tự-do chuyển-nhượng, đã lưu-ký, thuộc quyền sở-hữu; vẫn hưởng quyền, không chuyển-nhượng/tặng-cho/thế-chấp/ký-quỹ lại.</li></ul><p class=\"src\">Nguồn: 2024s49-50,53-64; TT145s26,33; TT119/2020/TT-BTC (Điều 29, Điều 30)</p>"
+  },
+  {
+    "id": "rg-cd7-19",
+    "front": "<p class=\"q\">Mua cổ phiếu không yêu cầu đủ tiền (NPF) áp dụng cho đối tượng nào và cơ chế trách nhiệm của công ty chứng khoán, nhà đầu tư tổ chức nước ngoài khi thiếu tiền thanh toán là gì? Thông tư 18/2025/TT-BTC và Thông tư 145/2026/TT-BTC có điểm mới nào trong lĩnh vực đăng ký, lưu ký, bù trừ, thanh toán?</p>",
+    "back": "<p class=\"tag\">NPF: tổ-chức-ngoài mua không-đủ 100% tiền</p><ul><li>TT68/2024/TT-BTC: tổ-chức-ngoài mua cổ-phiếu không-cần-đủ 100% tiền lúc đặt-lệnh; CTCK đánh-giá rủi-ro định-mức-tiền-phải-có (nếu-có).</li><li>Thiếu-tiền: CTCK thanh-toán-thay (vay-quỹ-trong-đóng-góp), phong-tỏa cổ-phiếu; nhà-đầu-tư xác-nhận trước-hết phiên-chiều ngày đó, đủ-tiền ≤hết phiên-chiều hôm-sau, không→tự-doanh; ngân-hàng lưu-ký đề-nghị từ-chối ≤9h30-T+2.</li><li>TT18/2025: chứng-từ-điện-tử=giấy, TVLK chịu-trách-nhiệm-chính-xác; sửa TT119/2020. TT145/2026 (16/11/2026) thay TT119/2020, loại-trừ: phái-sinh/trái-phiếu-riêng-lẻ/công-cụ-nợ-Chính-phủ/bảo-lãnh/chính-quyền-địa-phương; lùi-≤03-ngày, bồi-thường-thỏa-thuận; quỹ hỗ-trợ 120-triệu, 0,01%, ≤2,5-tỷ/năm, lũy-kế-15/20-tỷ (môi-giới-ngân-hàng/tự-doanh); CCP 20/30 tỷ.</li></ul><p class=\"src\">Nguồn: Dũng09.2025s32,43-44,87; TT145s10,26,28,30,32-33; TT68/2024/TT-BTC, TT18/2025/TT-BTC, TT145/2026/TT-BTC (Điều 1,28,53–54,CCP) (chưa xác định căn cứ)</p>"
+  }
+]
