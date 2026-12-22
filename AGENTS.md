@@ -11,14 +11,19 @@
 
 ## Scratch
 
-- Mọi file tạm, log, ảnh, ghi chú agent tạo khi làm việc → `.scratch/` (đã gitignore; không commit, không deploy).
+- File tạm của SDD (log, dump, script dùng một lần, output test) → `.tmp/` ở root repo (đã gitignore; không commit). Khi không có bước nào chỉ định đích, `.tmp/` là đích mặc định.
+- `.scratch/` giữ cho output của `check.mjs` (`.scratch/check/`) và ghi chú legacy; không commit, không deploy.
 - Không để file rác ở root; `check.mjs` ghi ảnh vào `.scratch/check/`.
 
 ## Agent skills
 
+### SDD pipeline
+
+Repo này theo quy trình SDD qua `pnd-sdd`. Đọc `docs/agents/config.md` trước khi làm bất cứ việc gì, rồi dùng router `pnd-sdd` để xác định phase hiện tại. Phase skill chỉ chạy khi người dùng gọi.
+
 ### Issue tracker
 
-Issues live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+Issues live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`. For SDD work, specs/tickets follow `docs/agents/config.md` (`docs/features/<slug>/`); plans live in `.pnd-sdd/plans/`.
 
 ### Triage labels
 

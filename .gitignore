@@ -1,6 +1,11 @@
 # Agent scratch / temp
 .scratch/
 .tmp/
+
+# pnd-sdd runtime plans (committed owner-approval proposals excepted)
+.pnd-sdd/plans/*
+!.pnd-sdd/plans/.gitkeep
+!.pnd-sdd/plans/pnd-sdd-refactor-plan.md
 .dsh-vision-router/
 .playwright-mcp/
 node_modules/

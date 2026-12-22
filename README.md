@@ -33,6 +33,14 @@ Bộ thẻ ghi nhớ (vuốt/lật) để ôn môn Luật Chứng khoán và th�
 - Mở trực tiếp `flashcards.html` bằng trình duyệt, hoặc serve tĩnh bằng `python -m http.server`.
 - Kiểm tra tự động: `node check.mjs` (cần Chrome/Edge; exit 1 khi có check fail).
 
+## Phát triển theo SDD (pnd-sdd)
+
+Repo theo quy trình SDD qua `pnd-sdd`; cấu hình ở `docs/agents/config.md` (tracker local, lệnh kiểm tra `node check.mjs`).
+
+- Spec: `docs/features/<slug>/spec.md` · Tickets: `docs/features/<slug>/<slug>-tickets.md` (một file, nhiều mục).
+- Plan: `.pnd-sdd/plans/` (file chạy lúc thực thi thì gitignore; bản đề xuất chờ duyệt được commit kèm ngoại lệ trong `.gitignore`).
+- File tạm dùng một lần → `.tmp/` (gitignore); output của `check.mjs` vẫn ở `.scratch/check/`.
+
 ## Deploy
 
 Vercel import repo này, framework **Other**, không build; mỗi lần push lên `main` là deploy lại. `vercel.json` rewrite `/` về `/flashcards.html`; `.vercelignore` loại tài liệu và PPT khỏi bản deploy.
