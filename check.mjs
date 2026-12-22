@@ -532,6 +532,38 @@ async function pageSuite() {
     closePicker();
     state.idx = 0; state.flipped = false; render(true); await waitIdle();
 
+    // listbox đóng phải ẩn khỏi focus/AT và activate dọn list cũ
+    openPicker();
+    await wait(150);
+    const escOpt2 = document.activeElement;
+    if (escOpt2 && escOpt2.classList.contains('pos-option')) escOpt2.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await wait(150);
+    const closedList = document.getElementById('posList');
+    const closedCs = getComputedStyle(closedList);
+    const closedTabZero = closedList.querySelectorAll('[tabindex="0"]').length;
+    ok('card picker closed hides list from focus and AT',
+      !document.getElementById('posWrap').classList.contains('open') &&
+      closedList.getAttribute('aria-hidden') === 'true' &&
+      (closedCs.visibility === 'hidden' || closedList.hidden === true) &&
+      closedTabZero === 0,
+      'open=' + document.getElementById('posWrap').classList.contains('open') + ' ariaHidden=' + closedList.getAttribute('aria-hidden') + ' visibility=' + closedCs.visibility + ' hidden=' + closedList.hidden + ' tab0=' + closedTabZero);
+
+    openPicker();
+    await wait(150);
+    const oldOptCount = document.querySelectorAll('#posList .pos-option').length;
+    activate(state.id);
+    for (let i = 0; i < 60 && state.loading; i++) await wait(50);
+    await waitIdle();
+    const listAfterActivate = document.getElementById('posList');
+    const clearedOptCount = listAfterActivate.querySelectorAll('.pos-option').length;
+    const clearedGroupCount = listAfterActivate.querySelectorAll('.pos-group').length;
+    ok('card picker activate clears old list',
+      oldOptCount === 205 && clearedOptCount === 0 && clearedGroupCount === 0 &&
+      !document.getElementById('posWrap').classList.contains('open') && listAfterActivate.getAttribute('aria-hidden') === 'true',
+      'old=' + oldOptCount + ' after=' + clearedOptCount + ' groups=' + clearedGroupCount + ' open=' + document.getElementById('posWrap').classList.contains('open') + ' ariaHidden=' + listAfterActivate.getAttribute('aria-hidden'));
+    closePicker();
+    state.idx = 0; state.flipped = false; render(true); await waitIdle();
+
     // short mode (môn luat-ck-rut-gon): câu hỏi + đáp án trên mặt trước, không lật
     const modeBtn = document.getElementById('modeToggle');
     const modeWrap = document.getElementById('modeWrap');
@@ -648,6 +680,38 @@ try {
   } catch (err) {
     failed++;
     console.error('  [FAIL] picker layout: ' + (err && err.message ? err.message : err));
+  }
+
+  // focus ring + Tab sau Esc trên picker chọn thẻ (phím thật qua CDP)
+  try {
+    async function pressKey(key, code, vk) {
+      await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+    }
+    await evalExpr('(function(){ var b = document.getElementById("posBtn"); if (b) b.focus(); return true; })()');
+    await pressKey('ArrowDown', 'ArrowDown', 40);
+    await sleep(250);
+    await pressKey('ArrowDown', 'ArrowDown', 40);
+    await sleep(150);
+    const ring = await evalExpr('(function(){ var a = document.activeElement; var list = document.getElementById("posList"); if (!a || !a.classList || !a.classList.contains("pos-option")) return { isOpt: false, active: a ? (a.id || a.className || a.tagName) : null }; var cs = getComputedStyle(a); var sel = list.querySelector(".pos-option[aria-selected=\\"true\\"]"); var scs = sel ? getComputedStyle(sel) : null; return { isOpt: true, idx: a.dataset.idx, outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth, outlineColor: cs.outlineColor, focusBg: cs.backgroundColor, selBg: scs ? scs.backgroundColor : null, selIsFocused: sel === a }; })()');
+    const ringOk = !!ring && ring.isOpt === true && ring.outlineStyle !== 'none' && parseFloat(ring.outlineWidth) >= 2 && ring.focusBg !== ring.selBg;
+    log((ringOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker focus ring is visible and distinct from selected - ' + JSON.stringify(ring));
+    if (!ringOk) failed++;
+
+    await pressKey('Escape', 'Escape', 27);
+    await sleep(200);
+    const afterEsc = await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); var btn = document.getElementById("posBtn"); var list = document.getElementById("posList"); var cs = getComputedStyle(list); return { open: wrap.classList.contains("open"), activeIsBtn: document.activeElement === btn, ariaHidden: list.getAttribute("aria-hidden"), visibility: cs.visibility, hidden: list.hidden, tabZero: list.querySelectorAll("[tabindex=\\"0\\"]").length }; })()');
+    await pressKey('Tab', 'Tab', 9);
+    await sleep(200);
+    const afterTab = await evalExpr('(function(){ var a = document.activeElement; var list = document.getElementById("posList"); return { tag: a ? a.tagName : null, id: a ? a.id : null, cls: a ? a.className : null, inList: !!(a && list && list.contains(a)), isOpt: !!(a && a.classList && a.classList.contains("pos-option")) }; })()');
+    const tabOk = !!afterEsc && afterEsc.open === false && afterEsc.activeIsBtn === true && afterEsc.ariaHidden === 'true' && (afterEsc.visibility === 'hidden' || afterEsc.hidden === true) && afterEsc.tabZero === 0 && !!afterTab && afterTab.inList === false && afterTab.isOpt === false;
+    log((tabOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker Tab after Esc skips hidden options - ' + JSON.stringify({ afterEsc, afterTab }));
+    if (!tabOk) failed++;
+    await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
+    await sleep(150);
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] picker focus/tab: ' + (err && err.message ? err.message : err));
   }
 
   // real mouse input: flip trước, rồi kéo bằng chuột thật (hit-test như user)
