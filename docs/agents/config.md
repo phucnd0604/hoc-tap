@@ -8,43 +8,53 @@ router to identify the current phase.
 
 | Key | Value |
 |---|---|
-| `tracker` | `local` |
-| `tracker_ref` | _(empty — local tracker)_ |
+| `tracker` | `github` |
+| `tracker_ref` | `phucnd0604/hoc-tap` |
 | `default_branch` | `main` |
 | `branch_pattern` | `feat/<slug>`, `fix/<slug>` |
 | `title_format` | `[<slug>] <id>: <title>` (spec: `SPC-<yyyy-mm-dd>`, ticket: `T-<nn>`) |
 | `labels` | `pnd-sdd:spec`, `pnd-sdd:ticket`, `pnd-sdd:approved`, `pnd-sdd:plan-approved`, `pnd-sdd:blocked`, `pnd-sdd:ready` |
 | `test_commands` | `node check.mjs` |
 | `artifact_language` | `vi` |
-| `spec_dir` | `docs/features` |
-| `ticket_dir` | `docs/features` |
+| `spec_dir` | _(empty — GitHub Issues)_ |
+| `ticket_dir` | _(empty — GitHub Issues)_ |
 | `plan_dir` | `.pnd-sdd/plans` |
 
-Values come from repo evidence, not guesses: `tracker` is `local` because
-`docs/agents/issue-tracker.md` already declares a local-markdown tracker;
+Values come from repo evidence, not guesses: `tracker`/`tracker_ref` are
+`github` / `phucnd0604/hoc-tap` by owner decision (2026-12-22), verified
+with `gh repo view phucnd0604/hoc-tap` (default branch `main`, issues
+enabled, `gh auth status` logged in as `phucnd0604`);
 `default_branch` is `main` because `README.md` deploys on push to `main`;
 `test_commands` is the harness already declared in `AGENTS.md`/`README.md`.
+Only the tracker keys changed from the first scaffolding commit; every
+other key above is unchanged.
 
-## Storage map — `local`
+## Storage map — `github`
 
-- One directory per feature: `docs/features/<slug>/`
-- Spec: `docs/features/<slug>/spec.md`. Approved = `status: approved` in frontmatter.
-- Tickets: `docs/features/<slug>/<slug>-tickets.md`, one section per ticket following `title_format`
-  (`## [<slug>] T-01: <title>...`), each carrying spec, `blocked_by`, status, and evidence. Never one file per ticket.
-- Close ticket: set status: closed and replace evidence: - with the proving command and result (in `/pnd-sdd-close`).
-- Plan: `.pnd-sdd/plans/<slug>-<ticket-id>-plan.md`, gitignored at runtime (committed plan
-  proposals that need owner approval are the documented exception — see `.gitignore`).
-- No CLI. Files in the repo are the source of truth.
+- Spec: one GitHub Issue with label `pnd-sdd:spec`, titled per `title_format` (`[<slug>] SPC-<yyyy-mm-dd>: <title>`). Never copy into `docs/features/`.
+- Spec approval: add label `pnd-sdd:approved` and comment 'approved by <user>'.
+- Ticket: Issue with label `pnd-sdd:ticket`; body carries 'spec: #<n>' and 'blocked_by: #<n>, #<n>'.
+- A blocker is open while its issue is not closed.
+- Create ticket: `gh issue create --repo phucnd0604/hoc-tap --label pnd-sdd:ticket --title '<title_format>' --body-file -` (default '[<slug>] <id>: <title>')
+- Plan: write local `.pnd-sdd/plans/<slug>-<ticket-id>-plan.md` and post the plan content as a comment on the ticket; approval = label `pnd-sdd:plan-approved` + comment 'plan approved by <user>'.
+- Close ticket: `gh issue close <n> --comment '<evidence>'` — evidence inlines command, exit code, result, and commit; never a path to `.pnd-sdd/plans/` or `.tmp/`.
 
 ## Notes for this repo
 
 - Legacy tracker: `docs/agents/issue-tracker.md` still describes the older
   `.scratch/<feature>/` convention (one file per ticket, gitignored). For SDD
-  work the map above wins; migrating or retiring the legacy convention is an
-  owner decision recorded in
-  `.pnd-sdd/plans/pnd-sdd-refactor-plan.md`, not done silently here.
-- Scratch: `.tmp/` (gitignored) is the SDD scratch destination. `.scratch/`
-  stays for `check.mjs` output (`.scratch/check/`) and legacy notes — see
-  `AGENTS.md`.
+  work the GitHub map above wins; retiring the legacy convention is an
+  owner decision recorded in `.pnd-sdd/plans/pnd-sdd-refactor-plan.md`,
+  not done silently here. The draft at
+  `docs/features/pnd-sdd-refactor/spec.md` predates the GitHub switch and
+  is retained as a working draft only — the spec of record is the GitHub
+  Issue, never a copy in `docs/features/`.
+- Scratch: `.tmp/` (gitignored) is the SDD scratch destination; on this
+  GitHub backend nothing under `.tmp/` is ever linked from an issue,
+  comment, or PR body. `.scratch/` stays for `check.mjs` output
+  (`.scratch/check/`) and legacy notes — see `AGENTS.md`.
+- Plans under `.pnd-sdd/plans/` are gitignored at runtime; committed plan
+  proposals awaiting owner approval are the documented exception —
+  see `.gitignore`.
 - Learning content is untouched by SDD scaffolding: `LUT/`,
   `LUT/cards.js`, `subjects.js`, `flashcards.html`.

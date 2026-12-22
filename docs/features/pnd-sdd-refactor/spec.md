@@ -1,7 +1,7 @@
 ---
 id: SPC-2026-12-22-pnd-sdd-refactor
 status: draft
-tracker: local
+tracker: github
 ---
 
 # [pnd-sdd-refactor] SPC-2026-12-22: Bring Hoc-tap to the pnd-sdd standard
@@ -19,10 +19,16 @@ item 18 integrates CD3/CD5–CD10 cards into `LUT/cards.js` on `main`.
 
 ## Scope delivered by scaffolding (this branch)
 
-- `docs/agents/config.md` — SDD mode, `tracker: local` (per existing
-  `docs/agents/issue-tracker.md`), `default_branch: main`,
-  `test_commands: node check.mjs`, `artifact_language: vi`,
-  `spec_dir`/`ticket_dir: docs/features`, `plan_dir: .pnd-sdd/plans`.
+- `docs/agents/config.md` — SDD mode, `tracker: github`,
+  `tracker_ref: phucnd0604/hoc-tap` (owner decision 2026-12-22, verified
+  via `gh repo view`; corrected from the first scaffolding commit's
+  `local`), `default_branch: main`, `test_commands: node check.mjs`,
+  `artifact_language: vi`, `spec_dir`/`ticket_dir` empty (GitHub
+  Issues), `plan_dir: .pnd-sdd/plans`. This file is a working draft
+  predating the GitHub switch; per config the spec of record is a
+  GitHub Issue titled `[pnd-sdd-refactor] SPC-2026-12-22: ...` with
+  label `pnd-sdd:spec`, created only when the owner approves (G1) —
+  never copied into `docs/features/` as the record.
 - `AGENTS.md` — `### SDD pipeline` subsection; scratch covers `.tmp/`
   (SDD default) and `.scratch/` (`check.mjs` output, legacy).
 - `.pnd-sdd/plans/` structure; runtime plans gitignored, this proposal
@@ -33,11 +39,13 @@ item 18 integrates CD3/CD5–CD10 cards into `LUT/cards.js` on `main`.
 
 ## Out of scope — needs owner approval (see plan proposal)
 
-1. Tracker migration: legacy `.scratch/<feature>/` one-file-per-ticket
-   (`docs/agents/issue-tracker.md`) vs SDD-local `docs/features/<slug>/`
-   combined tickets file vs GitHub Issues on the existing remote
-   (`phucnd0604/hoc-tap`). Scaffolding picks SDD-local for SDD work and
-   leaves the legacy doc untouched; owner picks the long-term backend.
+1. Tracker migration: DECIDED by owner 2026-12-22 — GitHub Issues on
+   `phucnd0604/hoc-tap` (verified: default branch `main`, issues
+   enabled). The scaffolding commit first picked `local`; the
+   follow-up commit corrects config and syncs docs. Still open:
+   retiring the legacy `.scratch/<feature>/` doc
+   (`docs/agents/issue-tracker.md`) so one convention is authoritative,
+   and creating the spec/ticket issues (gated by G1–G3 approvals).
 2. Branch slug: suite pattern is `feat/<slug>`/`fix/<slug>`; this Orca
    branch is `phucnd0604/pnd-sdd-refactor`. Not renamed mid-flight.
 3. `GLOSSARY.md` / `docs/adr/` referenced by `docs/agents/domain.md` do

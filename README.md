@@ -35,10 +35,10 @@ Bộ thẻ ghi nhớ (vuốt/lật) để ôn môn Luật Chứng khoán và th�
 
 ## Phát triển theo SDD (pnd-sdd)
 
-Repo theo quy trình SDD qua `pnd-sdd`; cấu hình ở `docs/agents/config.md` (tracker local, lệnh kiểm tra `node check.mjs`).
+Repo theo quy trình SDD qua `pnd-sdd`; cấu hình ở `docs/agents/config.md` (tracker GitHub `phucnd0604/hoc-tap`, lệnh kiểm tra `node check.mjs`).
 
-- Spec: `docs/features/<slug>/spec.md` · Tickets: `docs/features/<slug>/<slug>-tickets.md` (một file, nhiều mục).
-- Plan: `.pnd-sdd/plans/` (file chạy lúc thực thi thì gitignore; bản đề xuất chờ duyệt được commit kèm ngoại lệ trong `.gitignore`).
+- Spec/Tickets: GitHub Issues trên repo (label `pnd-sdd:spec`/`pnd-sdd:ticket`, tiêu đề `[<slug>] SPC-<yyyy-mm-dd>: ...` / `[<slug>] T-<nn>: ...`); không copy spec vào `docs/features/`.
+- Plan: soạn ở `.pnd-sdd/plans/` rồi đăng thành comment trên ticket (file chạy lúc thực thi thì gitignore; bản đề xuất chờ duyệt được commit kèm ngoại lệ trong `.gitignore`).
 - File tạm dùng một lần → `.tmp/` (gitignore); output của `check.mjs` vẫn ở `.scratch/check/`.
 
 ## Deploy
