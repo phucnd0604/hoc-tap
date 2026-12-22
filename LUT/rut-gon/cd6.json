@@ -62,7 +62,7 @@
   {
     "id": "rg-cd6-s15-d109-khoan-a-b-dieu-kien-ny",
     "front": "<p class=\"q\">Điều kiện niêm yết cổ phiếu về vốn, giá trị vốn hóa, thời gian giao dịch trên Upcom và kết quả hoạt động theo Điều 109 Nghị định 155/2020/NĐ-CP?</p>\n<p class=\"q\">a) Vốn điều lệ đã góp từ 30 tỷ đồng trở lên và giá trị vốn hóa tối thiểu 30 tỷ đồng; đã giao dịch trên Upcom tối thiểu 02 năm (trừ đã chào bán ra công chúng, doanh nghiệp cổ phần hóa); ROE năm liền trước năm đăng ký niêm yết tối thiểu 5%, 02 năm liền trước có lãi, không có nợ phải trả quá hạn trên 01 năm, không có lỗ lũy kế<br>b) Vốn điều lệ từ 50 tỷ đồng trở lên; giao dịch trên Upcom tối thiểu 01 năm; ROE tối thiểu 10%<br>c) Chỉ cần vốn điều lệ 30 tỷ đồng hoặc chỉ cần vốn hóa 30 tỷ đồng; không yêu cầu giao dịch trên Upcom<br>d) Vốn điều lệ 30 tỷ đồng trở lên; ROE 03 năm liên tiếp tối thiểu 5%; không yêu cầu không có lỗ lũy kế</p>",
-    "back": "<p class=\"tag\">Đáp án: a</p>\n<ul>\n  <li>Vốn điều lệ đã góp ≥30 tỷ, vốn hóa tối thiểu 30 tỷ (theo giá bình quân/giá tham chiếu 30 phiên).</li>\n  <li>Upcom ≥02 năm (trừ chào bán công chúng/cổ phần hóa).</li>\n  <li>ROE trước ≥5%, 02 năm có lãi, không nợ quá hạn >01 năm, không lỗ lũy kế; b,c,d sai 50/100 tỷ, 10%, 01 năm, 3 năm.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 15 · Nghị định 155/2020/NĐ-CP (điểm a, b, c khoản 1 Điều 109) (chưa xác định căn cứ)</p>"
+    "back": "<p class=\"tag\">Đáp án: a</p>\n<ul>\n  <li>Vốn điều lệ đã góp ≥30 tỷ (BCTC kiểm toán gần nhất), vốn hóa ≥30 tỷ (giá bình quân/tham chiếu 30 phiên/bán lần đầu).</li>\n  <li>ĐHĐCĐ thông qua; Upcom ≥02 năm (trừ chào bán công chúng/cổ phần hóa).</li>\n  <li>ROE trước ≥5%, 02 năm có lãi, không nợ quá hạn >01 năm, không lỗ lũy kế; b,c,d sai 50/100 tỷ, 10%, 3 năm.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 15 · Nghị định 155/2020/NĐ-CP (điểm a, b, c khoản 1 Điều 109)</p>"
   },
   {
     "id": "rg-cd6-s16-d109-khoan-d-e-g",
@@ -127,6 +127,6 @@
   {
     "id": "rg-cd6-d12-hanh-vi-bi-cam",
     "front": "<p class=\"q\">Điều 12 Luật Chứng khoán quy định những hành vi nào bị nghiêm cấm? Vì sao giao dịch khối lượng lớn hoặc đặt lệnh ảo không thể tự động kết luận là thao túng?</p>",
-    "back": "<p class=\"tag\">Ôn tập</p>\n<ul>\n  <li>CD1 đủ 07 nhóm bị cấm (Điều 12); phân tích thao túng.</li>\n  <li>Lớn chưa thao túng; cần tạo cung/cầu/giá giả (khoản 49 Điều 4).</li>\n  <li>Lệnh ảo không chuyển sở hữu/luân chuyển nhóm: thao túng; không suy lệnh hủy vi phạm. Chậm báo: chế tài báo.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 29–31, 52 (slide 52 trùng slide 31) · Luật Chứng khoán 2019, đã sửa đổi bởi Luật 56/2024/QH15 (khoản 49 Điều 4; khoản 3 Điều 12) (chưa xác định căn cứ)</p>"
+    "back": "<p class=\"tag\">Ôn tập</p>\n<ul>\n  <li>CD1 đủ 07 khoản cấm (Điều 12 khoản 1-7); phân tích thao túng.</li>\n  <li>Giao dịch lớn thực chưa thao túng; cần tạo cung/cầu/giá giả (khoản 49 Điều 4).</li>\n  <li>Lệnh ảo không chuyển sở hữu thực/luân chuyển nhóm: thao túng; không suy lệnh hủy vi phạm. Chậm báo: chế tài báo.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 29–31, 52 (slide 52 trùng slide 31) · Luật Chứng khoán 2019, đã sửa đổi bởi Luật 56/2024/QH15 (khoản 49 Điều 4; khoản 3 Điều 12)</p>"
   }
 ]
