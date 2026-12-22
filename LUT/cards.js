@@ -132,17 +132,17 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd1-s31-thao-tung-ttck",
-    front: `<p class="q">Trường hợp nào dưới đây được coi là hành vi thao túng thị trường chứng khoán?</p>
-<p class="q">A. Giao dịch với khối lượng lớn trong một phiên<br>B. Đặt lệnh mua bán không nhằm mục đích giao dịch thực sự<br>C. Chậm công bố thông tin<br>D. Bán khối lượng lớn chứng khoán khi giá giảm sâu</p>`,
-    back: `<p class="tag">Đáp án: B — Đặt lệnh mua, bán không nhằm mục đích giao dịch thực sự</p>
-<p>Đây là dấu hiệu kinh điển của thao túng: đặt lệnh “ảo” để tạo cung – cầu giả tạo, gây hiểu nhầm về khối lượng/giá rồi hủy lệnh hoặc khớp với lệnh của chính mình.</p>
-<p class="tag">Vì sao các đáp án khác không phải thao túng</p>
+    front: `<p class="q">Phát biểu nào mô tả một hành vi có thể cấu thành thao túng thị trường chứng khoán theo định nghĩa hiện hành tại khoản 49 Điều 4 Luật Chứng khoán?</p>
+<p class="q">A. Giao dịch khối lượng lớn trong một phiên, dù là chuyển nhượng thực sự và không có mục đích tạo cung cầu giả tạo<br>B. Đặt lệnh mua và bán cùng loại chứng khoán trong ngày, không dẫn đến chuyển nhượng thực sự quyền sở hữu hoặc quyền sở hữu chỉ luân chuyển trong nhóm, nhằm tạo giá hoặc cung cầu giả tạo<br>C. Chậm công bố thông tin<br>D. Bán khối lượng lớn chứng khoán khi giá giảm sâu, không có hành vi tạo cung cầu giả tạo</p>`,
+    back: `<p class="tag">Đáp án: B</p>
+<p>Luật 56/2024/QH15 bổ sung định nghĩa thao túng tại khoản 49 Điều 4 Luật Chứng khoán. Điểm b nêu hành vi đặt lệnh mua và bán cùng loại chứng khoán trong cùng ngày mà không dẫn đến chuyển nhượng thực sự quyền sở hữu, hoặc quyền sở hữu chỉ luân chuyển giữa các thành viên trong nhóm, nhằm tạo giá hoặc cung cầu giả tạo.</p>
+<p class="tag">Vì sao các đáp án khác không tự thân là thao túng</p>
 <ul>
-  <li><strong>A.</strong> Giao dịch khối lượng lớn trong một phiên: có thể là giao dịch thật, pháp luật không cấm; chỉ bị coi là thao túng nếu kèm mục đích tạo cung cầu giả tạo.</li>
-  <li><strong>C.</strong> Chậm công bố thông tin: vi phạm nghĩa vụ công bố thông tin, xử lý theo chế tài công bố thông tin — không phải thao túng.</li>
-  <li><strong>D.</strong> Bán khối lượng lớn khi giá giảm sâu: quyết định đầu tư/bán thật, không đương nhiên là thao túng.</li>
+  <li><strong>A.</strong> Giao dịch khối lượng lớn có thể là giao dịch thực; khối lượng lớn một mình không đủ kết luận thao túng.</li>
+  <li><strong>C.</strong> Chậm công bố thông tin vi phạm nghĩa vụ công bố thông tin, nhưng không đồng nhất với hành vi thao túng.</li>
+  <li><strong>D.</strong> Bán chứng khoán khi giá giảm không tự thân là thao túng nếu không có hành vi và mục đích tạo cung cầu hoặc giá giả tạo.</li>
 </ul>
-<p class="src">Nguồn: slide 29–31, 52 (slide 52 trùng slide 31) · Luật Chứng khoán 2019 (khoản 3 Điều 12 — hành vi bị nghiêm cấm)</p>`
+<p class="src">Nguồn: slide 29–31, 52 (slide 52 trùng slide 31) · Luật Chứng khoán 2019, đã sửa đổi bởi Luật 56/2024/QH15 (khoản 49 Điều 4; khoản 3 Điều 12)</p>`
   },
   {
     id: "cd1-s34-dang-ky-chao-ban-cong-khai",
@@ -229,8 +229,8 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd1-s50-dinh-chi-giao-dich",
-    front: `<p class="q">Ủy ban Chứng khoán Nhà nước thực hiện đình chỉ giao dịch chứng khoán khi nào?</p><p class="q">A. Tổ chức niêm yết, tổ chức đăng ký giao dịch không có biện pháp khắc phục nguyên nhân dẫn đến việc chứng khoán bị đưa vào diện cảnh báo, kiểm soát, hạn chế giao dịch<br>B. Khối lượng giao dịch quá lớn<br>C. Khi có nhà đầu tư nước ngoài mua vượt tỷ lệ sở hữu<br>D. Không có trường hợp nào</p>`,
-    back: `<p class="tag">Đáp án: A</p><ul><li>Đình chỉ giao dịch đối với chứng khoán là biện pháp bảo vệ thị trường, áp dụng khi tổ chức niêm yết, tổ chức đăng ký giao dịch không khắc phục được nguyên nhân khiến chứng khoán bị đưa vào diện cảnh báo, kiểm soát, hạn chế giao dịch (Nghị định 155/2020/NĐ-CP quy định về đưa chứng khoán vào diện cảnh báo, kiểm soát, hạn chế giao dịch và tạm ngừng, đình chỉ giao dịch).</li><li>B, C không phải căn cứ đình chỉ giao dịch; D sai vì A là căn cứ đúng.</li></ul><p class="src">Nguồn: slide 50 · Luật Chứng khoán 2019 (Điều 9) · Nghị định 155/2020/NĐ-CP</p>`
+    front: `<p class="q">Theo Luật Chứng khoán hiện hành, Sở giao dịch chứng khoán Việt Nam và Ủy ban Chứng khoán Nhà nước đình chỉ giao dịch chứng khoán trong trường hợp nào?</p><p class="q">A. Sở giao dịch chứng khoán Việt Nam đình chỉ khi tổ chức niêm yết, tổ chức đăng ký giao dịch không có biện pháp khắc phục nguyên nhân khiến chứng khoán vào diện cảnh báo, kiểm soát, hạn chế giao dịch<br>B. Sở giao dịch chứng khoán Việt Nam đình chỉ khi giá hoặc khối lượng giao dịch biến động bất thường<br>C. Ủy ban Chứng khoán Nhà nước đình chỉ giao dịch cổ phiếu bất kỳ khi nhà đầu tư nước ngoài vượt tỷ lệ sở hữu<br>D. Sở giao dịch chứng khoán Việt Nam và Ủy ban Chứng khoán Nhà nước không có quyền đình chỉ giao dịch chứng khoán</p>`,
+    back: `<p class="tag">Đáp án: A và B</p><ul><li><strong>Sở giao dịch chứng khoán Việt Nam:</strong> có quyền tạm ngừng, đình chỉ giao dịch đối với một hoặc một số chứng khoán khi giá hoặc khối lượng giao dịch biến động bất thường; tổ chức niêm yết, tổ chức đăng ký giao dịch không khắc phục nguyên nhân khiến chứng khoán bị đưa vào diện cảnh báo, kiểm soát, hạn chế giao dịch; hoặc khi cần bảo vệ quyền, lợi ích hợp pháp của nhà đầu tư và bảo đảm ổn định, an toàn thị trường (điểm d khoản 1 Điều 46 Luật Chứng khoán).</li><li><strong>Ủy ban Chứng khoán Nhà nước:</strong> có thẩm quyền tạm ngừng, đình chỉ một phần hoặc toàn bộ hoạt động giao dịch của Sở giao dịch chứng khoán Việt Nam và công ty con trong các trường hợp tại Điều 49 Luật Chứng khoán; không phải đình chỉ giao dịch một mã chứng khoán vì lý do nhà đầu tư nước ngoài vượt tỷ lệ sở hữu.</li><li><strong>Lưu ý về slide 50:</strong> slide nêu đúng căn cứ A nhưng quy thuộc thẩm quyền cho Ủy ban Chứng khoán Nhà nước; theo Điều 46 hiện hành, đây là thẩm quyền của Sở giao dịch chứng khoán Việt Nam.</li></ul><p class="src">Nguồn: slide 50 (ghi chú theo luật hiện hành) · Luật Chứng khoán 2019, đã sửa đổi bởi Luật 56/2024/QH15 (điểm d khoản 1 Điều 46; Điều 49)</p>`
   },
   {
     id: "cd1-s51-trinh-tu-thanh-lap-ctck",
@@ -271,10 +271,10 @@ window.SUBJECT_DATA["luat-ck"] = [
 <p class="q">A. 12 giờ<br>B. 24 giờ<br>C. 36 giờ<br>D. 48 giờ</p>`,
     back: `<p class="tag">Đáp án: B — 24 giờ</p>
 <ul>
-  <li>Theo Thông tư 96/2020/TT-BTC hướng dẫn công bố thông tin trên thị trường chứng khoán, công ty đại chúng phải công bố thông tin bất thường trong thời hạn 24 giờ kể từ khi xảy ra sự kiện.</li>
-  <li>12, 36, 48 giờ không đúng thời hạn luật định.</li>
+  <li>Theo Thông tư 96/2020/TT-BTC, công ty đại chúng phải công bố các sự kiện bất thường thuộc danh mục quy định trong thời hạn 24 giờ kể từ khi xảy ra sự kiện.</li>
+  <li>Không phải mọi sự kiện trọng yếu đều có cùng thời hạn; một số nghĩa vụ công bố thông tin có thời hạn riêng được quy định cụ thể tại Thông tư 96/2020/TT-BTC. Thẻ này hỏi mốc chung của sự kiện bất thường.</li>
 </ul>
-<p class="src">Nguồn: slide 56 · Thông tư 96/2020/TT-BTC (quy định công bố thông tin bất thường)</p>`
+<p class="src">Nguồn: slide 56 · Thông tư 96/2020/TT-BTC (Điều 11)</p>`
   },
   {
     id: "cd1-s57-to-chuc-kinh-doanh-chung-khoan",
@@ -406,14 +406,15 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd1-s68-tham-quyen-xu-phat",
-    front: `<p class="q">Người có thẩm quyền xử phạt vi phạm hành chính trong lĩnh vực chứng khoán và thị trường chứng khoán là:</p>
-<p class="q">A. Chủ tịch Ủy ban Chứng khoán Nhà nước; Chánh thanh tra Ủy ban Chứng khoán Nhà nước; Trưởng đoàn thanh tra chuyên ngành của Ủy ban Chứng khoán Nhà nước; Chủ tịch Ủy ban nhân dân cấp tỉnh<br>B. Bộ trưởng Bộ Tài chính; Chủ tịch Ủy ban Chứng khoán Nhà nước; Chánh thanh tra Ủy ban Chứng khoán Nhà nước<br>C. Bộ trưởng Bộ Tài chính; Chủ tịch Ủy ban Chứng khoán Nhà nước<br>D. Chủ tịch Ủy ban Chứng khoán Nhà nước; Chánh thanh tra Ủy ban Chứng khoán Nhà nước; Trưởng đoàn thanh tra chuyên ngành của Ủy ban Chứng khoán Nhà nước; Chủ tịch Ủy ban nhân dân các cấp</p>`,
-    back: `<p class="tag">Đáp án: A</p>
+    front: `<p class="q">Theo Điều 47 Nghị định 156/2020/NĐ-CP hiện hành, chức danh nào có thẩm quyền xử phạt vi phạm hành chính trong lĩnh vực chứng khoán, và mức phạt tối đa của Giám đốc Sở Tài chính là bao nhiêu?</p>`,
+    back: `<p class="tag">Các chức danh và thẩm quyền cốt lõi</p>
 <ul>
-  <li>Theo Nghị định 156/2020/NĐ-CP (được sửa đổi, bổ sung) quy định xử phạt vi phạm hành chính trong lĩnh vực chứng khoán và thị trường chứng khoán, thẩm quyền xử phạt gồm: Chủ tịch Ủy ban Chứng khoán Nhà nước; Chánh thanh tra Ủy ban Chứng khoán Nhà nước; Trưởng đoàn thanh tra chuyên ngành của Ủy ban Chứng khoán Nhà nước; Chủ tịch Ủy ban nhân dân cấp tỉnh.</li>
-  <li>B, C sai vì không bao gồm Bộ trưởng Bộ Tài chính trong danh sách này; D sai vì chỉ Chủ tịch Ủy ban nhân dân cấp tỉnh, không phải Ủy ban nhân dân các cấp.</li>
+  <li><strong>Giám đốc Sở Tài chính, Chánh Thanh tra Chứng khoán Nhà nước, Trưởng đoàn kiểm tra do Chủ tịch Ủy ban Chứng khoán Nhà nước thành lập:</strong> có quyền cảnh cáo; phạt tối đa 2.400.000.000 đồng đối với tổ chức và 1.200.000.000 đồng đối với cá nhân; đình chỉ hoạt động giao dịch chứng khoán có thời hạn; tước quyền sử dụng giấy chứng nhận đăng ký hoạt động văn phòng đại diện, chứng chỉ hành nghề chứng khoán có thời hạn; áp dụng hình thức xử phạt bổ sung và biện pháp khắc phục hậu quả theo nghị định.</li>
+  <li><strong>Trưởng đoàn thanh tra Thanh tra Chứng khoán Nhà nước:</strong> có quyền cảnh cáo; phạt tối đa 1.500.000.000 đồng đối với tổ chức và 750.000.000 đồng đối với cá nhân; tịch thu tang vật, phương tiện vi phạm và áp dụng biện pháp khắc phục hậu quả.</li>
+  <li><strong>Chủ tịch Ủy ban Chứng khoán Nhà nước và Chủ tịch Ủy ban nhân dân cấp tỉnh:</strong> có thẩm quyền phạt đến mức tối đa áp dụng trong lĩnh vực chứng khoán và áp dụng các hình thức, biện pháp được nghị định quy định.</li>
+  <li><strong>Lưu ý về slide 68:</strong> danh sách cũ không còn đầy đủ; Nghị định 306/2025/NĐ-CP, hiệu lực từ 09/01/2026, bổ sung Giám đốc Sở Tài chính và Trưởng đoàn kiểm tra do Chủ tịch Ủy ban Chứng khoán Nhà nước thành lập, đồng thời quy định riêng quyền hạn của Trưởng đoàn thanh tra Chứng khoán Nhà nước.</li>
 </ul>
-<p class="src">Nguồn: slide 68 · Nghị định 156/2020/NĐ-CP (quy định thẩm quyền xử phạt vi phạm hành chính về chứng khoán)</p>`
+<p class="src">Nguồn: slide 68 (ghi chú theo luật hiện hành) · Nghị định 156/2020/NĐ-CP, Điều 47, được sửa đổi bởi Nghị định 128/2021/NĐ-CP và Nghị định 306/2025/NĐ-CP</p>`
   },
   {
     id: "cd2-s13-dang-ky-ctdc-va-chao-ban-lan-dau",
@@ -471,12 +472,12 @@ window.SUBJECT_DATA["luat-ck"] = [
   {
     id: "cd2-s21-22-thong-bao-ty-le-so-huu-nuoc-ngoai",
     front: `<p class="q">Công ty đại chúng phải thông báo tỷ lệ sở hữu nước ngoài tối đa trong thời hạn nào, và phải thông báo trước khi nộp hồ sơ nào?</p><p class="q">A. 07 ngày làm việc　B. 01 tháng　C. 10 ngày làm việc　D. 01 năm</p>`,
-    back: `<p class="tag">Đáp án: A — 07 ngày làm việc; và phải thông báo trước mọi hồ sơ sau</p>
+    back: `<p class="tag">Đáp án: A — 07 ngày làm việc; và phải thông báo trước các hồ sơ luật định</p>
 <ul>
   <li>Thời hạn: 07 ngày làm việc kể từ ngày Ủy ban Chứng khoán Nhà nước xác nhận hoàn tất việc đăng ký công ty đại chúng.</li>
-  <li>Đồng thời phải thông báo tỷ lệ sở hữu nước ngoài tối đa trước khi nộp hồ sơ đăng ký niêm yết hoặc chuyển niêm yết; đăng ký giao dịch; đăng ký chào bán hoặc phát hành chứng khoán; và trường hợp cổ đông công ty chào bán cổ phiếu ra công chúng.</li>
+  <li>Thông báo trước khi nộp hồ sơ trong các trường hợp được quy định tại Nghị định 155/2020/NĐ-CP, bao gồm đăng ký niêm yết/chuyển niêm yết, đăng ký giao dịch, đăng ký chào bán hoặc phát hành chứng khoán, và một số trường hợp cổ đông công ty chào bán cổ phiếu ra công chúng; không khái quát thành “mọi hồ sơ”.</li>
 </ul>
-<p class="src">Nguồn: slide 19, 21, 22 · Nghị định 155/2020/NĐ-CP (Điều 141)</p>`
+<p class="src">Nguồn: slide 19, 21, 22 · Nghị định 155/2020/NĐ-CP (Điều 141, đã sửa đổi, bổ sung)</p>`
   },
   {
     id: "cd2-s23-huy-tu-cach-bai-toan",
@@ -708,20 +709,20 @@ window.SUBJECT_DATA["luat-ck"] = [
   {
     id: "cd3-04",
     front: `<p class="q">Vốn điều lệ tối thiểu để cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán theo từng nghiệp vụ là bao nhiêu?</p>`,
-    back: `<p class="tag">Bảng vốn điều lệ tối thiểu theo nghiệp vụ</p>
+    back: `<p class="tag">Vốn điều lệ tối thiểu theo nghiệp vụ cơ bản</p>
 <ul>
   <li>Môi giới chứng khoán: 25 tỷ đồng.</li>
-  <li>Tự doanh chứng khoán: 50 tỷ đồng đối với cổ phiếu, trái phiếu, chứng quyền có bảo đảm; 100 tỷ đồng đối với chứng khoán phái sinh.</li>
+  <li>Tự doanh chứng khoán: 50 tỷ đồng.</li>
   <li>Bảo lãnh phát hành chứng khoán: 165 tỷ đồng.</li>
   <li>Tư vấn đầu tư chứng khoán: 10 tỷ đồng.</li>
-  <li>Lưu ký chứng khoán: 120 tỷ đồng.</li>
 </ul>
-<p class="tag">Lưu ý</p>
+<p class="tag">Lưu ý phân biệt</p>
 <ul>
-  <li>Vốn góp vào công ty chứng khoán phải bằng đồng Việt Nam; mức tối thiểu cho từng nghiệp vụ do Chính phủ quy định.</li>
-  <li>Cộng dồn theo nghiệp vụ: làm thêm nghiệp vụ có mức vốn cao hơn phải đáp ứng mức vốn của nghiệp vụ đó (ví dụ tự doanh kèm môi giới, bảo lãnh phát hành kèm tự doanh).</li>
+  <li>Đề nghị cấp phép nhiều nghiệp vụ thì vốn tối thiểu bằng tổng mức vốn tương ứng với từng nghiệp vụ; mức vốn điều lệ được quy định tại Điều 175 Nghị định 155/2020/NĐ-CP.</li>
+  <li>120 tỷ đồng là vốn tối thiểu cấp cho chi nhánh công ty chứng khoán nước ngoài tại Việt Nam theo Luật Chứng khoán, không phải vốn điều lệ tối thiểu cho nghiệp vụ lưu ký của công ty chứng khoán trong nước.</li>
+  <li>Điều kiện vốn để kinh doanh chứng khoán phái sinh quy định riêng: tự doanh phải có vốn chủ sở hữu trên 600 tỷ đồng, tư vấn phái sinh từ 250 tỷ đồng, kết hợp cả hai từ 800 tỷ đồng trở lên; đây không phải các mức vốn điều lệ trong danh mục nghiệp vụ cơ bản ở trên.</li>
 </ul>
-<p class="src">Nguồn: slide 17 (25 tỷ), 19 (50/100 tỷ), 20 (165 tỷ), 22 (10 tỷ) · Luật Chứng khoán 2019 (khoản 1 Điều 74) · Nghị định 155/2020/NĐ-CP</p>`
+<p class="src">Nguồn: slide 17 (25 tỷ), 19 (50 tỷ), 20 (165 tỷ), 22 (10 tỷ), 24 (vốn phái sinh) · Luật Chứng khoán 2019 (khoản 1 Điều 74) · Nghị định 155/2020/NĐ-CP (Điều 175)</p>`
   },
   {
     id: "cd3-05",
@@ -755,7 +756,7 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd3-07",
-    front: `<p class="q">Hồ sơ đề nghị cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán gồm những tài liệu nào? Ủy ban Chứng khoán Nhà nước xử lý hồ sơ trong thời hạn bao lâu?</p>`,
+    front: `<p class="q">Hồ sơ đề nghị cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán cần gồm những nhóm tài liệu nào? Luật quy định thời hạn xử lý hồ sơ đầy đủ, hợp lệ là bao lâu?</p>`,
     back: `<p class="tag">Hồ sơ (slide 9)</p>
 <ul>
   <li>Giấy đề nghị cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán; thuyết minh cơ sở vật chất cho nghiệp vụ; phương án nhân sự; phương án hoạt động; dự thảo điều lệ công ty.</li>
@@ -764,7 +765,7 @@ window.SUBJECT_DATA["luat-ck"] = [
 <p class="tag">Thời hạn xử lý</p>
 <ul>
   <li>Theo Luật Chứng khoán: trong thời hạn 30 ngày kể từ ngày nhận hồ sơ đầy đủ và hợp lệ, Ủy ban Chứng khoán Nhà nước cấp hoặc từ chối cấp Giấy phép; từ chối phải trả lời bằng văn bản và nêu rõ lý do.</li>
-  <li>Theo trình tự slide 9: công bố bổ sung tài liệu hồ sơ sau 20 ngày; hoàn thiện hồ sơ sau 30 ngày (chấp thuận nguyên tắc); trong thời hạn 90 ngày thông báo bằng văn bản và thực hiện phong tỏa tài sản rồi cấp Giấy phép.</li>
+  <li>Các mốc 20 ngày, 30 ngày “chấp thuận nguyên tắc” và 90 ngày là trình tự được ghi trong slide 9; không gộp với thời hạn luật định 30 ngày và cần đối chiếu thủ tục hiện hành tại Điều 176–180 Nghị định 155/2020/NĐ-CP trước khi dùng để ôn mốc thời gian.</li>
   <li>Sau khi được cấp Giấy phép mới thực hiện đăng ký doanh nghiệp theo Luật Doanh nghiệp.</li>
 </ul>
 <p class="src">Nguồn: slide 9 · Luật Chứng khoán 2019 (khoản 1 Điều 71; Điều 79)</p>`
@@ -865,8 +866,9 @@ window.SUBJECT_DATA["luat-ck"] = [
 </ul>
 <p class="tag">Điều kiện và yêu cầu</p>
 <ul>
-  <li>Phải được cấp phép nghiệp vụ môi giới chứng khoán trước; vốn điều lệ tối thiểu 50 tỷ đồng (100 tỷ đồng đối với chứng khoán phái sinh); có nhân sự được cấp chứng chỉ hành nghề phù hợp với nghiệp vụ tự doanh.</li>
+  <li>Phải được cấp phép nghiệp vụ môi giới chứng khoán trước; vốn điều lệ tối thiểu 50 tỷ đồng; có nhân sự được cấp chứng chỉ hành nghề phù hợp với nghiệp vụ tự doanh.</li>
   <li>Tách biệt việc quản lý tài khoản tự doanh với tài khoản giao dịch của khách hàng; ưu tiên thực hiện lệnh của khách hàng trước lệnh của chính công ty.</li>
+  <li>Điều kiện vốn để kinh doanh chứng khoán phái sinh là điều kiện riêng, không thay đổi mức vốn điều lệ cho nghiệp vụ tự doanh cơ bản (xem thẻ cd3-17).</li>
 </ul>
 <p class="tag">Quy trình (slide 19)</p>
 <p>Phân tích, đánh giá thị trường chứng khoán và chứng khoán theo hướng từ trên xuống (top-down); xây dựng chiến lược kinh doanh ngắn hạn, trung hạn, dài hạn; cấp quyết định đầu tư và tỷ trọng do trưởng phòng, giám đốc hoặc hội đồng đầu tư quyết định.</p>
@@ -1180,18 +1182,19 @@ window.SUBJECT_DATA["luat-ck"] = [
   {
     id: "cd4-s65-70-xu-phat-chao-ban",
     front: `<p class="q">Mức phạt hành chính trọng tâm với vi phạm hồ sơ và thực hiện chào bán chứng khoán ra công chúng?</p>`,
-    back: `<p class="tag">Vi phạm hồ sơ đăng ký chào bán</p>
+    back: `<p class="tag">Vi phạm hồ sơ đăng ký chào bán ra công chúng — Điều 9</p>
 <ul>
-  <li>Không sửa đổi, bổ sung khi phát hiện thông tin không chính xác hoặc bỏ sót: phạt tiền 100–150 triệu đồng.</li>
-  <li>Lập, xác nhận hồ sơ có thông tin sai lệch, sai sự thật hoặc che giấu sự thật: phạt tiền 400–500 triệu đồng.</li>
-  <li>Làm giả giấy tờ, xác nhận trên giấy tờ giả mạo chứng minh đủ điều kiện chào bán: phạt tiền 2.500–3.000 triệu đồng, kèm tịch thu giấy tờ giả và buộc thu hồi chứng khoán, hoàn trả tiền mua cộng lãi tiền gửi không kỳ hạn cho nhà đầu tư.</li>
+  <li>Không sửa đổi, bổ sung khi phát hiện thông tin không chính xác, bỏ sót hoặc có thông tin liên quan: phạt tiền 100–150 triệu đồng.</li>
+  <li>Lập hoặc xác nhận hồ sơ có thông tin sai lệch, sai sự thật hoặc che giấu sự thật: phạt tiền 400–500 triệu đồng.</li>
+  <li>Làm giả giấy tờ, xác nhận trên giấy tờ giả mạo chứng minh đủ điều kiện chào bán: phạt tiền 2.500–3.000 triệu đồng và tịch thu giấy tờ giả.</li>
 </ul>
-<p class="tag">Vi phạm thực hiện chào bán</p>
+<p class="tag">Vi phạm thực hiện chào bán ra công chúng — Điều 10</p>
 <ul>
-  <li>Chào bán khi chưa đủ điều kiện, chưa nộp hồ sơ hoặc chưa được cấp Giấy chứng nhận: phạt tiền 500–600 triệu đồng.</li>
-  <li>Chào bán sai phương án đã đăng ký; thay đổi mục đích/phương án sử dụng tiền thu được không qua Đại hội đồng cổ đông (hoặc chưa được ủy quyền), thay đổi từ 50% trở lên số tiền thu được: phạt tiền 300–400 triệu đồng, kèm buộc thu hồi chứng khoán và hoàn trả tiền cho nhà đầu tư.</li>
+  <li>Chào bán khi chưa đủ điều kiện, không nộp hồ sơ hoặc chưa được cấp giấy chứng nhận: phạt tiền 500–600 triệu đồng.</li>
+  <li>Chào bán không đúng phương án hoặc thay đổi phương án sử dụng tiền không đúng thẩm quyền, kể cả khi mức thay đổi được Đại hội đồng cổ đông ủy quyền đạt từ 50% trở lên: phạt tiền 300–400 triệu đồng.</li>
+  <li>Biện pháp thu hồi chứng khoán và hoàn trả tiền cộng lãi phụ thuộc đúng khoản vi phạm: khoản 5 Điều 9 yêu cầu hoàn trả cộng lãi trong thời hạn 60 ngày đối với hành vi tại khoản 2, 3; khoản 8 Điều 10 quy định thu hồi, hoàn trả cộng lãi với các trường hợp được liệt kê ở khoản 4–6. Không gộp một thời hạn hay biện pháp cho mọi hành vi.</li>
 </ul>
-<p class="src">Nguồn: slide 65–70 · Nghị định 156/2020/NĐ-CP (sửa đổi bởi Nghị định 128/2021/NĐ-CP, Nghị định 306/2025/NĐ-CP)</p>`
+<p class="src">Nguồn: slide 65–70 (đối chiếu, cập nhật theo luật hiện hành) · Nghị định 156/2020/NĐ-CP (Điều 9, Điều 10), được sửa đổi bởi Nghị định 128/2021/NĐ-CP và Nghị định 306/2025/NĐ-CP · Văn bản hợp nhất 17/VBHN-BTC</p>`
   },
   {
     id: "cd5-01",
@@ -1448,14 +1451,14 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd6-s15-d109-khoan-a-b-dieu-kien-ny",
-    front: `<p class="q">Điều kiện niêm yết cổ phiếu về vốn, thời gian giao dịch trên Upcom và kết quả hoạt động theo Điều 109 Nghị định 155/2020/NĐ-CP?</p>
-<p class="q">a) Vốn điều lệ đã góp từ 30 tỷ đồng trở lên hoặc giá trị vốn hóa tối thiểu 30 tỷ đồng; đã giao dịch trên Upcom tối thiểu 02 năm (trừ đã chào bán ra công chúng, doanh nghiệp cổ phần hóa); ROE năm liền trước năm đăng ký niêm yết tối thiểu 5%, 02 năm liền trước có lãi, không có nợ phải trả quá hạn trên 01 năm, không có lỗ lũy kế<br>b) Vốn điều lệ từ 50 tỷ đồng trở lên; giao dịch trên Upcom tối thiểu 01 năm; ROE tối thiểu 10%<br>c) Vốn hóa tối thiểu 100 tỷ đồng; không yêu cầu thời gian giao dịch trên Upcom<br>d) Vốn điều lệ 30 tỷ đồng trở lên; ROE 03 năm liên tiếp tối thiểu 5%; không yêu cầu không có lỗ lũy kế</p>`,
+    front: `<p class="q">Điều kiện niêm yết cổ phiếu về vốn, giá trị vốn hóa, thời gian giao dịch trên Upcom và kết quả hoạt động theo Điều 109 Nghị định 155/2020/NĐ-CP?</p>
+<p class="q">a) Vốn điều lệ đã góp từ 30 tỷ đồng trở lên và giá trị vốn hóa tối thiểu 30 tỷ đồng; đã giao dịch trên Upcom tối thiểu 02 năm (trừ đã chào bán ra công chúng, doanh nghiệp cổ phần hóa); ROE năm liền trước năm đăng ký niêm yết tối thiểu 5%, 02 năm liền trước có lãi, không có nợ phải trả quá hạn trên 01 năm, không có lỗ lũy kế<br>b) Vốn điều lệ từ 50 tỷ đồng trở lên; giao dịch trên Upcom tối thiểu 01 năm; ROE tối thiểu 10%<br>c) Chỉ cần vốn điều lệ 30 tỷ đồng hoặc chỉ cần vốn hóa 30 tỷ đồng; không yêu cầu giao dịch trên Upcom<br>d) Vốn điều lệ 30 tỷ đồng trở lên; ROE 03 năm liên tiếp tối thiểu 5%; không yêu cầu không có lỗ lũy kế</p>`,
     back: `<p class="tag">Đáp án: a — Điều 109 Nghị định 155/2020/NĐ-CP</p>
 <ul>
-  <li><strong>điểm a:</strong> là công ty cổ phần có vốn điều lệ đã góp tại thời điểm đăng ký niêm yết từ 30 tỷ đồng trở lên căn cứ báo cáo tài chính gần nhất được kiểm toán, đồng thời giá trị vốn hóa đạt tối thiểu 30 tỷ đồng tính theo bình quân gia quyền giá thanh toán cổ phiếu trong đợt chào bán ra công chúng gần nhất, hoặc giá tham chiếu cổ phiếu giao dịch trên hệ thống giao dịch Upcom trung bình 30 phiên gần nhất trước thời điểm nộp hồ sơ, hoặc bình quân gia quyền giá thanh toán trong đợt bán cổ phần lần đầu của doanh nghiệp cổ phần hóa.</li>
-  <li><strong>điểm b:</strong> đã được Đại hội đồng cổ đông thông qua việc niêm yết; đã giao dịch trên hệ thống giao dịch Upcom tối thiểu 02 năm, trừ trường hợp tổ chức đăng ký niêm yết đã chào bán cổ phiếu ra công chúng, doanh nghiệp cổ phần hóa.</li>
-  <li><strong>điểm c:</strong> tỷ lệ lợi nhuận sau thuế trên vốn chủ sở hữu (ROE) năm liền trước năm đăng ký niêm yết tối thiểu 5% và hoạt động kinh doanh của 02 năm liền trước năm đăng ký niêm yết phải có lãi; không có các khoản nợ phải trả quá hạn trên 01 năm tính đến thời điểm đăng ký niêm yết; không có lỗ lũy kế căn cứ báo cáo tài chính năm gần nhất được kiểm toán hoặc báo cáo tài chính bán niên được soát xét (trường hợp đăng ký niêm yết sau ngày kết thúc kỳ lập báo cáo tài chính bán niên).</li>
-  <li><strong>b, c, d sai:</strong> các mốc 50 tỷ, 100 tỷ, ROE 10%, 01 năm Upcom, ROE 3 năm đều không đúng số của Điều 109.</li>
+  <li><strong>Vốn và vốn hóa:</strong> là công ty cổ phần có vốn điều lệ đã góp tại thời điểm đăng ký niêm yết từ 30 tỷ đồng trở lên, đồng thời giá trị vốn hóa tối thiểu 30 tỷ đồng. Vốn hóa được tính theo bình quân gia quyền giá thanh toán trong đợt chào bán ra công chúng gần nhất, hoặc giá tham chiếu bình quân 30 phiên Upcom liền trước khi nộp hồ sơ, hoặc bình quân gia quyền giá thanh toán trong đợt bán cổ phần lần đầu của doanh nghiệp cổ phần hóa.</li>
+  <li><strong>Giao dịch Upcom:</strong> phải được Đại hội đồng cổ đông thông qua niêm yết và đã giao dịch tối thiểu 02 năm, trừ tổ chức đã chào bán cổ phiếu ra công chúng hoặc doanh nghiệp cổ phần hóa.</li>
+  <li><strong>Kết quả hoạt động:</strong> ROE năm liền trước tối thiểu 5%; hoạt động kinh doanh của 02 năm liền trước có lãi; không có khoản nợ phải trả quá hạn trên 01 năm; không có lỗ lũy kế theo báo cáo tài chính gần nhất áp dụng.</li>
+  <li><strong>b, c, d sai:</strong> các mốc 50 tỷ, 100 tỷ, ROE 10%, 01 năm Upcom, ROE 3 năm không đúng; vốn 30 tỷ và vốn hóa 30 tỷ đều phải đồng thời đạt, không phải lựa chọn thay thế nhau.</li>
 </ul>
 <p class="src">Nguồn: slide 15 · Nghị định 155/2020/NĐ-CP (điểm a, b, c khoản 1 Điều 109)</p>`
   },
@@ -1624,17 +1627,15 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd6-d12-hanh-vi-bi-cam",
-    front: `<p class="q">Nêu các hành vi bị nghiêm cấm chủ yếu trong hoạt động về chứng khoán và thị trường chứng khoán theo Điều 12 Luật Chứng khoán 2019.</p>`,
-    back: `<p class="tag">Các hành vi bị nghiêm cấm — Điều 12 Luật Chứng khoán 2019</p>
+    front: `<p class="q">Điều 12 Luật Chứng khoán quy định những hành vi nào bị nghiêm cấm? Vì sao giao dịch khối lượng lớn hoặc đặt lệnh ảo không thể tự động kết luận là thao túng?</p>`,
+    back: `<p class="tag">Nguyên tắc ôn tập</p>
+<p>Thẻ CD1 đã liệt kê đầy đủ 07 nhóm hành vi bị nghiêm cấm theo Điều 12; thẻ này chỉ nhấn mạnh cách phân tích câu hỏi thao túng, tránh học lặp danh sách.</p>
 <ul>
-  <li><strong>khoản 1:</strong> trực tiếp hoặc gián tiếp thực hiện hành vi gian lận, lừa đảo, làm giả tài liệu, tạo dựng thông tin sai sự thật hoặc công bố thông tin sai lệch, che giấu thông tin, bỏ sót thông tin cần thiết gây hiểu nhầm nghiêm trọng làm ảnh hưởng đến hoạt động chào bán, niêm yết, giao dịch, kinh doanh, đầu tư chứng khoán, cung cấp dịch vụ về chứng khoán.</li>
-  <li><strong>khoản 2 (giao dịch nội bộ):</strong> sử dụng thông tin nội bộ để mua, bán chứng khoán cho chính mình hoặc cho người khác; tiết lộ, cung cấp thông tin nội bộ hoặc tư vấn cho người khác mua, bán chứng khoán trên cơ sở thông tin nội bộ.</li>
-  <li><strong>khoản 3 (thao túng thị trường):</strong> sử dụng một hoặc nhiều tài khoản giao dịch của mình hoặc của người khác hoặc thông đồng để thực hiện việc mua, bán chứng khoán nhằm tạo ra cung, cầu giả tạo; giao dịch bằng hình thức cấu kết, lôi kéo người khác mua, bán để thao túng giá chứng khoán; kết hợp hoặc sử dụng các phương pháp giao dịch khác hoặc kết hợp tung tin đồn sai sự thật, cung cấp thông tin sai lệch ra công chúng để thao túng giá chứng khoán.</li>
-  <li><strong>khoản 4:</strong> kinh doanh chứng khoán, cung cấp dịch vụ về chứng khoán khi chưa được Ủy ban Chứng khoán Nhà nước cấp giấy phép, giấy chứng nhận hoặc chấp thuận; <strong>khoản 5:</strong> sử dụng tài khoản, tài sản của khách hàng khi không được ủy thác hoặc trái pháp luật, lạm dụng tín nhiệm chiếm đoạt tài sản khách hàng.</li>
-  <li><strong>khoản 6:</strong> cho người khác mượn tài khoản để giao dịch chứng khoán, đứng tên sở hữu chứng khoán hộ người khác dẫn đến hành vi thao túng giá chứng khoán; <strong>khoản 7:</strong> tổ chức thị trường giao dịch chứng khoán trái quy định của Luật.</li>
-  <li>Hệ quả với niêm yết: tổ chức niêm yết bị xử lý vi phạm về hành vi tại khoản 1, 2, 3, 7 Điều 12 sẽ bị hủy bỏ niêm yết bắt buộc (điểm l khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP).</li>
+  <li>Giao dịch khối lượng lớn không tự thân là thao túng nếu là giao dịch thực sự; phải xem có hành vi và mục đích tạo cung, cầu hoặc giá giả tạo theo định nghĩa thao túng hiện hành tại khoản 49 Điều 4 Luật Chứng khoán hay không.</li>
+  <li>Đặt lệnh mua, bán không dẫn đến chuyển nhượng thực sự quyền sở hữu, hoặc quyền sở hữu chỉ luân chuyển giữa các thành viên trong nhóm để tạo giá, cung cầu giả tạo, là một dấu hiệu thao túng cụ thể; không suy rộng rằng mọi lệnh bị hủy đều cấu thành vi phạm.</li>
+  <li>Chậm công bố thông tin được xử lý theo nghĩa vụ và chế tài công bố thông tin; bản thân hành vi chậm công bố không đồng nhất với thao túng.</li>
 </ul>
-<p class="src">Nguồn: Luật Chứng khoán 2019 (Điều 12; điểm l khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP)</p>`
+<p class="src">Nguồn: slide 29–31, 52 (slide 52 trùng slide 31) · Luật Chứng khoán 2019, đã sửa đổi bởi Luật 56/2024/QH15 (khoản 49 Điều 4; khoản 3 Điều 12)</p>`
   },
   {
     id: "cd7-01",
@@ -1650,7 +1651,7 @@ window.SUBJECT_DATA["luat-ck"] = [
   <li><strong>Lưu ký:</strong> an toàn, rõ ràng, bảo mật và thuận tiện giao dịch chứng khoán cho nhà đầu tư.</li>
   <li><strong>Bù trừ, thanh toán:</strong> chính xác, nhanh và hướng tới mọi giao dịch đều được thanh toán đầy đủ, đúng hạn.</li>
 </ul>
-<p class="src">Nguồn: bản 2024 slide 1 và ghi chú slide 1 · bản Anh Dũng 09.2025 slide 6 · bản rà soát TT145 slide 6, 36-37 · Luật Chứng khoán 2019 · Nghị định 155/2020/NĐ-CP · Thông tư 119/2020/TT-BTC, Thông tư 68/2024/TT-BTC, Thông tư 18/2025/TT-BTC; Thông tư 145/2026/TT-BTC thay thế Thông tư 119/2020/TT-BTC từ 16/11/2026 theo bản rà soát TT145 slide 10</p>`
+<p class="src">Nguồn: bản 2024 slide 1 và ghi chú slide 1 · bản Anh Dũng 09.2025 slide 6 · bản rà soát TT145 slide 6, 36-37 · Luật Chứng khoán 2019 · Nghị định 155/2020/NĐ-CP · Thông tư 119/2020/TT-BTC, 68/2024/TT-BTC, 18/2025/TT-BTC; Thông tư 145/2026/TT-BTC (hiệu lực 16/11/2026; thay thế TT119)</p>`
   },
   {
     id: "cd7-02",
@@ -1679,12 +1680,12 @@ window.SUBJECT_DATA["luat-ck"] = [
 <p class="tag">Nghĩa vụ của VSDC</p>
 <ul>
   <li>Giám sát đăng ký, lưu ký, bù trừ, thanh toán; giám sát tỷ lệ sở hữu của nhà đầu tư nước ngoài và việc tuân thủ nghĩa vụ của thành viên (khoản 2 Điều 55 Luật Chứng khoán) — thành viên lưu ký phải tuân thủ các điểm b, d, đ, g, h, i, l, m khoản 2 Điều 55.</li>
-  <li>Bảo mật thông tin sở hữu của khách hàng; từ chối phong tỏa, cầm giữ, trích chuyển, trích lục khi không có sự đồng ý của khách hàng, trừ yêu cầu của cơ quan có thẩm quyền hoặc kiểm toán viên kiểm toán báo cáo tài chính.</li>
-  <li>Quản lý tách biệt tài sản của khách hàng với tài sản của VSDC và tách biệt các quỹ hỗ trợ thanh toán, quỹ bù trừ, quỹ phòng ngừa rủi ro nghiệp vụ; bồi thường thiệt hại cho khách hàng khi không thực hiện nghĩa vụ gây thiệt hại, trừ trường hợp bất khả kháng.</li>
+  <li>Bảo mật thông tin sở hữu của khách hàng; từ chối phong tỏa, cầm giữ, trích chuyển, trích lục khi không có sự đồng ý của khách hàng, trừ trường hợp có yêu cầu của cơ quan có thẩm quyền hoặc yêu cầu cung cấp thông tin của kiểm toán viên kiểm toán báo cáo tài chính theo quy định.</li>
+  <li>Quản lý tách biệt tài sản của khách hàng với tài sản của VSDC và tách biệt các quỹ hỗ trợ thanh toán, quỹ bù trừ, quỹ phòng ngừa rủi ro nghiệp vụ. Theo khoản 3 Điều 3 Thông tư 145/2026/TT-BTC, VSDC và Công ty Bù trừ chịu trách nhiệm về thiệt hại do lỗi của chính mình gây ra, trừ bất khả kháng; không chịu trách nhiệm cho thiệt hại do lỗi của tổ chức phát hành, công ty đại chúng, thành viên hoặc bên liên quan.</li>
 </ul>
 <p class="tag">Nhiệm vụ của quy chế</p>
 <p>Cụ thể hóa quy trình, thủ tục thực hiện các hoạt động nghiệp vụ giữa VSDC với thành viên lưu ký và tổ chức phát hành trên cơ sở các quy định tại Thông tư hướng dẫn.</p>
-<p class="src">Nguồn: bản 2024 slide 7-11 · bản Anh Dũng 09.2025 slide 9 · Luật Chứng khoán 2019 (khoản 2 Điều 55)</p>`
+<p class="src">Nguồn: bản 2024 slide 7-11 · bản Anh Dũng 09.2025 slide 9 · Luật Chứng khoán 2019 (Điều 55); Thông tư 145/2026/TT-BTC (khoản 3 Điều 3)</p>`
   },
   {
     id: "cd7-04",
@@ -1734,21 +1735,19 @@ window.SUBJECT_DATA["luat-ck"] = [
     back: `<p class="tag">Bản chất đăng ký chứng khoán</p>
 <ul>
   <li>Là việc ghi nhận thông tin về tổ chức phát hành, công ty đại chúng; thông tin về chứng khoán và người sở hữu chứng khoán trên hệ thống của VSDC. VSDC lập và quản lý tập trung Sổ đăng ký người sở hữu chứng khoán đối với chứng khoán đã đăng ký tập trung.</li>
-  <li>Chứng khoán đăng ký tại VSDC dưới hình thức chứng khoán ghi sổ; mệnh giá khi đăng ký theo quy định giao dịch của Sở giao dịch chứng khoán.</li>
+  <li>Chứng khoán đăng ký tập trung tại VSDC dưới hình thức chứng khoán ghi sổ; VSDC cấp mã chứng khoán trong nước và mã ISIN theo Điều 5 Thông tư 145/2026/TT-BTC.</li>
 </ul>
 <p class="tag">Chứng khoán phải đăng ký và chủ thể thực hiện</p>
 <ul>
-  <li>Cổ phiếu của công ty đại chúng; chứng khoán của tổ chức khác niêm yết, đăng ký giao dịch trên hệ thống giao dịch chứng khoán; chứng chỉ quỹ, chứng quyền có bảo đảm, chứng chỉ lưu ký, trái phiếu doanh nghiệp niêm yết; trái phiếu Chính phủ theo quy định riêng. Căn cứ tại các khoản 1, 2, 3 Điều 149 Nghị định 155/2020/NĐ-CP và Điều 1.3 Thông tư 145/2026/TT-BTC đối với trái phiếu Chính phủ.</li>
-  <li>Chủ thể thực hiện là tổ chức phát hành, công ty đại chúng phát hành ra chứng khoán phải đăng ký, có thể trực tiếp hoặc thông qua công ty chứng khoán làm thủ tục tại VSDC; nơi đăng ký là đăng ký tập trung tại VSDC.</li>
+  <li>Nhóm chứng khoán đăng ký tập trung thực hiện theo các khoản 1–3 Điều 149 Nghị định 155/2020/NĐ-CP. Với công cụ nợ của Chính phủ, trái phiếu được Chính phủ bảo lãnh, trái phiếu chính quyền địa phương và trái phiếu doanh nghiệp riêng lẻ, Thông tư 145 không điều chỉnh; phải áp dụng văn bản chuyên ngành tương ứng, không suy ra là mọi loại này đều đăng ký theo TT145.</li>
+  <li>Tổ chức phát hành, công ty đại chúng đăng ký thông tin của mình, chứng khoán và người sở hữu theo Điều 4 Thông tư 145; trách nhiệm chính về tính chính xác, đầy đủ, kịp thời thuộc tổ chức đăng ký.</li>
 </ul>
 <p class="tag">Thông tin phải đăng ký</p>
 <ul>
-  <li>Thông tin về tổ chức phát hành, công ty đại chúng; mã chứng khoán, loại, số lượng, mệnh giá, trạng thái tự do chuyển nhượng hoặc hạn chế chuyển nhượng.</li>
-  <li>Thông tin người sở hữu: danh sách, loại chứng khoán, số lượng sở hữu, tài khoản lưu ký nếu đăng ký đồng thời với lưu ký; thông tin nhận diện như căn cước công dân, giấy đăng ký kinh doanh, mã số giao dịch chứng khoán.</li>
+  <li>Thông tin về tổ chức phát hành, công ty đại chúng; thông tin về chứng khoán; thông tin người sở hữu theo Điều 4 Thông tư 145.</li>
+  <li>Thông tư 145 có hiệu lực ngày 16/11/2026; quy định phạm vi tại Điều 1, không điều chỉnh bù trừ và thanh toán chứng khoán phái sinh, trái phiếu doanh nghiệp riêng lẻ, công cụ nợ của Chính phủ, trái phiếu được Chính phủ bảo lãnh, trái phiếu chính quyền địa phương.</li>
 </ul>
-<p class="tag">Lưu ý phạm vi Thông tư 145</p>
-<p>Thông tư 145/2026/TT-BTC không điều chỉnh chứng khoán phái sinh, trái phiếu doanh nghiệp phát hành riêng lẻ, công cụ nợ của Chính phủ; công cụ nợ của Chính phủ thực hiện theo Thông tư 30/2019/TT-BTC.</p>
-<p class="src">Nguồn: bản Anh Dũng 09.2025 slide 13-15, 49 · bản rà soát TT145 slide 10, 12-14 · bản 2024 slide 30-31 · Nghị định 155/2020/NĐ-CP (khoản 1, 2, 3 Điều 149) · Thông tư 145/2026/TT-BTC (Điều 1.3)</p>`
+<p class="src">Nguồn: bản Anh Dũng 09.2025 slide 13-15, 49 · bản rà soát TT145 slide 10, 12-14 · bản 2024 slide 30-31 · Nghị định 155/2020/NĐ-CP (khoản 1–3 Điều 149) · Thông tư 145/2026/TT-BTC (Điều 1, Điều 4, Điều 5; hiệu lực 16/11/2026)</p>`
   },
   {
     id: "cd7-07",
@@ -1930,24 +1929,26 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd7-16",
-    front: `<p class="q">Thành viên lưu ký tạm thời mất khả năng thanh toán giao dịch chứng khoán (trước khi triển khai CCP) được hỗ trợ thế nào khi thiếu tiền, thiếu chứng khoán? Lùi thời hạn thanh toán tối đa bao lâu, bồi thường bao nhiêu, khi nào bị loại bỏ không thanh toán?</p>`,
-    back: `<p class="tag">Hỗ trợ khi thiếu tiền, thiếu chứng khoán</p>
+    front: `<p class="q">Theo Thông tư 145/2026/TT-BTC hiện hành, thành viên lưu ký được hỗ trợ thế nào khi thiếu tiền hoặc chứng khoán? Khi nào giao dịch bị lùi hay loại bỏ thanh toán, và bồi thường được xác định ra sao?</p>`,
+    back: `<p class="tag">Hỗ trợ khi thiếu tiền, thiếu chứng khoán — trước CCP</p>
 <ul>
-  <li><strong>Thiếu tiền:</strong> sử dụng tiền vay của quỹ hỗ trợ thanh toán hoặc tiền vay của ngân hàng thanh toán.</li>
-  <li><strong>Thiếu chứng khoán:</strong> sử dụng chứng khoán vay qua hệ thống vay và cho vay chứng khoán (SBL) do VSDC quản lý — VSDC là trung gian kết nối bên vay và bên cho vay; bên vay phải có tài sản bảo đảm là tiền hoặc chứng khoán đủ điều kiện, giá trị tài sản bảo đảm tối thiểu <strong>110%</strong> giá trị khoản vay; khoản vay hoàn trả bằng chứng khoán đã vay hoặc bằng tiền sau khi được bên cho vay chấp thuận.</li>
+  <li><strong>Thiếu tiền:</strong> áp dụng quỹ hỗ trợ thanh toán theo Điều 54 và quy chế của Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam; khi thiếu tiền trong một số giao dịch, thành viên còn có thể cần vay ngân hàng thanh toán theo thỏa thuận và quy chế.</li>
+  <li><strong>Thiếu chứng khoán:</strong> sử dụng hệ thống vay và cho vay chứng khoán theo quy chế; giao dịch chỉ được lùi khi đủ điều kiện theo Thông tư, các trường hợp bị loại bỏ thanh toán được quy định tại Điều 29.</li>
 </ul>
-<p class="tag">Lùi thời hạn thanh toán</p>
+<p class="tag">Lùi thời hạn thanh toán — Điều 28</p>
 <ul>
-  <li>VSDC tách riêng giao dịch thiếu tiền, thiếu chứng khoán để lùi; thời hạn lùi tối đa <strong>03 ngày</strong> kể từ ngày thanh toán của giao dịch thiếu (đến <strong>T+5</strong> theo Thông tư 18/2025/TT-BTC); giao dịch bị lùi được thanh toán theo phương thức bù trừ chung với đợt thanh toán kế tiếp.</li>
-  <li>Thành viên lưu ký có giao dịch bị lùi phải bồi thường cho bên có giao dịch đối ứng <strong>5% giá trị giao dịch lùi thanh toán / 01 ngày lùi</strong>.</li>
+  <li>Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam lùi thanh toán đối với số chứng khoán thiếu được xác định tại thời điểm thanh toán, trừ các ngoại lệ dẫn tới loại bỏ thanh toán theo Điều 29.</li>
+  <li>Thời hạn lùi tối đa <strong>03 ngày giao dịch</strong> kể từ ngày thanh toán; giao dịch bị lùi được thanh toán theo bù trừ chung với giao dịch có ngày thanh toán kế tiếp.</li>
+  <li>Thành viên lưu ký có giao dịch bị lùi bồi thường cho tổ chức, cá nhân đối ứng <strong>theo thỏa thuận giữa các bên</strong>. Mức 5% mỗi ngày trong slide/tài liệu cũ không phải quy tắc chung hiện hành của Thông tư 145.</li>
 </ul>
-<p class="tag">Loại bỏ không thanh toán</p>
+<p class="tag">Loại bỏ thanh toán — Điều 29</p>
 <ul>
-  <li>VSDC loại bỏ không thanh toán khi đã lùi nhưng vẫn không đủ tiền, chứng khoán; khi bán khống chứng khoán khi chưa có hướng dẫn của Bộ Tài chính; khi thông tin danh tính tài khoản giao dịch của khách hàng có liên quan không được cập nhật tại ngày làm việc liền kề sau ngày giao dịch.</li>
-  <li>Thành viên có giao dịch bị loại bỏ phải bồi thường <strong>20% giá trị không thanh toán</strong> cho bên đối ứng.</li>
-  <li>Tiền vay quỹ hỗ trợ thanh toán phải hoàn trả vào ngày làm việc liền sau, kèm lãi; không hoàn trả đúng hạn thì bị đình chỉ thanh toán, đình chỉ giao dịch và bị thu hồi từ tài sản của mình.</li>
+  <li>Các trường hợp gồm giao dịch bán chứng khoán không có sẵn (trừ khi có hướng dẫn của Bộ Tài chính); giao dịch bán trước khi xác nhận hoàn tất thanh toán; giao dịch sau khi thành viên bị đình chỉ thanh toán; thông tin giao dịch không hợp lệ hoặc trùng; thiếu chứng khoán thuộc trường hợp không được vay, hoặc hết thời hạn lùi vẫn thiếu; không có xác nhận phong tỏa tiền theo quy định.</li>
+  <li>Chỉ các nhóm trường hợp được liệt kê tại khoản 2 Điều 29 mới phát sinh nghĩa vụ bồi thường, và mức bồi thường theo thỏa thuận giữa các bên (có ngoại lệ cho một số giao dịch NPF). Mức 20% trong slide cũ không phải mức ấn định chung tại Thông tư 145.</li>
 </ul>
-<p class="src">Nguồn: bản Anh Dũng 09.2025 slide 40-44, 88-89 · bản 2024 slide 70-73, 77-78 · bản rà soát TT145 slide 31-32 · Thông tư 68/2024/TT-BTC; Thông tư 18/2025/TT-BTC</p>`
+<p class="tag">NPF và chuyển tiếp</p>
+<p>Giao dịch mua cổ phiếu không yêu cầu có đủ tiền của nhà đầu tư nước ngoài là tổ chức được điều chỉnh riêng tại Điều 30; các thời hạn T+5, 5%/ngày hoặc 20% của tài liệu nghiệp vụ cũ không được nhập chung với quy tắc hiện hành nêu trên.</p>
+<p class="src">Nguồn: bản Anh Dũng 09.2025 slide 40-44, 88-89 · bản rà soát TT145 slide 31-32 · Thông tư 145/2026/TT-BTC (Điều 24, Điều 28–30)</p>`
   },
   {
     id: "cd7-17",
@@ -2001,14 +2002,16 @@ window.SUBJECT_DATA["luat-ck"] = [
 <p class="tag">Điểm mới Thông tư 18/2025/TT-BTC</p>
 <ul>
   <li>Hồ sơ, chứng từ điện tử tương đương hồ sơ giấy theo quy chế của VSDC; thành viên lưu ký chịu trách nhiệm về tính chính xác của thông tin nhà đầu tư và chứng từ điện tử gửi đến VSDC.</li>
-  <li>Điều chỉnh Thông tư 68/2024/TT-BTC và Thông tư 119/2020/TT-BTC cho hệ thống KRX đi vào hoạt động: thời hạn lùi thanh toán đến T+5, xử lý thanh toán giao dịch lùi bằng bù trừ chung vào đợt thanh toán kế tiếp, thời hạn hoàn trả tiền vay quỹ hỗ trợ thanh toán; VSDC được mở tài khoản lưu ký đứng tên mình để xử lý chứng khoán là tài sản bảo đảm cho các khoản vay quỹ hỗ trợ thanh toán.</li>
+  <li>Thông tư 18/2025/TT-BTC sửa đổi Thông tư 119/2020/TT-BTC, bao gồm quy định chuyển tiếp về lùi thanh toán và hỗ trợ thanh toán khi hệ thống mới vận hành; không gộp các mốc chuyển tiếp này với quy tắc thường xuyên của Thông tư 145.</li>
 </ul>
-<p class="tag">Điểm mới Thông tư 145/2026/TT-BTC</p>
+<p class="tag">Điểm mới Thông tư 145/2026/TT-BTC — hiệu lực 16/11/2026</p>
 <ul>
-  <li>Thông tư 145/2026/TT-BTC ngày 30/09/2026 về đăng ký, lưu ký, bù trừ và thanh toán giao dịch chứng khoán, hiệu lực từ <strong>16/11/2026</strong>, thay thế Thông tư 119/2020/TT-BTC; không điều chỉnh chứng khoán phái sinh, trái phiếu doanh nghiệp phát hành riêng lẻ, công cụ nợ của Chính phủ.</li>
-  <li>Phân định rõ hai giai đoạn: trước CCP (quỹ hỗ trợ thanh toán, thành viên lưu ký) và khi triển khai CCP (quỹ bù trừ, ký quỹ bù trừ 100% giá trị mua, thành viên bù trừ); trái phiếu doanh nghiệp niêm yết hiện bù trừ đa phương, sau này thanh toán tức thời từng giao dịch.</li>
+  <li>Thay thế Thông tư 119/2020/TT-BTC. Phạm vi không bao gồm bù trừ, thanh toán chứng khoán phái sinh, trái phiếu doanh nghiệp riêng lẻ, công cụ nợ của Chính phủ, trái phiếu được Chính phủ bảo lãnh và trái phiếu chính quyền địa phương.</li>
+  <li>Với thiếu chứng khoán trước cơ chế CCP, thời hạn lùi thanh toán tối đa là <strong>03 ngày giao dịch</strong> kể từ ngày thanh toán; giao dịch bị lùi được thanh toán theo phương thức bù trừ chung với giao dịch có ngày thanh toán kế tiếp. Thành viên phải bồi thường cho bên đối ứng theo thỏa thuận giữa các bên.</li>
+  <li>Quỹ hỗ trợ thanh toán trước CCP: mức đóng góp cố định ban đầu 120 triệu đồng; hằng năm 0,01% tổng giá trị giao dịch được thanh toán (không tính tự doanh), tối đa 2,5 tỷ đồng/năm; mức lũy kế tối đa 15 tỷ đồng với thành viên lưu ký là ngân hàng hoặc công ty chứng khoán chỉ có môi giới, 20 tỷ đồng với công ty chứng khoán có môi giới và tự doanh.</li>
+  <li>Khi triển khai CCP, mức đóng góp tối thiểu ban đầu vào quỹ bù trừ là 20 tỷ đồng cho thành viên bù trừ trực tiếp và 30 tỷ đồng cho thành viên bù trừ chung. Phân biệt đây là giai đoạn CCP; không suy ra rằng mọi quy trình thanh toán hiện hành đã chuyển sang CCP.</li>
 </ul>
-<p class="src">Nguồn: bản Anh Dũng 09.2025 slide 32, 43-44, 87 · bản rà soát TT145 slide 10, 26, 28, 30, 32-33 · Thông tư 68/2024/TT-BTC; Thông tư 18/2025/TT-BTC; Thông tư 145/2026/TT-BTC</p>`
+<p class="src">Nguồn: bản Anh Dũng 09.2025 slide 32, 43-44, 87 · bản rà soát TT145 slide 10, 26, 28, 30, 32-33 · Thông tư 68/2024/TT-BTC; Thông tư 18/2025/TT-BTC; Thông tư 145/2026/TT-BTC (Điều 1, 28, 53–54 và quy định về CCP)</p>`
   },
   {
     id: "cd8-01",
@@ -2798,49 +2801,52 @@ window.SUBJECT_DATA["luat-ck"] = [
   },
   {
     id: "cd10-04-can-cu-phat-sinh-584-585",
-    front: `<p class="q">Theo Bộ luật Dân sự 2015, trách nhiệm bồi thường thiệt hại ngoài hợp đồng phát sinh khi nào (Điều 584)?</p>`,
+    front: `<p class="q">Theo Bộ luật Dân sự 2015, trách nhiệm bồi thường thiệt hại ngoài hợp đồng phát sinh khi nào (Điều 584), và bên bị thiệt hại góp lỗi thì mức bồi thường được xác định ra sao (Điều 585)?</p>`,
     back: `<p class="tag">1 · Căn cứ phát sinh (Điều 584)</p>
 <ul>
   <li>Khoản 1 Điều 584: người nào có hành vi xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, quyền, lợi ích hợp pháp khác của người khác mà gây thiệt hại thì phải bồi thường, trừ trường hợp Bộ luật Dân sự hoặc luật khác có liên quan quy định khác.</li>
   <li>Khoản 2 Điều 584: người gây thiệt hại không phải chịu trách nhiệm bồi thường trong trường hợp thiệt hại phát sinh do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác.</li>
 </ul>
-<p class="tag">2 · Thiệt hại được bồi thường (khoản 1 Điều 584)</p>
-<p>Thiệt hại do xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, quyền và lợi ích hợp pháp khác của người khác phải được bồi thường; người xâm phạm tùy tính chất, mức độ xâm phạm phải bồi thường thiệt hại và chịu trách nhiệm khác theo quy định của Bộ luật Dân sự và luật khác.</p>
-<p class="tag">3 · Các yếu tố phải có</p>
+<p class="tag">2 · Nguyên tắc khi các bên cùng có lỗi (Điều 585)</p>
 <ul>
-  <li>Hành vi xâm phạm quyền, lợi ích hợp pháp (trừ trường hợp pháp luật quy định không yêu cầu lỗi);</li>
-  <li>Thiệt hại thực tế đã xảy ra;</li>
-  <li>Quan hệ nhân quả giữa hành vi xâm phạm và thiệt hại;</li>
-  <li>Lỗi của người gây thiệt hại (trừ trường hợp luật quy định không cần lỗi).</li>
+  <li>Khoản 1 Điều 585: thiệt hại thực tế phải được bồi thường toàn bộ và kịp thời; các bên có thể thỏa thuận hình thức, mức, phương thức bồi thường bằng tiền, hiện vật hoặc công việc, một lần hoặc nhiều lần.</li>
+  <li>Khoản 2 Điều 585: người chịu trách nhiệm bồi thường có thể được giảm mức bồi thường nếu không có lỗi hoặc chỉ có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế của mình.</li>
+  <li>Khoản 4 Điều 585: nếu bên bị thiệt hại cũng có lỗi trong việc gây thiệt hại thì không được bồi thường phần thiệt hại do lỗi của mình gây ra.</li>
 </ul>
-<p class="src">Nguồn: slide 32 (bản 2022, chị Bình) · Bộ luật Dân sự 2015 (khoản 1 Điều 584) · Luật Chứng khoán 2019 (khoản 2 Điều 133)</p>`
+<p class="tag">3 · Các yếu tố cần xác định</p>
+<ul>
+  <li>Hành vi xâm phạm quyền, lợi ích hợp pháp; thiệt hại thực tế; quan hệ nhân quả giữa hành vi và thiệt hại; lỗi của người gây thiệt hại, trừ trường hợp pháp luật quy định không cần có lỗi.</li>
+</ul>
+<p class="src">Nguồn: slide 32 (bản 2022, chị Bình) · Bộ luật Dân sự 2015 (Điều 584, Điều 585) · Luật Chứng khoán 2019 (khoản 2 Điều 133)</p>`
   },
   {
     id: "cd10-05-xac-dinh-thiet-hai-589",
     front: `<p class="q">Thiệt hại do xâm phạm tài sản được xác định gồm những khoản nào theo Điều 589 Bộ luật Dân sự 2015? Áp dụng trên thị trường chứng khoán có khó khăn gì?</p>`,
-    back: `<p class="tag">Các khoản thiệt hại do xâm phạm tài sản (khoản 1 Điều 589)</p>
+    back: `<p class="tag">Các khoản thiệt hại do xâm phạm tài sản (Điều 589)</p>
 <ul>
-  <li>Tài sản bị hủy hoại, mất mát (trên thị trường chứng khoán: chứng khoán bị chiếm đoạt, mất quyền sở hữu, bị xử lý trái pháp luật…);</li>
-  <li>Lợi ích gắn liền với việc sử dụng, khai thác tài sản bị mất, bị giảm sút (lợi ích đáng lẽ được hưởng từ số chứng khoán bị xâm phạm trong điều kiện bình thường);</li>
+  <li>Tài sản bị hủy hoại hoặc hư hỏng;</li>
+  <li>Lợi ích gắn liền với việc sử dụng, khai thác tài sản bị mất hoặc giảm sút;</li>
   <li>Chi phí hợp lý để ngăn chặn, hạn chế và khắc phục thiệt hại;</li>
   <li>Thiệt hại khác do luật quy định.</li>
 </ul>
-<p class="tag">Khó khăn định giá trên thị trường chứng khoán</p>
-<p>Giá trị tranh chấp phụ thuộc thông tin thị trường, tâm lý nhà đầu tư, tình hình kinh tế trong và ngoài nước; giá chứng khoán luôn thay đổi nên việc xác định thiệt hại rất khó và phức tạp — phải lượng hóa thiệt hại thực tế và chứng minh quan hệ nhân quả với hành vi xâm phạm.</p>
+<p class="tag">Áp dụng trên thị trường chứng khoán</p>
+<p>Thiệt hại phải được chứng minh là thực tế, có quan hệ nhân quả với hành vi xâm phạm và được lượng hóa theo khoản tổn thất tài sản, lợi ích bị mất hoặc giảm sút và chi phí hợp lý liên quan. Không được suy ra rằng mọi khoản giảm giá chứng khoán sau một sự kiện đều là thiệt hại do hành vi đó gây ra.</p>
 <p class="src">Nguồn: slide 23 (bản 2022, chị Bình) · Bộ luật Dân sự 2015 (Điều 589) · Luật Chứng khoán 2019 (khoản 2 Điều 133)</p>`
   },
   {
     id: "cd10-06-chung-minh-boi-thuong",
-    front: `<p class="q">Ai có nghĩa vụ chứng minh trong yêu cầu bồi thường thiệt hại trên thị trường chứng khoán? Đối tượng phải chứng minh là gì? Phân biệt với chứng minh trong xử phạt vi phạm hành chính.</p>`,
+    front: `<p class="q">Ai có nghĩa vụ chứng minh trong yêu cầu bồi thường thiệt hại trên thị trường chứng khoán? Đương sự cần chứng minh gì và đâu là các ngoại lệ tại Điều 91 Bộ luật Tố tụng dân sự?</p>`,
     back: `<p class="tag">1 · Trong vụ việc dân sự về bồi thường thiệt hại</p>
 <ul>
-  <li>Đương sự có yêu cầu Tòa án bảo vệ quyền, lợi ích hợp pháp của mình thì phải thu thập, cung cấp, giao nộp chứng cứ để chứng minh yêu cầu là có căn cứ và hợp pháp (khoản 1 Điều 91 Bộ luật Tố tụng dân sự 2015); không chứng minh được thì phải chịu hậu quả bất lợi.</li>
-  <li>Đối tượng phải chứng minh gồm: quyền, lợi ích hợp pháp bị xâm phạm; hành vi xâm phạm của bên gây thiệt hại; thiệt hại thực tế và mức thiệt hại; quan hệ nhân quả giữa hành vi và thiệt hại; lỗi của người gây thiệt hại (trừ trường hợp pháp luật không yêu cầu lỗi).</li>
+  <li>Đương sự yêu cầu Tòa án bảo vệ quyền và lợi ích hợp pháp của mình phải thu thập, cung cấp, giao nộp chứng cứ để chứng minh yêu cầu có căn cứ và hợp pháp (khoản 1 Điều 91 Bộ luật Tố tụng dân sự 2015); nếu không đưa ra đủ chứng cứ, Tòa án giải quyết theo chứng cứ có trong hồ sơ vụ việc.</li>
+  <li>Trong yêu cầu bồi thường, cần chứng minh quyền, lợi ích bị xâm phạm; hành vi xâm phạm; thiệt hại thực tế và mức thiệt hại; quan hệ nhân quả; và lỗi nếu pháp luật yêu cầu.</li>
+  <li><strong>Ngoại lệ quan trọng:</strong> người tiêu dùng khởi kiện không có nghĩa vụ chứng minh lỗi của tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ; người sử dụng lao động phải cung cấp chứng cứ do mình quản lý, lưu giữ khi người lao động không thể cung cấp vì lý do đó; luật khác có thể quy định khác (điểm a–c khoản 1 Điều 91).</li>
+  <li>Người phản đối yêu cầu của bên kia cũng phải thu thập, cung cấp chứng cứ chứng minh cho sự phản đối đó (khoản 2 Điều 91).</li>
 </ul>
 <p class="tag">2 · Ngược lại trong xử phạt vi phạm hành chính</p>
 <ul>
   <li><strong>Người có thẩm quyền xử phạt có trách nhiệm chứng minh vi phạm hành chính.</strong> Cá nhân, tổ chức bị xử phạt có quyền tự mình hoặc thông qua người đại diện hợp pháp chứng minh mình không vi phạm hành chính (nguyên tắc tại khoản 1 Điều 3 Luật Xử lý vi phạm hành chính).</li>
-  <li>Vì vậy trên thị trường chứng khoán, Ủy ban Chứng khoán Nhà nước chứng minh vi phạm để xử phạt; còn nhà đầu tư yêu cầu bồi thường phải tự chứng minh thiệt hại và quan hệ nhân quả để được bồi thường.</li>
+  <li>Không diễn đạt thành “Ủy ban Chứng khoán Nhà nước luôn là bên chứng minh” trong mọi vụ án: Điều 91 quy định nghĩa vụ chứng minh của các đương sự trong tố tụng dân sự, còn chủ thể xử phạt tùy thẩm quyền luật định.</li>
 </ul>
 <p class="src">Nguồn: slide 49 (bản 05.2026 v3) · Bộ luật Tố tụng dân sự 2015 (Điều 91) · Bộ luật Dân sự 2015 (Điều 584, Điều 589) · Luật Xử lý vi phạm hành chính (khoản 1 Điều 3)</p>`
   },
@@ -2867,16 +2873,19 @@ window.SUBJECT_DATA["luat-ck"] = [
 <p class="tag">2 · Nội dung đơn khiếu nại</p>
 <ul>
   <li>Phải ghi rõ ngày, tháng, năm khiếu nại; tên, địa chỉ của người khiếu nại; tên, địa chỉ của cơ quan, tổ chức, cá nhân bị khiếu nại; nội dung, lý do khiếu nại; tài liệu liên quan đến nội dung khiếu nại và yêu cầu giải quyết của người khiếu nại.</li>
-  <li>Đơn phải do người khiếu nại ký tên hoặc điểm chỉ. Nhiều người khiếu nại cùng một nội dung bằng đơn thì phải có chữ ký của những người khiếu nại và cử người đại diện để trình bày khi có yêu cầu của người giải quyết khiếu nại.</li>
-  <li>Khiếu nại trực tiếp: người tiếp nhận hướng dẫn người khiếu nại viết đơn hoặc ghi lại bằng văn bản và yêu cầu người khiếu nại ký hoặc điểm chỉ xác nhận; nhiều người khiếu nại trực tiếp cùng nội dung thì cử đại diện trình bày.</li>
+  <li>Người đại diện phải có giấy tờ chứng minh việc đại diện hợp pháp. Nhiều người cùng khiếu nại về một nội dung thì việc cử người đại diện thực hiện theo Luật Tiếp công dân (khoản 5 Điều 8, đã sửa đổi bởi Luật 136/2025/QH15).</li>
+  <li>Khiếu nại trực tiếp: người tiếp nhận ghi việc khiếu nại bằng văn bản, ghi rõ nội dung theo luật định; trường hợp nhiều người cùng khiếu nại thì cơ quan có thẩm quyền hướng dẫn cử đại diện theo quy định hiện hành.</li>
 </ul>
 <p class="tag">3 · Rút khiếu nại (Điều 10)</p>
-<p>Người khiếu nại có thể rút toàn bộ hoặc một phần nội dung khiếu nại tại bất cứ thời điểm nào trong quá trình khiếu nại và giải quyết khiếu nại; thực hiện bằng đơn rút khiếu nại hoặc biên bản ghi nhận ý kiến rút khiếu nại khi làm việc với người giải quyết khiếu nại hoặc người xác minh nội dung khiếu nại.</p>
-<p class="src">Nguồn: slide 61, 62 (bản 05.2026 v3) · Luật Khiếu nại 2011 (Điều 8, Điều 10)</p>`
+<ul>
+  <li>Người khiếu nại có thể rút toàn bộ hoặc một phần tại bất cứ thời điểm nào trong quá trình khiếu nại, bằng đơn hoặc biên bản ghi nhận ý kiến khi làm việc với người giải quyết hoặc người xác minh.</li>
+  <li>Đơn rút khiếu nại hoặc biên bản phải có chữ ký hoặc điểm chỉ của người khiếu nại và gửi người có thẩm quyền. Nội dung đã rút không được xem xét, giải quyết lại, trừ trường hợp có căn cứ xác định việc rút là do bị ép buộc hoặc đe dọa (Luật 136/2025/QH15).</li>
+</ul>
+<p class="src">Nguồn: slide 61, 62 (bản 05.2026 v3) · Luật Khiếu nại 2011 (Điều 8, Điều 10), đã sửa đổi bởi Luật 136/2025/QH15 (hiệu lực 01/07/2026)</p>`
   },
   {
     id: "cd10-09-thoi-hieu-khieu-nai-90ngay",
-    front: `<p class="q">Thời hiệu khiếu nại hành chính là bao lâu? Trường hợp nào khiếu nại không được thụ lý (Điều 9, Điều 11 Luật Khiếu nại)?</p>`,
+    front: `<p class="q">Thời hiệu khiếu nại hành chính là bao lâu? Trường hợp nào khiếu nại không được thụ lý theo Điều 9, Điều 11 Luật Khiếu nại hiện hành?</p>`,
     back: `<p class="tag">1 · Thời hiệu khiếu nại (Điều 9)</p>
 <ul>
   <li><strong>90 ngày</strong>, kể từ ngày nhận được quyết định hành chính hoặc biết được quyết định hành chính, hành vi hành chính.</li>
@@ -2884,51 +2893,46 @@ window.SUBJECT_DATA["luat-ck"] = [
 </ul>
 <p class="tag">2 · Các trường hợp không thụ lý (Điều 11)</p>
 <ul>
-  <li>Quyết định hành chính, hành vi hành chính mang tính nội bộ của cơ quan nhà nước; có chứa đựng các quy phạm pháp luật; thuộc phạm vi bí mật nhà nước trong các lĩnh vực quốc phòng, an ninh, ngoại giao;</li>
+  <li>Quyết định hành chính, hành vi hành chính mang tính nội bộ của cơ quan nhà nước; quyết định, hành vi chứa đựng quy phạm pháp luật; thuộc phạm vi bí mật nhà nước trong các lĩnh vực quốc phòng, an ninh, ngoại giao;</li>
   <li>Không liên quan trực tiếp đến quyền, lợi ích hợp pháp của người khiếu nại;</li>
   <li>Người khiếu nại không có năng lực hành vi dân sự đầy đủ mà không có người đại diện hợp pháp; người đại diện không hợp pháp thực hiện khiếu nại;</li>
   <li>Đơn khiếu nại không có chữ ký hoặc điểm chỉ của người khiếu nại;</li>
   <li>Thời hiệu, thời hạn khiếu nại đã hết mà không có lý do chính đáng;</li>
-  <li>Khiếu nại đã có quyết định giải quyết khiếu nại lần hai; đã được Tòa án thụ lý hoặc đã được giải quyết bằng bản án, quyết định của Tòa án; có văn bản thông báo đình chỉ việc giải quyết khiếu nại mà sau 30 ngày người khiếu nại không tiếp tục khiếu nại.</li>
+  <li>Khiếu nại đã có quyết định giải quyết lần hai; đã được Tòa án thụ lý hoặc giải quyết bằng bản án, quyết định của Tòa án; hoặc có thông báo đình chỉ việc giải quyết khiếu nại mà sau 30 ngày người khiếu nại không tiếp tục khiếu nại.</li>
 </ul>
-<p class="src">Nguồn: slide 62 (bản 05.2026 v3); slide 63, 65 (bản 10.2026) · Luật Khiếu nại 2011 (Điều 9, Điều 11)</p>`
+<p class="src">Nguồn: slide 62 (bản 05.2026 v3); slide 63, 65 (bản 10.2026) · Luật Khiếu nại 2011 (Điều 9, Điều 11), đã sửa đổi bởi Luật 136/2025/QH15 (hiệu lực 01/07/2026)</p>`
   },
   {
     id: "cd10-10-tham-quyen-giai-quyet-khieu-nai",
     front: `<p class="q">Thẩm quyền giải quyết khiếu nại hành chính của Thủ trưởng cơ quan thuộc Bộ và Bộ trưởng phân định thế nào (Điều 17–26 Luật Khiếu nại)?</p>`,
-    back: `<p class="tag">1 · Thủ trưởng cơ quan thuộc Bộ</p>
-<p>Giải quyết khiếu nại đối với quyết định hành chính, hành vi hành chính của mình và của cán bộ, công chức do mình quản lý trực tiếp (giải quyết lần đầu).</p>
-<p class="tag">2 · Bộ trưởng</p>
-<ul>
-  <li>(1) Giải quyết khiếu nại <strong>lần đầu</strong> đối với quyết định hành chính, hành vi hành chính của mình và của cán bộ, công chức do mình quản lý trực tiếp;</li>
-  <li>(2) Giải quyết khiếu nại <strong>lần hai</strong> đối với quyết định hành chính, hành vi hành chính của Thủ trưởng cơ quan thuộc bộ đã giải quyết lần đầu nhưng còn khiếu nại hoặc khiếu nại lần đầu đã hết thời hạn nhưng chưa được giải quyết;</li>
-  <li>(3) Giải quyết khiếu nại <strong>lần hai</strong> đối với quyết định hành chính, hành vi hành chính của Chủ tịch Ủy ban nhân dân cấp tỉnh có nội dung thuộc thẩm quyền quản lý nhà nước của bộ, ngành đã giải quyết lần đầu nhưng còn khiếu nại hoặc lần đầu đã hết thời hạn chưa được giải quyết;</li>
-  <li>(4) Giải quyết tranh chấp về thẩm quyền giải quyết khiếu nại giữa các cơ quan, đơn vị thuộc phạm vi quản lý của mình.</li>
-</ul>
-<p class="tag">3 · Áp dụng trong lĩnh vực chứng khoán</p>
-<p>Ủy ban Chứng khoán Nhà nước là cơ quan thuộc Bộ Tài chính: Chủ tịch Ủy ban Chứng khoán Nhà nước giải quyết lần đầu đối với quyết định hành chính, hành vi hành chính của Ủy ban và cán bộ, công chức do mình quản lý trực tiếp; Bộ trưởng Bộ Tài chính giải quyết lần đầu đối với quyết định của mình và lần hai đối với quyết định của Chủ tịch Ủy ban Chứng khoán Nhà nước.</p>
-<p class="src">Nguồn: slide 63 (bản 05.2026 v3); slide 64 (bản 10.2026) · Luật Khiếu nại 2011 (Điều 17–26)</p>`
+    back: `<p class="tag">1 · Nguyên tắc cấp Bộ</p>
+<p>Thủ trưởng cơ quan thuộc Bộ giải quyết khiếu nại đối với quyết định hành chính, hành vi hành chính của mình và người do mình quản lý trực tiếp (Điều 22 Luật Khiếu nại). Bộ trưởng giải quyết khiếu nại lần đầu đối với quyết định, hành vi của mình và người do mình quản lý trực tiếp; giải quyết lần hai đối với quyết định, hành vi của Thủ trưởng cơ quan thuộc Bộ trong các trường hợp luật định; đồng thời giải quyết tranh chấp về thẩm quyền giữa các cơ quan, đơn vị thuộc phạm vi quản lý (Điều 23).</p>
+<p class="tag">2 · Áp dụng cho Ủy ban Chứng khoán Nhà nước</p>
+<p>Ủy ban Chứng khoán Nhà nước là cơ quan thuộc Bộ Tài chính. Chủ tịch Ủy ban giải quyết lần đầu đối với quyết định hành chính, hành vi hành chính của mình và người do mình quản lý trực tiếp. Bộ trưởng Bộ Tài chính giải quyết lần đầu đối với quyết định, hành vi của mình và giải quyết lần hai đối với quyết định, hành vi thuộc phạm vi quản lý cấp dưới theo thẩm quyền luật định.</p>
+<p class="tag">3 · Lưu ý cập nhật tổ chức chính quyền</p>
+<p>Luật 136/2025/QH15 (hiệu lực 01/07/2026) sửa các điều về thẩm quyền địa phương: Điều 17 hiện quy định Chủ tịch Ủy ban nhân dân cấp xã, Điều 21 khoản 2 cập nhật cấp xã và thủ trưởng cơ quan chuyên môn thuộc Ủy ban nhân dân cấp tỉnh. Không học máy móc các tên cấp huyện/các chức danh cũ còn thấy trong tài liệu trước đó.</p>
+<p class="src">Nguồn: slide 63 (bản 05.2026 v3), slide 64 (bản 10.2026) · Luật Khiếu nại 2011 (Điều 22, Điều 23), đã sửa đổi bởi Luật 136/2025/QH15 (hiệu lực 01/07/2026)</p>`
   },
   {
     id: "cd10-11-thu-tuc-lan1-lan2-khoi-kien",
-    front: `<p class="q">Thủ tục giải quyết khiếu nại lần đầu, lần hai và quyền khởi kiện ra Tòa án như thế nào (Điều 27–42 Luật Khiếu nại)?</p>`,
+    front: `<p class="q">Thủ tục giải quyết khiếu nại lần đầu, lần hai và quyền khởi kiện ra Tòa án như thế nào theo Luật Khiếu nại, đã sửa đổi bởi Luật 136/2025/QH15?</p>`,
     back: `<p class="tag">1 · Giải quyết khiếu nại lần đầu (Điều 27–35)</p>
 <ul>
-  <li>Thụ lý hoặc không thụ lý: 07 ngày làm việc kể từ ngày nhận được khiếu nại thuộc thẩm quyền.</li>
+  <li>Thụ lý hoặc không thụ lý: 07 ngày làm việc kể từ ngày nhận được khiếu nại thuộc thẩm quyền (mốc được sửa từ 10 ngày bởi Luật 136/2025/QH15, hiệu lực từ 01/07/2026).</li>
   <li>Giải quyết, xác minh nội dung khiếu nại: không quá 30 ngày kể từ ngày thụ lý; vụ việc phức tạp không quá 45 ngày; ở vùng sâu, vùng xa đi lại khó khăn không quá 45 ngày, nếu phức tạp không quá 60 ngày. Trong thời gian này: kiểm tra lại quyết định hành chính, hành vi hành chính; xác minh; tổ chức đối thoại nếu cần thiết hoặc người khiếu nại yêu cầu; báo cáo kết quả xác minh; có thể đình chỉ thi hành quyết định hành chính bị khiếu nại.</li>
   <li>Ban hành quyết định giải quyết; gửi quyết định giải quyết trong 03 ngày làm việc kể từ ngày ban hành.</li>
 </ul>
 <p class="tag">2 · Khiếu nại lần hai (Điều 36–41)</p>
 <ul>
   <li>Thời hạn khiếu nại lần hai: trong 30 ngày kể từ ngày hết thời hạn giải quyết lần một mà không được giải quyết hoặc kể từ ngày nhận được quyết định giải quyết lần một không đồng ý; đối với vùng sâu, vùng xa là 45 ngày.</li>
-  <li>Thụ lý hoặc không thụ lý: 07 ngày làm việc; giải quyết, xác minh: không quá 45 ngày kể từ ngày thụ lý; vụ việc phức tạp không quá 60 ngày; vùng sâu, vùng xa đi lại khó khăn không quá 60 ngày, nếu phức tạp không quá 70 ngày; gửi quyết định giải quyết trong 07 ngày làm việc kể từ ngày ban hành.</li>
+  <li>Thụ lý hoặc không thụ lý: 07 ngày làm việc kể từ ngày nhận đơn thuộc thẩm quyền; giải quyết, xác minh: không quá 45 ngày kể từ ngày thụ lý; vụ việc phức tạp không quá 60 ngày; vùng sâu, vùng xa đi lại khó khăn không quá 60 ngày, nếu phức tạp không quá 70 ngày; gửi quyết định giải quyết trong 07 ngày làm việc kể từ ngày ban hành.</li>
 </ul>
 <p class="tag">3 · Khởi kiện và công khai</p>
 <ul>
   <li>Hết thời hạn giải quyết lần một, lần hai mà khiếu nại không được giải quyết hoặc không đồng ý với quyết định giải quyết thì có quyền <strong>khởi kiện vụ án hành chính tại Tòa án</strong> theo Luật Tố tụng hành chính (Điều 42 Luật Khiếu nại).</li>
   <li>Công khai quyết định giải quyết khiếu nại chậm nhất 15 ngày làm việc kể từ ngày ban hành: tại cuộc họp cơ quan, tổ chức; niêm yết tại trụ sở hoặc nơi tiếp công dân (ít nhất 15 ngày); hoặc thông báo trên phương tiện thông tin đại chúng, cổng thông tin điện tử (khoản 3 Điều 29 Nghị định 124/2020/NĐ-CP).</li>
 </ul>
-<p class="src">Nguồn: slide 66–69 (bản 10.2026) · Luật Khiếu nại 2011 (Điều 27–41, Điều 42) · Nghị định 124/2020/NĐ-CP (khoản 3 Điều 29)</p>`
+<p class="src">Nguồn: slide 66–69 (bản 10.2026) · Luật Khiếu nại 2011 (Điều 27–42), đã sửa đổi bởi Luật 136/2025/QH15 (hiệu lực 01/07/2026; thay mốc thụ lý 10 ngày thành 07 ngày làm việc) · Nghị định 124/2020/NĐ-CP (khoản 3 Điều 29)</p>`
   },
   {
     id: "cd10-12-to-cao-phan-loai-tham-quyen",
