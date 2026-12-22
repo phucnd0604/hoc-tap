@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rg-cd5-01",
+    "front": "<p class=\"q\">Phát biểu nào đúng về công ty quản lý quỹ đầu tư chứng khoán, quỹ đầu tư chứng khoán và công ty đầu tư chứng khoán?</p><p class=\"q\">A. Cả ba đều trực tiếp thực hiện nghiệp vụ môi giới chứng khoán<br>B. Quỹ đầu tư chứng khoán và công ty quản lý quỹ đều có tư cách pháp nhân như một công ty cổ phần<br>C. Công ty quản lý quỹ là tổ chức kinh doanh chứng khoán được cấp phép quản lý quỹ và danh mục đầu tư; quỹ đầu tư chứng khoán là tài sản hình thành từ vốn góp của nhà đầu tư để đầu tư chứng khoán, không có tư cách pháp nhân; công ty đầu tư chứng khoán được tổ chức theo loại hình công ty cổ phần để đầu tư chứng khoán<br>D. Quỹ đầu tư chứng khoán tự quản lý tài sản của mình không cần công ty quản lý quỹ</p>",
+    "back": "<p class=\"tag\">Đáp án: C</p><ul><li><strong>Công ty quản lý quỹ</strong>: tổ chức kinh doanh chứng khoán được cấp Giấy phép, quản lý tài sản quỹ, khách hàng ủy thác.</li><li><strong>Quỹ đầu tư chứng khoán</strong>: tài sản vốn góp nhà đầu tư, <strong>không có tư cách pháp nhân</strong>.</li><li><strong>Công ty đầu tư chứng khoán</strong>: công ty cổ phần, có tư cách pháp nhân (riêng lẻ tự quản lý).</li></ul><p class=\"src\">Nguồn: slide 3, 24, Luật Chứng khoán 2019 (Điều 4)</p>"
+  },
+  {
+    "id": "rg-cd5-02",
+    "front": "<p class=\"q\">Điều kiện nào thuộc nhóm yêu cầu về vốn và cơ sở vật chất để được cấp Giấy phép thành lập và hoạt động của công ty quản lý quỹ đầu tư chứng khoán?</p><p class=\"q\">A. Vốn điều lệ tối thiểu 50 tỷ đồng, không cần trụ sở làm việc độc lập<br>B. Vốn điều lệ tối thiểu 25 tỷ đồng; có trụ sở bảo đảm hoạt động kinh doanh và đủ cơ sở vật chất, kỹ thuật, trang bị, thiết bị văn phòng, hệ thống công nghệ phù hợp với quy trình nghiệp vụ<br>C. Vốn điều lệ tối thiểu 10 tỷ đồng<br>D. Không yêu cầu vốn điều lệ tối thiểu</p>",
+    "back": "<p class=\"tag\">Đáp án: B</p><ul><li><strong>Vốn:</strong> điều lệ ≥25 tỷ, góp bằng Đồng Việt Nam; 50 tỷ là mức của quỹ/công ty đầu tư chứng khoán.</li><li><strong>Cơ sở vật chất:</strong> có trụ sở bảo đảm hoạt động, đủ cơ sở vật chất kỹ thuật, thiết bị và hệ thống công nghệ phù hợp quy trình nghiệp vụ.</li></ul><p class=\"src\">Nguồn: slide 10, Luật Chứng khoán 2019 (Điều 74), Nghị định 155/2020/NĐ-CP (khoản 3 Điều 175)</p>"
+  },
+  {
+    "id": "rg-cd5-03",
+    "front": "<p class=\"q\">Tổng Giám đốc của công ty quản lý quỹ đầu tư chứng khoán phải đáp ứng điều kiện nhân sự nào?</p><p class=\"q\">A. Có 04 năm kinh nghiệm tại bộ phận nghiệp vụ của tổ chức tài chính, chứng khoán, ngân hàng, bảo hiểm hoặc bộ phận tài chính, kế toán, đầu tư của doanh nghiệp khác; có chứng chỉ hành nghề quản lý quỹ hoặc chứng chỉ tương đương; không thuộc trường hợp bị truy cứu trách nhiệm hình sự, chấp hành hình phạt tù hoặc cấm hành nghề; không bị xử phạt vi phạm hành chính về chứng khoán và thị trường chứng khoán trong 06 tháng gần nhất<br>B. Chỉ cần 02 năm kinh nghiệm, không cần chứng chỉ hành nghề quản lý quỹ<br>C. Không cần kinh nghiệm, chỉ cần là cổ đông lớn<br>D. Bị xử phạt vi phạm hành chính về chứng khoán trong 06 tháng gần nhất vẫn được bổ nhiệm</p>",
+    "back": "<p class=\"tag\">Đáp án: A</p><ul><li><strong>Tổng Giám đốc</strong> đáp ứng đúng phương án A: 04 năm kinh nghiệm, chứng chỉ hành nghề quản lý quỹ/tương đương, tư cách không bị truy cứu hình sự/phạt tù/cấm hành nghề, không bị xử phạt vi phạm chứng khoán trong 06 tháng gần nhất.</li><li><strong>Nhân sự tối thiểu:</strong> 05 nhân viên chứng chỉ quản lý quỹ, 01 kiểm soát tuân thủ.</li></ul><p class=\"src\">Nguồn: slide 10, Luật Chứng khoán 2019 (Điều 74), Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd5-04",
+    "front": "<p class=\"q\">Cổ đông, thành viên góp vốn là tổ chức của công ty quản lý quỹ đầu tư chứng khoán phải đáp ứng điều kiện nào?</p><p class=\"q\">A. Có tư cách pháp nhân, đang hoạt động hợp pháp, có lãi trong 02 năm liền trước và báo cáo tài chính năm gần nhất được kiểm toán với ý kiến chấp nhận toàn phần<br>B. Chỉ cần đăng ký doanh nghiệp, không cần hoạt động hợp pháp<br>C. Cá nhân thuộc trường hợp không được quyền thành lập và quản lý doanh nghiệp tại Việt Nam vẫn góp vốn được<br>D. Không cần báo cáo tài chính được kiểm toán</p>",
+    "back": "<p class=\"tag\">Đáp án: A</p><ul><li><strong>Tổ chức góp vốn:</strong> pháp nhân, hoạt động hợp pháp, lãi 02 năm liền trước, báo cáo tài chính năm gần nhất kiểm toán chấp nhận toàn phần.</li><li><strong>Cá nhân:</strong> không thuộc diện cấm thành lập, quản lý doanh nghiệp tại Việt Nam theo Luật Doanh nghiệp.</li><li><strong>Cơ cấu:</strong> tổ chức ≥65%, ngân hàng/bảo hiểm/chứng khoán ≥30% vốn điều lệ.</li></ul><p class=\"src\">Nguồn: slide 11, Luật Chứng khoán 2019 (Điều 74), Luật Doanh nghiệp 2020</p>"
+  },
+  {
+    "id": "rg-cd5-05",
+    "front": "<p class=\"q\">Phát biểu nào đúng về tổ chức và quản trị công ty quản lý quỹ đầu tư chứng khoán?</p><p class=\"q\">A. Ban kiểm soát hoặc Ủy ban kiểm toán chỉ cần thiết lập tự nguyện, không bắt buộc trong mọi trường hợp<br>B. Công ty quản lý quỹ là công ty đại chúng phải có Ban kiểm soát hoặc Ủy ban kiểm toán thuộc Hội đồng quản trị; đồng thời phải có bộ phận kiểm soát nội bộ và kiểm toán nội bộ<br>C. Hội đồng quản trị thay thế hoàn toàn Ban điều hành trong quản lý hằng ngày<br>D. Công ty quản lý quỹ không cần các phòng ban nghiệp vụ</p>",
+    "back": "<p class=\"tag\">Đáp án: B</p><ul><li>Là <strong>công ty đại chúng</strong>: bắt buộc Ban kiểm soát/Ủy ban kiểm toán thuộc Hội đồng quản trị; kiểm soát nội bộ, kiểm toán nội bộ.</li><li><strong>Cơ cấu:</strong> Đại hội đồng cổ đông/thành viên, Hội đồng quản trị/thành viên, Ban điều hành, phòng ban nghiệp vụ.</li><li>Luật Chứng khoán: cấp phép/tổ chức kinh doanh; Luật Doanh nghiệp: tổ chức/điều lệ/quản trị.</li></ul><p class=\"src\">Nguồn: slide 12, Luật Chứng khoán 2019 (Điều 74), Luật Doanh nghiệp 2020</p>"
+  },
+  {
+    "id": "rg-cd5-06",
+    "front": "<p class=\"q\">Phân biệt kiểm soát nội bộ và kiểm toán nội bộ của công ty quản lý quỹ đầu tư chứng khoán về nhân sự và kiêm nhiệm?</p>",
+    "back": "<p class=\"tag\">1. Kiểm soát nội bộ</p><ul><li>Giám sát/thay kiểm toán nội bộ khi chưa lập; không hình sự/tù/cấm hành nghề; không xử phạt 06 tháng; 02 năm/chứng chỉ; ≥01 kiểm soát tuân thủ (01 năm); không kiêm nhiệm nghiệp vụ.</li></ul><p class=\"tag\">2. Kiểm toán nội bộ</p><ul><li>Đánh giá tổ chức/quản trị/tuân thủ; ≥01 nhân viên chứng chỉ, 03 năm kinh nghiệm tài chính; không kiêm nhiệm.</li></ul><p class=\"src\">Nguồn: slide 13, 14, Luật Chứng khoán 2019 (Điều 74), Nghị định 155/2020/NĐ-CP, Thông tư 98/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-07",
+    "front": "<p class=\"q\">Nghiệp vụ kinh doanh nào sau đây thuộc công ty quản lý quỹ đầu tư chứng khoán?</p><p class=\"q\">A. Quản lý quỹ đầu tư chứng khoán, quản lý danh mục đầu tư chứng khoán, tư vấn đầu tư chứng khoán và đầu tư tài chính bằng vốn chủ sở hữu<br>B. Môi giới chứng khoán, tự doanh chứng khoán và bảo lãnh phát hành chứng khoán<br>C. Chỉ tư vấn đầu tư chứng khoán cho chi nhánh tại Việt Nam<br>D. Nhận tiền gửi và cho vay như ngân hàng thương mại</p>",
+    "back": "<p class=\"tag\">Đáp án: A</p><ul><li><strong>Quản lý quỹ</strong> (thành viên/mở/đóng, công ty đầu tư, hoán đổi danh mục), <strong>quản lý danh mục</strong> theo ủy thác, <strong>tư vấn đầu tư</strong>, <strong>đầu tư tài chính</strong> bằng vốn chủ sở hữu.</li><li>Huy động/quản lý quỹ nước ngoài vào Việt Nam; quỹ hưu trí bổ sung tự nguyện; giao dịch trực tuyến.</li><li>B là nghiệp vụ <strong>công ty chứng khoán</strong>.</li></ul><p class=\"src\">Nguồn: slide 9, 15-18, Luật Chứng khoán 2019 (Điều 86)</p>"
+  },
+  {
+    "id": "rg-cd5-08",
+    "front": "<p class=\"q\">Khi quản lý danh mục đầu tư chứng khoán theo hợp đồng ủy thác, công ty quản lý quỹ đầu tư chứng khoán được sử dụng tài sản ủy thác để cầm cố, thế chấp hoặc bảo lãnh không? Khi hợp đồng không quy định danh mục được đầu tư thì chỉ được đầu tư vào loại tài sản nào?</p>",
+    "back": "<p class=\"tag\">1. Cấm dùng làm bảo đảm</p><ul><li>Không dùng cho vay/bảo lãnh/cầm cố/thế chấp/ký quỹ/ký cược/đặt cọc/tín chấp.</li></ul><p class=\"tag\">2. Theo ủy thác</p><ul><li>Theo hợp đồng/pháp luật; tài khoản đứng tên công ty (khách cho phép) hoặc khách; lưu ký, tách biệt khách hàng.</li></ul><p class=\"tag\">3. Chưa quy định</p><ul><li>Chỉ tiền gửi/công cụ tiền tệ/chứng khoán niêm yết/đăng ký/nợ Chính phủ; ngoài tập trung khi hợp đồng cho phép.</li></ul><p class=\"src\">Nguồn: slide 16, Luật Chứng khoán 2019 (Điều 86), Thông tư 98/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-09",
+    "front": "<p class=\"q\">Công ty quản lý quỹ đầu tư chứng khoán khi tư vấn đầu tư chứng khoán bị hạn chế như thế nào?</p><p class=\"q\">A. Được nhận tiền và tài sản của khách hàng để tự quyết định mua bán hộ<br>B. Không được tư vấn mà không cung cấp đầy đủ thông tin; không được môi giới; không được cung cấp thông tin chưa được kiểm chứng; không được nhận tiền, tài sản của khách hàng; không được bảo đảm kết quả đầu tư<br>C. Được bảo đảm lợi nhuận cho khách hàng<br>D. Được nhận ủy thác mua bán chứng khoán của khách hàng dưới hình thức tư vấn</p>",
+    "back": "<p class=\"tag\">Đáp án: B</p><ul><li><strong>Hạn chế:</strong> không tư vấn thiếu thông tin; không môi giới; không thông tin chưa kiểm chứng; không nhận tiền/tài sản khách; không bảo đảm kết quả đầu tư.</li><li><strong>Trách nhiệm:</strong> tổng hợp/cập nhật thông tin, nhận biết khách; ký hợp đồng phạm vi/thời hạn/quyền nghĩa vụ; nhân viên có chứng chỉ hành nghề tư vấn; công bằng, trung thực, phù hợp.</li></ul><p class=\"src\">Nguồn: slide 17, Luật Chứng khoán 2019 (Điều 86), Thông tư 98/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-10",
+    "front": "<p class=\"q\">Công ty quản lý quỹ đầu tư chứng khoán đầu tư tài chính bằng nguồn vốn nào và bị hạn chế gì?</p><p class=\"q\">A. Bằng vốn vay ngân hàng, được đầu tư chứng khoán phái sinh không hạn chế<br>B. Bằng vốn chủ sở hữu, không được vay dưới mọi hình thức, không được đầu tư chứng khoán phái sinh, không được cho vay hoặc giao vốn, chỉ được đầu tư không quá 5% số cổ phiếu có quyền biểu quyết đang lưu hành của 01 công ty chứng khoán niêm yết/đã đăng ký giao dịch<br>C. Bằng tài sản ủy thác của khách hàng<br>D. Bằng vốn góp của nhà đầu tư vào quỹ do mình quản lý</p>",
+    "back": "<p class=\"tag\">Đáp án: B</p><ul><li><strong>Nguồn vốn:</strong> vốn chủ sở hữu của chính công ty; không vay dưới mọi hình thức; bảo đảm an toàn tài chính.</li><li><strong>Hạn chế:</strong> không chứng khoán phái sinh; không cho vay/giao vốn; ≤5% cổ phiếu có quyền biểu quyết đang lưu hành của 01 công ty chứng khoán niêm yết/đăng ký giao dịch.</li></ul><p class=\"src\">Nguồn: slide 18, Luật Chứng khoán 2019 (Điều 86), Thông tư 98/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-11",
+    "front": "<p class=\"q\">Tỷ lệ vốn khả dụng dưới ngưỡng nào thì công ty quản lý quỹ đầu tư chứng khoán bị đặt vào tình trạng kiểm soát đặc biệt về an toàn tài chính?</p><p class=\"q\">A. Trên 180%<br>B. Từ 150% đến dưới 180%<br>C. Từ 120% đến dưới 150%<br>D. Dưới 120%</p>",
+    "back": "<p class=\"tag\">Đáp án: D — Dưới 120%</p><ul><li>150%–&lt;180%: cảnh báo; 120%–&lt;150%: kiểm soát; &lt;120%: <strong>kiểm soát đặc biệt</strong>; ≥180% 03 tháng.</li><li>12 tháng không khắc phục kiểm soát; không báo cáo 02 kỳ; không kiểm toán/soát xét/công bố (đã kiểm toán) báo cáo an toàn; ý kiến kiểm toán phủ định/từ chối.</li><li>Báo cáo hằng ngày trước 16 giờ; thoát khi ≥180%/03 tháng liên tục, kỳ cuối kiểm toán; tối đa 04 tháng.</li></ul><p class=\"src\">Nguồn: slide 19, 20, Thông tư 91/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-12",
+    "front": "<p class=\"q\">Những thay đổi nào của công ty quản lý quỹ và quỹ đầu tư chứng khoán phải được Ủy ban Chứng khoán Nhà nước chấp thuận? Quỹ đại chúng phải công bố thông tin định kỳ về báo cáo tài chính trong thời hạn nào?</p>",
+    "back": "<p class=\"tag\">1. Quản lý quỹ</p><ul><li>Tên/địa chỉ trụ sở chính/nghiệp vụ/vốn điều lệ/người đại diện pháp luật; chi nhánh/văn phòng đại diện; tạm ngừng (trừ bất khả kháng).</li></ul><p class=\"tag\">2. Quỹ đầu tư</p><ul><li>Tăng/giảm vốn quỹ thành viên; đổi thời hạn; đổi ngân hàng lưu ký/giám sát.</li></ul><p class=\"tag\">3. Công bố</p><ul><li>Báo cáo tài chính: quý 20 ngày, bán niên soát xét 45 ngày, năm kiểm toán 90 ngày.</li></ul><p class=\"src\">Nguồn: slide 21, 42, 47, 48, Luật Chứng khoán 2019, Thông tư 96/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-13",
+    "front": "<p class=\"q\">Quỹ đầu tư chứng khoán được phân loại như thế nào theo slide?</p>",
+    "back": "<p class=\"tag\">1. Huy động vốn</p><ul><li><strong>Quỹ đại chúng:</strong> mở (mua lại theo yêu cầu)/đóng (không).</li><li><strong>Quỹ thành viên:</strong> 02–99 thành viên, chỉ nhà đầu tư chứng khoán chuyên nghiệp.</li></ul><p class=\"tag\">2. Tài sản đầu tư</p><ul><li><strong>Hoán đổi:</strong> danh mục cơ cấu đổi chứng chỉ quỹ.</li><li><strong>Trái phiếu:</strong> ≥80% tài sản ròng vào trái phiếu/công cụ tiền tệ.</li><li><strong>Bất động sản:</strong> chủ yếu bất động sản (doanh thu bất động sản ≥65%).</li></ul><p class=\"src\">Nguồn: slide 24, Luật Chứng khoán 2019, Thông tư 99/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-14",
+    "front": "<p class=\"q\">Điều kiện thành lập quỹ thành viên gồm những gì?</p><p class=\"q\">A. Vốn góp tối thiểu 50 tỷ đồng; có từ 02 đến 99 thành viên góp vốn là nhà đầu tư chứng khoán chuyên nghiệp; do 01 công ty quản lý quỹ quản lý với tối thiểu 02 người điều hành quỹ có chứng chỉ hành nghề quản lý quỹ; tài sản được lưu ký tại 01 ngân hàng lưu ký độc lập với công ty quản lý quỹ<br>B. Chào bán chứng chỉ quỹ ra công chúng cho tối thiểu 100 nhà đầu tư<br>C. Không cần ngân hàng lưu ký<br>D. Niêm yết chứng chỉ quỹ trên Sở giao dịch chứng khoán</p>",
+    "back": "<p class=\"tag\">Đáp án: A</p><ul><li>Vốn góp tối thiểu 50 tỷ; 02–99 thành viên là nhà đầu tư chứng khoán chuyên nghiệp; 01 công ty quản lý quỹ quản lý, ≥02 người điều hành quỹ có chứng chỉ hành nghề quản lý quỹ; lưu ký tại 01 ngân hàng lưu ký độc lập.</li><li>Không niêm yết; không bắt buộc ngân hàng giám sát.</li></ul><p class=\"src\">Nguồn: slide 25, 32, Thông tư 99/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-15",
+    "front": "<p class=\"q\">Điều kiện chào bán chứng chỉ quỹ đại chúng ra công chúng gồm những gì, và chứng chỉ quỹ được niêm yết khi nào?</p>",
+    "back": "<p class=\"tag\">1. Chào bán</p><ul><li>≥50 tỷ đồng chào bán; phương án phát hành/đầu tư vốn; ngân hàng giám sát.</li></ul><p class=\"tag\">2. Niêm yết</p><ul><li>Hai Giấy chứng nhận (chào bán, lập quỹ); niêm yết sau đợt chào bán, trừ quỹ mở.</li></ul><p class=\"tag\">3. Đặc thù</p><ul><li>Hoán đổi: ≥02 thành viên lập quỹ, mỗi ≥01 lô, bán thành công ≥10 lô (≥50 tỷ); bất động sản: ≥02 nhân viên thẩm định viên về giá.</li></ul><p class=\"src\">Nguồn: slide 26, 27, Luật Chứng khoán 2019, Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd5-16",
+    "front": "<p class=\"q\">So sánh quỹ mở, quỹ đóng và quỹ thành viên về mua lại chứng chỉ quỹ, niêm yết, nhà đầu tư và ngân hàng giám sát/lưu ký?</p>",
+    "back": "<p class=\"tag\">1. Quỹ mở</p><ul><li>Được mua lại theo yêu cầu; không niêm yết; ngân hàng giám sát lưu ký, giám sát.</li></ul><p class=\"tag\">2. Quỹ đóng</p><ul><li>Không mua lại; niêm yết, giao dịch tập trung; ≥100 nhà đầu tư; ngân hàng giám sát.</li></ul><p class=\"tag\">3. Quỹ thành viên</p><ul><li>Không mua lại, không niêm yết; 02–99 nhà đầu tư chứng khoán chuyên nghiệp; lưu ký độc lập, giám sát không bắt buộc.</li></ul><p class=\"src\">Nguồn: slide 32, 34, Luật Chứng khoán 2019, Thông tư 99/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-17",
+    "front": "<p class=\"q\">Hạn chế đầu tư và hạn chế vay nào sau đây đúng đối với quỹ đại chúng?</p><p class=\"q\">A. Được đầu tư vào chứng chỉ quỹ của chính quỹ đó không hạn chế<br>B. Được cho vay và bảo lãnh cho bất kỳ khoản vay nào, được thực hiện giao dịch ký quỹ bằng tài sản của quỹ<br>C. Không được đầu tư vào chứng chỉ quỹ của chính quỹ đó; tối đa 10% tổng giá trị chứng khoán đang lưu hành của 01 tổ chức (trừ trái phiếu Chính phủ); tối đa 20% giá trị tài sản ròng vào chứng khoán đang lưu hành của 01 tổ chức phát hành (trừ trái phiếu Chính phủ); tối đa 30% giá trị tài sản ròng vào nhóm có quan hệ sở hữu; không được cho vay, bảo lãnh khoản vay hay bảo lãnh phát hành chứng khoán; không được vay để đầu tư, trừ vay ngắn hạn cho chi phí cần thiết hoặc thanh toán giao dịch chứng chỉ quỹ<br>D. Quỹ mở được đầu tư toàn bộ vốn vào bất động sản</p>",
+    "back": "<p class=\"tag\">Đáp án: C</p><ul><li>Không cho vay/bảo lãnh phát hành; không vay đầu tư (trừ ngắn hạn chi phí/thanh toán); không ký quỹ/bán khống/cho vay chứng khoán bằng tài sản quỹ.</li><li>Chỉ vào quỹ/công ty đại chúng quản lý khác: ≤10% tổng số 01, ≤20% tài sản ròng 01, ≤30% tổng; quỹ đóng ≤10% tài sản ròng bất động sản, quỹ mở không đầu tư bất động sản; nhóm (&gt;35%).</li></ul><p class=\"src\">Nguồn: slide 28-31, Thông tư 99/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-18",
+    "front": "<p class=\"q\">Quỹ hoán đổi danh mục (quỹ ETF) hình thành như thế nào và thành viên lập quỹ phải đáp ứng điều kiện gì?</p>",
+    "back": "<p class=\"tag\">1. Hình thành quỹ</p><ul><li>Danh mục cơ cấu đổi chứng chỉ quỹ; niêm yết. Cổ phiếu ≥10/trái phiếu ≥05, mỗi ≤20%; cơ cấu ≥50% chứng khoán cơ sở, ≥95% chỉ số.</li></ul><p class=\"tag\">2. Thành viên lập quỹ</p><ul><li>AP: công ty chứng khoán hoặc ngân hàng lưu ký; vốn khả dụng ≥220%/12 tháng; ký hợp đồng lập quỹ.</li><li>Phí phát hành: AP ≤0,5%, nhà đầu tư ≤1% (quỹ mở ≤5%/≤3%).</li></ul><p class=\"src\">Nguồn: slide 27, 35, 36, Luật Chứng khoán 2019, Thông tư 99/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-19",
+    "front": "<p class=\"q\">Phân biệt quỹ bất động sản và công ty đầu tư chứng khoán với quỹ đầu tư chứng khoán thông thường?</p>",
+    "back": "<p class=\"tag\">1. Quỹ bất động sản</p><ul><li>Chủ yếu bất động sản; tổ chức kinh doanh bất động sản doanh thu ≥65% doanh thu; ≥02 thẩm định viên.</li></ul><p class=\"tag\">2. Đầu tư đại chúng</p><ul><li>Công ty cổ phần, có tư cách pháp nhân; vốn ≥50 tỷ; ≥100 cổ đông (không chuyên nghiệp).</li></ul><p class=\"tag\">3. Đầu tư riêng lẻ</p><ul><li>Vốn ≥50 tỷ; ≤99 cổ đông; tổ chức ≥3 tỷ, cá nhân ≥1 tỷ.</li></ul><p class=\"src\">Nguồn: slide 24, 37, 39, Luật Chứng khoán 2019, Thông tư 99/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd5-20",
+    "front": "<p class=\"q\">Ngân hàng giám sát của quỹ đại chúng làm gì? Phân biệt với đại lý phân phối, đại lý chuyển nhượng và quản trị quỹ trong quỹ mở?</p>",
+    "back": "<p class=\"tag\">1. Ngân hàng giám sát</p><ul><li>Lưu ký/giám sát quỹ đại chúng, công ty đầu tư đại chúng; đổi phải Ủy ban Chứng khoán Nhà nước chấp thuận; thành viên: lưu ký độc lập, giám sát tùy chọn.</li></ul><p class=\"tag\">2. Quỹ mở</p><ul><li>Quản lý quỹ (lập/quản lý danh mục); phân phối (lệnh/thông tin); chuyển nhượng (sổ chính/quyền); quản trị (kế toán/báo cáo/giá trị tài sản ròng).</li></ul><p class=\"src\">Nguồn: slide 25, 32, 33, 37, Luật Chứng khoán 2019, Thông tư 99/2020/TT-BTC</p>"
+  }
+]
