@@ -577,6 +577,27 @@ async function pageSuite() {
       await wait(80);
       ok('short mode offered on rut-gon subject', !!modeWrap && !modeWrap.hidden, modeWrap ? String(modeWrap.hidden) : 'no wrap');
       ok('short mode on by default for rut-gon', modeBtn.getAttribute('aria-pressed') === 'true');
+      const modeLabel = document.getElementById('modeLabel');
+      const icoOn = modeBtn.querySelector('.mode-ico-on');
+      const icoOff = modeBtn.querySelector('.mode-ico-off');
+      const modeStyleOn = getComputedStyle(modeBtn);
+      const labelStyleOn = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgOn = modeStyleOn.backgroundColor;
+      const modeColorOn = modeStyleOn.color;
+      const labelColorOn = labelStyleOn ? labelStyleOn.color : '';
+      const labelWeightOn = labelStyleOn ? labelStyleOn.fontWeight : '';
+      const modeTextOn = modeLabel ? modeLabel.textContent.trim() : '';
+      const modeAriaOn = modeBtn.getAttribute('aria-label');
+      const modeTitleOn = modeBtn.title;
+      ok('mode toggle is a 2-state button, not a dropdown',
+        modeBtn.tagName === 'BUTTON' && !modeBtn.hasAttribute('aria-haspopup') && !modeBtn.hasAttribute('aria-controls') && modeBtn.getAttribute('role') === null,
+        'tag=' + modeBtn.tagName + ' haspopup=' + modeBtn.hasAttribute('aria-haspopup') + ' controls=' + modeBtn.hasAttribute('aria-controls'));
+      ok('mode toggle on state: Ngắn label, compact icon, solid accent',
+        modeTextOn === 'Ngắn' && !!icoOn && !!icoOff &&
+        getComputedStyle(icoOn).display !== 'none' && getComputedStyle(icoOff).display === 'none' &&
+        modeBgOn === 'rgb(31, 93, 80)' && modeColorOn === 'rgb(255, 253, 247)' &&
+        labelColorOn === 'rgb(23, 70, 60)' && parseInt(labelWeightOn, 10) >= 700,
+        'label=' + modeTextOn + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing') + ' bg=' + modeBgOn + ' color=' + modeColorOn + ' labelColor=' + labelColorOn + ' weight=' + labelWeightOn);
       const cShort = current();
       const aTxt = document.createElement('div'); aTxt.innerHTML = cShort.back;
       const frontEl = document.getElementById('front');
@@ -600,6 +621,21 @@ async function pageSuite() {
       modeBtn.click();
       await wait(80);
       ok('toggle off: normal mode restores flip', !frontEl.querySelector('.short-a') && document.getElementById('flipWrap').hidden === false && modeBtn.getAttribute('aria-pressed') === 'false');
+      await wait(220);
+      const modeStyleOff = getComputedStyle(modeBtn);
+      const labelStyleOff = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgOff = modeStyleOff.backgroundColor;
+      const modeColorOff = modeStyleOff.color;
+      const labelColorOff = labelStyleOff ? labelStyleOff.color : '';
+      const labelWeightOff = labelStyleOff ? labelStyleOff.fontWeight : '';
+      const modeTextOff = modeLabel ? modeLabel.textContent.trim() : '';
+      ok('mode toggle off state differs: Đầy đủ label, full icon, light button',
+        modeTextOff === 'Đầy đủ' && modeTextOff !== modeTextOn &&
+        modeBgOff !== modeBgOn && modeColorOff !== modeColorOn &&
+        !!icoOn && !!icoOff && getComputedStyle(icoOn).display === 'none' && getComputedStyle(icoOff).display !== 'none' &&
+        modeBtn.getAttribute('aria-label') !== modeAriaOn && modeBtn.title !== modeTitleOn &&
+        (labelColorOff !== labelColorOn || labelWeightOff !== labelWeightOn),
+        'label=' + modeTextOff + ' bg=' + modeBgOff + ' vs ' + modeBgOn + ' color=' + modeColorOff + ' vs ' + modeColorOn + ' labelColor=' + labelColorOff + ' vs ' + labelColorOn + ' weight=' + labelWeightOff + ' vs ' + labelWeightOn + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing'));
       document.getElementById('flip').click();
       await wait(80);
       ok('normal mode flips again', card.classList.contains('flipped'));
@@ -609,6 +645,11 @@ async function pageSuite() {
       modeBtn.click();
       await wait(80);
       ok('toggle on stores pref', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '1');
+      await wait(220);
+      const modeLabelAgain = document.getElementById('modeLabel');
+      ok('mode toggle returns to on state after re-enable',
+        modeBtn.getAttribute('aria-pressed') === 'true' && !!modeLabelAgain && modeLabelAgain.textContent.trim() === 'Ngắn' && getComputedStyle(modeBtn).backgroundColor === modeBgOn,
+        'pressed=' + modeBtn.getAttribute('aria-pressed') + ' label=' + (modeLabelAgain ? modeLabelAgain.textContent.trim() : 'missing') + ' bg=' + getComputedStyle(modeBtn).backgroundColor + ' vs ' + modeBgOn);
       state.deck.push({ id: '__shortlong__', front: '<p class="q">Câu hỏi kiểm tra dài</p>', back: '<ul>' + '<li>Ý kiểm tra dài được lặp lại nhiều lần để tạo tràn nội dung trong mặt trước thẻ ở chế độ ngắn</li>'.repeat(30) + '</ul><p class="src">Nguồn kiểm tra cuối thẻ</p>' });
       state.idx = state.deck.length - 1;
       render(true);

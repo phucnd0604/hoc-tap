@@ -169,7 +169,6 @@
   .short-a{margin-top:.9em; padding-top:.85em; border-top:1px solid var(--line); font-size:clamp(14px,1.6vw,15.5px); line-height:1.65}
   .short-a ul{margin:.4em 0 .8em; padding-left:1.15em}
   .short-a li{margin:.38em 0}
-  .act-mode[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
 
   .hint{color:var(--muted); font-size:12.5px; text-align:center; max-width:640px}
 
@@ -195,6 +194,13 @@
   .act-mark.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
   .act-mark.on svg{fill:currentColor}
   .act-label{font-size:10.5px; font-weight:600; color:var(--muted-2); letter-spacing:.02em}
+  .act-mode .mode-ico-on{display:none}
+  .act-mode .mode-ico-off{display:block}
+  .act.act-mode[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--card)}
+  .act.act-mode[aria-pressed="true"]:hover{background:var(--accent-ink); border-color:var(--accent-ink); color:var(--card)}
+  .act.act-mode[aria-pressed="true"] .mode-ico-on{display:block}
+  .act.act-mode[aria-pressed="true"] .mode-ico-off{display:none}
+  .act.act-mode[aria-pressed="true"] + .act-label{color:var(--accent-ink); font-weight:700}
 
   @media (max-width:640px){
     .wordmark{display:none}
@@ -279,10 +285,11 @@
 
 <nav class="actions" aria-label="Điều khiển thẻ">
   <div class="act-wrap" id="modeWrap" hidden>
-    <button id="modeToggle" class="act act-mode" type="button" aria-pressed="false" aria-label="Bật chế độ ngắn" title="Chế độ ngắn: hiện câu hỏi và đáp án cùng lúc, không lật thẻ">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+    <button id="modeToggle" class="act act-mode" type="button" aria-pressed="false" aria-label="Chuyển sang chế độ ngắn" title="Đang ở chế độ đầy đủ — bấm để chuyển sang chế độ ngắn">
+      <svg class="mode-ico mode-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+      <svg class="mode-ico mode-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 9.5h8"/><path d="M8 12.5h8"/><path d="M8 15.5h8"/></svg>
     </button>
-    <span class="act-label">Ngắn</span>
+    <span class="act-label" id="modeLabel">Ngắn</span>
   </div>
   <div class="act-wrap">
     <button id="prev" class="act act-prev" type="button" aria-label="Thẻ trước" title="Thẻ trước">
@@ -358,7 +365,7 @@ const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back')
   subjectWrap:$('subjectWrap'), subjectBtn:$('subjectBtn'), subjectName:$('subjectName'), subjectList:$('subjectList'),
   posWrap:$('posWrap'), posBtn:$('posBtn'), posList:$('posList'),
   prev:$('prev'), flip:$('flip'), next:$('next'), mark:$('mark'),
-  modeWrap:$('modeWrap'), modeToggle:$('modeToggle'), flipWrap:$('flipWrap'), hint:$('hint') };
+  modeWrap:$('modeWrap'), modeToggle:$('modeToggle'), modeLabel:$('modeLabel'), flipWrap:$('flipWrap'), hint:$('hint') };
 
 let menuIndex = 0;
 let posIndex = 0;
@@ -385,7 +392,9 @@ function applyModeUI(){
   const on = eligible && state.short;
   els.modeWrap.hidden = !eligible;
   els.modeToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-  els.modeToggle.setAttribute('aria-label', on ? 'Tắt chế độ ngắn' : 'Bật chế độ ngắn');
+  els.modeToggle.setAttribute('aria-label', on ? 'Chuyển sang chế độ đầy đủ' : 'Chuyển sang chế độ ngắn');
+  els.modeToggle.title = on ? 'Đang ở chế độ ngắn — bấm để chuyển sang đầy đủ' : 'Đang ở chế độ đầy đủ — bấm để chuyển sang ngắn';
+  els.modeLabel.textContent = on ? 'Ngắn' : 'Đầy đủ';
   els.modeToggle.disabled = !current();
   els.flipWrap.hidden = on;
   els.hint.textContent = on ? 'Kéo để chuyển thẻ · câu hỏi và đáp án cùng hiển thị' : 'Kéo để chuyển thẻ · chạm để lật';
