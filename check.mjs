@@ -277,6 +277,401 @@ async function pageSuite() {
     document.body.click();
     await wait(250);
     ok('outside click closes dropdown', !wrap.classList.contains('open'));
+
+    // card picker (dropdown chọn thẻ ở phần đếm thẻ)
+    const posWrap = document.getElementById('posWrap');
+    const posBtn = document.getElementById('posBtn');
+    const posEl = document.getElementById('pos');
+    ok('card picker button exists',
+      !!posWrap && !!posBtn && posBtn.tagName === 'BUTTON' && posBtn.parentElement === posWrap &&
+      posBtn.getAttribute('aria-haspopup') === 'listbox' && posBtn.getAttribute('aria-controls') === 'posList' &&
+      posBtn.getAttribute('aria-expanded') === 'false' && !!posEl && posBtn.contains(posEl) &&
+      posEl.textContent === 'Thẻ 1/205',
+      posBtn ? ('tag=' + posBtn.tagName + ' expanded=' + posBtn.getAttribute('aria-expanded') + ' pos=' + (posEl ? posEl.textContent : 'null')) : 'no #posBtn');
+    if (posBtn) {
+      posBtn.click();
+      await wait(250);
+      const posOpts = document.querySelectorAll('.pos-option');
+      const posFirst = document.querySelector('.pos-option[data-idx="0"]');
+      const groups = Array.prototype.slice.call(document.querySelectorAll('.pos-group')).map(function(g){ return g.textContent.trim(); });
+      const expectGroups = ['CD1', 'CD2', 'CD3', 'CD4', 'CD5', 'CD6', 'CD7', 'CD8', 'CD9', 'CD10'];
+      ok('card picker opens with all cards grouped by chapter',
+        !!posWrap && posWrap.classList.contains('open') && posBtn.getAttribute('aria-expanded') === 'true' &&
+        posOpts.length === 205 && !!posFirst && posFirst.getAttribute('aria-selected') === 'true' &&
+        posFirst.textContent.includes('#1') && groups.length === 10 && groups.join(',') === expectGroups.join(','),
+        'opts=' + posOpts.length + ' groups=' + groups.join(',') + ' firstSel=' + (posFirst ? posFirst.getAttribute('aria-selected') : 'null'));
+      const focusOpt = document.activeElement;
+      if (focusOpt && focusOpt.classList.contains('pos-option')) focusOpt.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await wait(120);
+      ok('card picker Esc closes and restores focus',
+        !!posWrap && !posWrap.classList.contains('open') && posBtn.getAttribute('aria-expanded') === 'false' && document.activeElement === posBtn,
+        'open=' + (posWrap ? posWrap.classList.contains('open') : 'null') + ' active=' + (document.activeElement ? (document.activeElement.id || document.activeElement.className) : 'null'));
+
+      posBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      await wait(120);
+      const activeAfterDown = document.activeElement;
+      const openedByDown = !!posWrap && posWrap.classList.contains('open');
+      const startOk = !!activeAfterDown && activeAfterDown.classList.contains('pos-option') && activeAfterDown.dataset.idx === String(state.idx);
+      const fireKey = function(key){ const el = document.activeElement; if (el) el.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true })); };
+      const activeIdx = function(){ return document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.idx : null; };
+      fireKey('ArrowDown');
+      const idxDown = activeIdx();
+      fireKey('ArrowUp');
+      const idxUp = activeIdx();
+      fireKey('End');
+      const idxEnd = activeIdx();
+      fireKey('Home');
+      const idxHome = activeIdx();
+      fireKey('ArrowUp');
+      const idxWrap = activeIdx();
+      ok('card picker ArrowDown opens and navigates options',
+        openedByDown && startOk && idxDown === String(state.idx + 1) && idxUp === String(state.idx) &&
+        idxEnd === '204' && idxHome === '0' && idxWrap === '204',
+        'open=' + openedByDown + ' start=' + startOk + ' seq=' + [idxDown, idxUp, idxEnd, idxHome, idxWrap].join(','));
+      if (posWrap && posWrap.classList.contains('open')) posBtn.click();
+      await wait(120);
+      if (posWrap && !posWrap.classList.contains('open')) posBtn.click();
+      await wait(120);
+      document.body.click();
+      await wait(120);
+      ok('card picker outside click closes', !!posWrap && !posWrap.classList.contains('open') && posBtn.getAttribute('aria-expanded') === 'false',
+        'open=' + (posWrap ? posWrap.classList.contains('open') : 'null'));
+    } else {
+      ok('card picker opens with all cards grouped by chapter', false, 'no #posBtn');
+      ok('card picker Esc closes and restores focus', false, 'no #posBtn');
+      ok('card picker ArrowDown opens and navigates options', false, 'no #posBtn');
+      ok('card picker outside click closes', false, 'no #posBtn');
+    }
+
+    const openPicker = function(){ const b = document.getElementById('posBtn'); const w = document.getElementById('posWrap'); if (b && w && !w.classList.contains('open')) b.click(); };
+    const closePicker = function(){ const b = document.getElementById('posBtn'); const w = document.getElementById('posWrap'); if (b && w && w.classList.contains('open')) b.click(); };
+    const waitIdle = async function(){ for (let i = 0; i < 60 && state.busy; i++) await wait(100); await wait(100); };
+    const fireKeyOn = function(el, key){ if (el) el.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true })); };
+    const pickOpt = function(idx){ const o = document.querySelector('.pos-option[data-idx="' + idx + '"]'); if (o) o.click(); return o; };
+
+    // click option chọn thẻ + cập nhật đếm + next tiếp theo
+    openPicker();
+    await wait(150);
+    pickOpt(168);
+    await wait(150);
+    const clickIdx = state.idx;
+    const clickPos = document.getElementById('pos').textContent;
+    const clickCur = current() ? current().id : null;
+    const clickFlip = !card.classList.contains('flipped') && !state.flipped;
+    const clickClosed = !document.getElementById('posWrap').classList.contains('open') && document.getElementById('posBtn').getAttribute('aria-expanded') === 'false';
+    closePicker();
+    document.getElementById('next').click();
+    await waitIdle();
+    const nextIdx = state.idx;
+    const nextPos = document.getElementById('pos').textContent;
+    ok('card picker click selects card and updates counter',
+      clickIdx === 168 && clickPos === 'Thẻ 169/205' && clickCur === state.deck[168].id && clickFlip && clickClosed &&
+      nextIdx === 169 && nextPos === 'Thẻ 170/205',
+      'idx=' + clickIdx + ' pos=' + clickPos + ' cur=' + clickCur + ' flip=' + clickFlip + ' closed=' + clickClosed + ' next=' + nextIdx + '/' + nextPos);
+    state.idx = 0; state.flipped = false; closePicker(); render(true); await waitIdle();
+
+    // Enter trên option đang focus chọn thẻ
+    openPicker();
+    await wait(150);
+    const enterOpt = document.querySelector('.pos-option[data-idx="168"]');
+    if (enterOpt) enterOpt.focus();
+    fireKeyOn(enterOpt, 'Enter');
+    await waitIdle();
+    ok('card picker Enter selects focused option',
+      state.idx === 168 && state.flipped === false && !document.getElementById('posWrap').classList.contains('open') &&
+      document.activeElement === document.getElementById('posBtn'),
+      'idx=' + state.idx + ' flipped=' + state.flipped + ' open=' + document.getElementById('posWrap').classList.contains('open') + ' active=' + (document.activeElement ? (document.activeElement.id || document.activeElement.className) : 'null'));
+    state.idx = 0; state.flipped = false; closePicker(); render(true); await waitIdle();
+
+    // giữ tiến độ + knownCount khi nhảy thẻ
+    const progKeyC = 'fc:' + state.id + ':progress:v1';
+    document.getElementById('mark').click();
+    await wait(100);
+    const progBeforeJump = localStorage.getItem(progKeyC);
+    const lastSubjBeforeJump = localStorage.getItem('fc:last-subject');
+    const knownTextBeforeJump = document.getElementById('knownCount').textContent;
+    const markOnBeforeJump = document.getElementById('mark').classList.contains('on');
+    openPicker();
+    await wait(150);
+    pickOpt(168);
+    await wait(150);
+    const progAfterJump = localStorage.getItem(progKeyC);
+    const lastSubjAfterJump = localStorage.getItem('fc:last-subject');
+    const knownTextAfterJump = document.getElementById('knownCount').textContent;
+    const markOnAfterJump = document.getElementById('mark').classList.contains('on');
+    const jumpedIdx = state.idx;
+    closePicker();
+    openPicker();
+    await wait(150);
+    pickOpt(0);
+    await wait(150);
+    const backIdx = state.idx;
+    const markBackOn = document.getElementById('mark').classList.contains('on');
+    ok('card picker preserves progress and known count',
+      markOnBeforeJump === true && jumpedIdx === 168 && progAfterJump === progBeforeJump && lastSubjAfterJump === lastSubjBeforeJump &&
+      knownTextAfterJump === knownTextBeforeJump && markOnAfterJump === false && backIdx === 0 && markBackOn === true,
+      'before=' + markOnBeforeJump + ' jumped=' + jumpedIdx + ' progSame=' + (progAfterJump === progBeforeJump) + ' knownSame=' + (knownTextAfterJump === knownTextBeforeJump) + ' markNew=' + markOnAfterJump + ' back=' + backIdx + ' markBack=' + markBackOn);
+    closePicker();
+    document.getElementById('mark').click();
+    await wait(100);
+    state.idx = 0; state.flipped = false; render(true); await waitIdle();
+
+    // chặn phím tắt toàn cục khi option đang focus
+    const savedProgD = localStorage.getItem(progKeyC);
+    const savedLastD = localStorage.getItem('fc:last-subject');
+    openPicker();
+    await wait(150);
+    const blockOpt = document.querySelector('.pos-option[data-idx="5"]');
+    if (blockOpt) blockOpt.focus();
+    const idxBeforeBlock = state.idx;
+    const progBeforeBlock = localStorage.getItem(progKeyC);
+    const markBeforeBlock = document.getElementById('mark').classList.contains('on');
+    fireKeyOn(blockOpt, 'ArrowRight');
+    fireKeyOn(blockOpt, 'ArrowLeft');
+    fireKeyOn(blockOpt, 'm');
+    await waitIdle();
+    const shortcutsBlocked = state.idx === idxBeforeBlock && localStorage.getItem(progKeyC) === progBeforeBlock &&
+      document.getElementById('mark').classList.contains('on') === markBeforeBlock && !state.flipped && !card.classList.contains('flipped');
+    fireKeyOn(document.activeElement, ' ');
+    await waitIdle();
+    const spaceSelected = state.idx === 5 && !state.flipped && !card.classList.contains('flipped') && !document.getElementById('posWrap').classList.contains('open');
+    openPicker();
+    await wait(150);
+    const enterOpt2 = document.querySelector('.pos-option[data-idx="170"]');
+    if (enterOpt2) enterOpt2.focus();
+    fireKeyOn(enterOpt2, 'Enter');
+    await waitIdle();
+    const enterSelected = state.idx === 170 && !state.flipped && !card.classList.contains('flipped') && !document.getElementById('posWrap').classList.contains('open');
+    ok('card picker blocks global shortcuts while option focused',
+      shortcutsBlocked && spaceSelected && enterSelected,
+      'blocked=' + shortcutsBlocked + ' idxAfterBlock=' + state.idx + ' space=' + spaceSelected + ' enter=' + enterSelected);
+    closePicker();
+    if (savedProgD === null) localStorage.removeItem(progKeyC); else localStorage.setItem(progKeyC, savedProgD);
+    if (savedLastD === null) localStorage.removeItem('fc:last-subject'); else localStorage.setItem('fc:last-subject', savedLastD);
+    state.known = loadKnown(state.id);
+    state.idx = 0; state.flipped = false; render(true); await waitIdle();
+
+    // short mode: chọn thẻ vẫn giữ short mode, tắt short mode thì lật bình thường
+    const prevShortState = { id: state.id, idx: state.idx, flipped: state.flipped, short: state.short, shortForId: state.shortForId, shortStorage: localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') };
+    state.id = 'luat-ck-rut-gon';
+    state.idx = 0;
+    state.flipped = false;
+    render(true);
+    await wait(120);
+    const modeBtnEl = document.getElementById('modeToggle');
+    const shortOnNow = modeBtnEl.getAttribute('aria-pressed') === 'true' && state.short === true;
+    openPicker();
+    await wait(150);
+    pickOpt(10);
+    await wait(150);
+    const shortFront = document.getElementById('front');
+    const shortAns = shortFront.querySelector('.short-a');
+    const ansTxt = document.createElement('div');
+    ansTxt.innerHTML = state.deck[10].back;
+    const shortJumpOk = state.idx === 10 && document.getElementById('pos').textContent === 'Thẻ 11/205' && !!shortAns &&
+      shortAns.textContent.includes(ansTxt.textContent.trim().slice(0, 30)) && document.getElementById('flipWrap').hidden === true && state.short === true;
+    closePicker();
+    modeBtnEl.click();
+    await wait(150);
+    document.getElementById('flip').click();
+    await wait(150);
+    const flippedBeforeJump = card.classList.contains('flipped');
+    openPicker();
+    await wait(150);
+    pickOpt(20);
+    await wait(150);
+    const front20 = document.getElementById('front');
+    const back20 = document.getElementById('back');
+    const f20 = document.createElement('div'); f20.innerHTML = state.deck[20].front;
+    const b20 = document.createElement('div'); b20.innerHTML = state.deck[20].back;
+    const normalJumpOk = flippedBeforeJump && state.idx === 20 && !card.classList.contains('flipped') && !state.flipped &&
+      document.getElementById('flipWrap').hidden === false && document.getElementById('pos').textContent === 'Thẻ 21/205' &&
+      front20.textContent.includes(f20.textContent.trim().slice(0, 30)) && back20.textContent.includes(b20.textContent.trim().slice(0, 30));
+    closePicker();
+    document.getElementById('flip').click();
+    await wait(150);
+    const canFlipAgain = card.classList.contains('flipped') && state.flipped === true;
+    ok('card picker works in short mode',
+      shortOnNow && shortJumpOk && normalJumpOk && canFlipAgain,
+      'shortOn=' + shortOnNow + ' shortJump=' + shortJumpOk + ' idx=' + state.idx + ' normalJump=' + normalJumpOk + ' flipAgain=' + canFlipAgain);
+    closePicker();
+    if (prevShortState.shortStorage === null) localStorage.removeItem('fc:luat-ck-rut-gon:shortmode:v1'); else localStorage.setItem('fc:luat-ck-rut-gon:shortmode:v1', prevShortState.shortStorage);
+    state.id = prevShortState.id;
+    state.idx = prevShortState.idx;
+    state.flipped = false;
+    state.short = prevShortState.short;
+    state.shortForId = prevShortState.shortForId;
+    render(true);
+    await waitIdle();
+
+    // deck rỗng thì disable nút; đổi môn thì đóng picker
+    const savedDeckF = state.deck;
+    state.deck = [];
+    state.idx = 0;
+    render(true);
+    await wait(120);
+    const emptyDisabled = document.getElementById('posBtn').disabled === true && document.getElementById('pos').textContent === 'Thẻ 0/0';
+    openPicker();
+    await wait(150);
+    const emptyStaysClosed = !document.getElementById('posWrap').classList.contains('open');
+    state.deck = savedDeckF;
+    state.idx = 0;
+    state.flipped = false;
+    render(true);
+    await wait(120);
+    openPicker();
+    await wait(150);
+    const openedBeforeSwitch = document.getElementById('posWrap').classList.contains('open');
+    activate(state.id);
+    for (let i = 0; i < 60 && state.loading; i++) await wait(50);
+    await waitIdle();
+    const closedAfterSwitch = !document.getElementById('posWrap').classList.contains('open') && document.getElementById('posBtn').getAttribute('aria-expanded') === 'false';
+    ok('card picker disabled when deck empty and closes on subject switch',
+      emptyDisabled && emptyStaysClosed && openedBeforeSwitch && closedAfterSwitch,
+      'disabled=' + emptyDisabled + ' emptyClosed=' + emptyStaysClosed + ' opened=' + openedBeforeSwitch + ' closedAfterSwitch=' + closedAfterSwitch);
+    closePicker();
+    state.idx = 0; state.flipped = false; render(true); await waitIdle();
+
+    // listbox đóng phải ẩn khỏi focus/AT và activate dọn list cũ
+    openPicker();
+    await wait(150);
+    const escOpt2 = document.activeElement;
+    if (escOpt2 && escOpt2.classList.contains('pos-option')) escOpt2.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await wait(150);
+    const closedList = document.getElementById('posList');
+    const closedCs = getComputedStyle(closedList);
+    const closedTabZero = closedList.querySelectorAll('[tabindex="0"]').length;
+    ok('card picker closed hides list from focus and AT',
+      !document.getElementById('posWrap').classList.contains('open') &&
+      closedList.getAttribute('aria-hidden') === 'true' &&
+      (closedCs.visibility === 'hidden' || closedList.hidden === true) &&
+      closedTabZero === 0,
+      'open=' + document.getElementById('posWrap').classList.contains('open') + ' ariaHidden=' + closedList.getAttribute('aria-hidden') + ' visibility=' + closedCs.visibility + ' hidden=' + closedList.hidden + ' tab0=' + closedTabZero);
+
+    openPicker();
+    await wait(150);
+    const oldOptCount = document.querySelectorAll('#posList .pos-option').length;
+    activate(state.id);
+    for (let i = 0; i < 60 && state.loading; i++) await wait(50);
+    await waitIdle();
+    const listAfterActivate = document.getElementById('posList');
+    const clearedOptCount = listAfterActivate.querySelectorAll('.pos-option').length;
+    const clearedGroupCount = listAfterActivate.querySelectorAll('.pos-group').length;
+    ok('card picker activate clears old list',
+      oldOptCount === 205 && clearedOptCount === 0 && clearedGroupCount === 0 &&
+      !document.getElementById('posWrap').classList.contains('open') && listAfterActivate.getAttribute('aria-hidden') === 'true',
+      'old=' + oldOptCount + ' after=' + clearedOptCount + ' groups=' + clearedGroupCount + ' open=' + document.getElementById('posWrap').classList.contains('open') + ' ariaHidden=' + listAfterActivate.getAttribute('aria-hidden'));
+    closePicker();
+    state.idx = 0; state.flipped = false; render(true); await waitIdle();
+
+    // short mode (môn luat-ck-rut-gon): câu hỏi + đáp án trên mặt trước, không lật
+    const modeBtn = document.getElementById('modeToggle');
+    const modeWrap = document.getElementById('modeWrap');
+    ok('short mode toggle exists', !!modeBtn && !!modeWrap);
+    if (modeBtn) {
+      const prevSubjectId = state.id;
+      state.id = 'luat-ck-rut-gon';
+      state.idx = 0;
+      state.flipped = false;
+      render(true);
+      await wait(80);
+      ok('short mode offered on rut-gon subject', !!modeWrap && !modeWrap.hidden, modeWrap ? String(modeWrap.hidden) : 'no wrap');
+      ok('short mode on by default for rut-gon', modeBtn.getAttribute('aria-pressed') === 'true');
+      const modeLabel = document.getElementById('modeLabel');
+      const icoOn = modeBtn.querySelector('.mode-ico-on');
+      const icoOff = modeBtn.querySelector('.mode-ico-off');
+      const modeStyleOn = getComputedStyle(modeBtn);
+      const labelStyleOn = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgOn = modeStyleOn.backgroundColor;
+      const modeColorOn = modeStyleOn.color;
+      const labelColorOn = labelStyleOn ? labelStyleOn.color : '';
+      const labelWeightOn = labelStyleOn ? labelStyleOn.fontWeight : '';
+      const modeTextOn = modeLabel ? modeLabel.textContent.trim() : '';
+      const modeAriaOn = modeBtn.getAttribute('aria-label');
+      const modeTitleOn = modeBtn.title;
+      ok('mode toggle is a 2-state button, not a dropdown',
+        modeBtn.tagName === 'BUTTON' && !modeBtn.hasAttribute('aria-haspopup') && !modeBtn.hasAttribute('aria-controls') && modeBtn.getAttribute('role') === null,
+        'tag=' + modeBtn.tagName + ' haspopup=' + modeBtn.hasAttribute('aria-haspopup') + ' controls=' + modeBtn.hasAttribute('aria-controls'));
+      ok('mode toggle on state: Ngắn label, compact icon, solid accent',
+        modeTextOn === 'Ngắn' && !!icoOn && !!icoOff &&
+        getComputedStyle(icoOn).display !== 'none' && getComputedStyle(icoOff).display === 'none' &&
+        modeBgOn === 'rgb(31, 93, 80)' && modeColorOn === 'rgb(255, 253, 247)' &&
+        labelColorOn === 'rgb(23, 70, 60)' && parseInt(labelWeightOn, 10) >= 700,
+        'label=' + modeTextOn + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing') + ' bg=' + modeBgOn + ' color=' + modeColorOn + ' labelColor=' + labelColorOn + ' weight=' + labelWeightOn);
+      const cShort = current();
+      const aTxt = document.createElement('div'); aTxt.innerHTML = cShort.back;
+      const frontEl = document.getElementById('front');
+      const shortA = frontEl.querySelector('.short-a');
+      ok('short mode shows answer on front', !!shortA && shortA.textContent.trim().length > 0 && frontEl.textContent.includes(aTxt.textContent.trim().slice(0, 40)));
+      ok('short mode hides flip button', document.getElementById('flipWrap').hidden === true);
+      document.getElementById('flip').click();
+      await wait(80);
+      ok('short mode: flip button does not flip', !card.classList.contains('flipped') && !state.flipped);
+      pe(swipe, 'pointerdown', cx, cy); pe(swipe, 'pointerup', cx, cy);
+      await wait(80);
+      ok('short mode: tap does not flip', !card.classList.contains('flipped'));
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+      await wait(80);
+      ok('short mode: Space does not flip', !card.classList.contains('flipped'));
+      const idxBefore = state.idx;
+      document.getElementById('next').click();
+      for (let i = 0; i < 40 && state.busy; i++) await wait(100);
+      await wait(100);
+      ok('short mode persists across cards', state.idx !== idxBefore && !!frontEl.querySelector('.short-a') && modeBtn.getAttribute('aria-pressed') === 'true', 'idx=' + state.idx);
+      modeBtn.click();
+      await wait(80);
+      ok('toggle off: normal mode restores flip', !frontEl.querySelector('.short-a') && document.getElementById('flipWrap').hidden === false && modeBtn.getAttribute('aria-pressed') === 'false');
+      await wait(220);
+      const modeStyleOff = getComputedStyle(modeBtn);
+      const labelStyleOff = modeLabel ? getComputedStyle(modeLabel) : null;
+      const modeBgOff = modeStyleOff.backgroundColor;
+      const modeColorOff = modeStyleOff.color;
+      const labelColorOff = labelStyleOff ? labelStyleOff.color : '';
+      const labelWeightOff = labelStyleOff ? labelStyleOff.fontWeight : '';
+      const modeTextOff = modeLabel ? modeLabel.textContent.trim() : '';
+      ok('mode toggle off state differs: Đầy đủ label, full icon, light button',
+        modeTextOff === 'Đầy đủ' && modeTextOff !== modeTextOn &&
+        modeBgOff !== modeBgOn && modeColorOff !== modeColorOn &&
+        !!icoOn && !!icoOff && getComputedStyle(icoOn).display === 'none' && getComputedStyle(icoOff).display !== 'none' &&
+        modeBtn.getAttribute('aria-label') !== modeAriaOn && modeBtn.title !== modeTitleOn &&
+        (labelColorOff !== labelColorOn || labelWeightOff !== labelWeightOn),
+        'label=' + modeTextOff + ' bg=' + modeBgOff + ' vs ' + modeBgOn + ' color=' + modeColorOff + ' vs ' + modeColorOn + ' labelColor=' + labelColorOff + ' vs ' + labelColorOn + ' weight=' + labelWeightOff + ' vs ' + labelWeightOn + ' iconOn=' + (icoOn ? getComputedStyle(icoOn).display : 'missing') + ' iconOff=' + (icoOff ? getComputedStyle(icoOff).display : 'missing'));
+      document.getElementById('flip').click();
+      await wait(80);
+      ok('normal mode flips again', card.classList.contains('flipped'));
+      document.getElementById('flip').click();
+      await wait(80);
+      ok('short choice stored (off)', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '0');
+      modeBtn.click();
+      await wait(80);
+      ok('toggle on stores pref', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '1');
+      await wait(220);
+      const modeLabelAgain = document.getElementById('modeLabel');
+      ok('mode toggle returns to on state after re-enable',
+        modeBtn.getAttribute('aria-pressed') === 'true' && !!modeLabelAgain && modeLabelAgain.textContent.trim() === 'Ngắn' && getComputedStyle(modeBtn).backgroundColor === modeBgOn,
+        'pressed=' + modeBtn.getAttribute('aria-pressed') + ' label=' + (modeLabelAgain ? modeLabelAgain.textContent.trim() : 'missing') + ' bg=' + getComputedStyle(modeBtn).backgroundColor + ' vs ' + modeBgOn);
+      state.deck.push({ id: '__shortlong__', front: '<p class="q">Câu hỏi kiểm tra dài</p>', back: '<ul>' + '<li>Ý kiểm tra dài được lặp lại nhiều lần để tạo tràn nội dung trong mặt trước thẻ ở chế độ ngắn</li>'.repeat(30) + '</ul><p class="src">Nguồn kiểm tra cuối thẻ</p>' });
+      state.idx = state.deck.length - 1;
+      render(true);
+      await wait(80);
+      frontEl.scrollTop = 0;
+      const fq = frontEl.querySelector('.q').getBoundingClientRect();
+      const ff = frontEl.getBoundingClientRect();
+      ok('short mode long card: top not clipped', fq.top >= ff.top - 1 && fq.bottom <= ff.bottom + 1, Math.round(fq.top) + '..' + Math.round(fq.bottom) + ' in ' + Math.round(ff.top) + '..' + Math.round(ff.bottom));
+      frontEl.scrollTop = frontEl.scrollHeight;
+      await wait(80);
+      const fsrc = frontEl.querySelector('.src').getBoundingClientRect();
+      ok('short mode long card: bottom reachable by scroll', fsrc.bottom <= ff.bottom + 1 && fsrc.top >= ff.top - 1, Math.round(fsrc.top) + '..' + Math.round(fsrc.bottom));
+      state.deck.pop();
+      modeBtn.click();
+      await wait(80);
+      state.id = prevSubjectId;
+      state.idx = 0;
+      state.flipped = false;
+      render(true);
+      await wait(80);
+      ok('restore: original subject back to normal flip mode', document.getElementById('flipWrap').hidden === false && !card.classList.contains('flipped'));
+    }
   } catch (err) {
     results.push({ name: 'suite crashed', pass: false, detail: String((err && err.stack) || err) });
   }
@@ -289,6 +684,75 @@ try {
   for (const r of suite.results) {
     log((r.pass ? '  [PASS] ' : '  [FAIL] ') + r.name + (r.detail ? ' - ' + r.detail : ''));
     if (!r.pass) failed++;
+  }
+
+  // layout picker chọn thẻ ở các viewport
+  try {
+    const sizes = [[390, 844], [764, 485], [1280, 800]];
+    for (const [w, h] of sizes) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+      await sleep(250);
+      const opened = await evalExpr('(function(){ var b = document.getElementById("posBtn"); var wrap = document.getElementById("posWrap"); if (!b || !wrap) return false; if (!wrap.classList.contains("open")) b.click(); return wrap.classList.contains("open"); })()');
+      await sleep(250);
+      const m = await evalExpr('(function(){ var list = document.getElementById("posList"); var pos = document.getElementById("pos"); if (!list || !pos) return null; var r = list.getBoundingClientRect(); return { sh: document.documentElement.scrollHeight, ih: window.innerHeight, sw: document.documentElement.scrollWidth, iw: window.innerWidth, top: r.top, bottom: r.bottom, left: r.left, right: r.right, listSH: list.scrollHeight, listCH: list.clientHeight, posSW: pos.scrollWidth, posCW: pos.clientWidth }; })()');
+      const fitOk = !!opened && !!m && m.sh <= m.ih + 1 && m.sw <= m.iw && m.top >= -1 && m.bottom <= m.ih + 1 && m.left >= -1 && m.right <= m.iw + 1 && m.posSW <= m.posCW;
+      log((fitOk ? '  [PASS] ' : '  [FAIL] ') + 'no page scroll and picker fits at ' + w + 'x' + h + (m ? ' - ' + m.sh + 'x' + m.sw + ' in ' + m.ih + 'x' + m.iw + ', list ' + Math.round(m.left) + ',' + Math.round(m.top) + '..' + Math.round(m.right) + ',' + Math.round(m.bottom) : ' - no #posList'));
+      if (!fitOk) failed++;
+      const scrollOk = !!opened && !!m && m.listSH > m.listCH;
+      log((scrollOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker menu scrolls internally at ' + w + 'x' + h + (m ? ' - ' + m.listSH + ' > ' + m.listCH : ' - no #posList'));
+      if (!scrollOk) failed++;
+      const drag = await evalExpr('(function(){ var d = document.documentElement; if (typeof setDragVisual !== "function") return null; setDragVisual(260); var r = { sw: d.scrollWidth, iw: window.innerWidth }; els.swipe.style.transform = ""; resetUnder(); return r; })()');
+      const dragOk = !!opened && !!drag && drag.sw <= drag.iw;
+      log((dragOk ? '  [PASS] ' : '  [FAIL] ') + 'drag 260px with picker open: no horizontal overflow' + (drag ? ' - ' + drag.sw + ' vs ' + drag.iw : ''));
+      if (!dragOk) failed++;
+      await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
+      await sleep(150);
+    }
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await sleep(200);
+    const rm = await evalExpr('(function(){ var b = document.getElementById("posBtn"); var wrap = document.getElementById("posWrap"); if (b && wrap && !wrap.classList.contains("open")) b.click(); var l = document.getElementById("posList"); return l ? getComputedStyle(l).transitionDuration : null; })()');
+    const rmOk = rm === '0s';
+    log((rmOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker reduced motion disables transition - ' + rm);
+    if (!rmOk) failed++;
+    await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
+    await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] });
+    await cdp.send('Emulation.clearDeviceMetricsOverride');
+    await sleep(250);
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] picker layout: ' + (err && err.message ? err.message : err));
+  }
+
+  // focus ring + Tab sau Esc trên picker chọn thẻ (phím thật qua CDP)
+  try {
+    async function pressKey(key, code, vk) {
+      await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+    }
+    await evalExpr('(function(){ var b = document.getElementById("posBtn"); if (b) b.focus(); return true; })()');
+    await pressKey('ArrowDown', 'ArrowDown', 40);
+    await sleep(250);
+    await pressKey('ArrowDown', 'ArrowDown', 40);
+    await sleep(150);
+    const ring = await evalExpr('(function(){ var a = document.activeElement; var list = document.getElementById("posList"); if (!a || !a.classList || !a.classList.contains("pos-option")) return { isOpt: false, active: a ? (a.id || a.className || a.tagName) : null }; var cs = getComputedStyle(a); var sel = list.querySelector(".pos-option[aria-selected=\\"true\\"]"); var scs = sel ? getComputedStyle(sel) : null; return { isOpt: true, idx: a.dataset.idx, outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth, outlineColor: cs.outlineColor, focusBg: cs.backgroundColor, selBg: scs ? scs.backgroundColor : null, selIsFocused: sel === a }; })()');
+    const ringOk = !!ring && ring.isOpt === true && ring.outlineStyle !== 'none' && parseFloat(ring.outlineWidth) >= 2 && ring.focusBg !== ring.selBg;
+    log((ringOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker focus ring is visible and distinct from selected - ' + JSON.stringify(ring));
+    if (!ringOk) failed++;
+
+    await pressKey('Escape', 'Escape', 27);
+    await sleep(200);
+    const afterEsc = await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); var btn = document.getElementById("posBtn"); var list = document.getElementById("posList"); var cs = getComputedStyle(list); return { open: wrap.classList.contains("open"), activeIsBtn: document.activeElement === btn, ariaHidden: list.getAttribute("aria-hidden"), visibility: cs.visibility, hidden: list.hidden, tabZero: list.querySelectorAll("[tabindex=\\"0\\"]").length }; })()');
+    await pressKey('Tab', 'Tab', 9);
+    await sleep(200);
+    const afterTab = await evalExpr('(function(){ var a = document.activeElement; var list = document.getElementById("posList"); return { tag: a ? a.tagName : null, id: a ? a.id : null, cls: a ? a.className : null, inList: !!(a && list && list.contains(a)), isOpt: !!(a && a.classList && a.classList.contains("pos-option")) }; })()');
+    const tabOk = !!afterEsc && afterEsc.open === false && afterEsc.activeIsBtn === true && afterEsc.ariaHidden === 'true' && (afterEsc.visibility === 'hidden' || afterEsc.hidden === true) && afterEsc.tabZero === 0 && !!afterTab && afterTab.inList === false && afterTab.isOpt === false;
+    log((tabOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker Tab after Esc skips hidden options - ' + JSON.stringify({ afterEsc, afterTab }));
+    if (!tabOk) failed++;
+    await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
+    await sleep(150);
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] picker focus/tab: ' + (err && err.message ? err.message : err));
   }
 
   // real mouse input: flip trước, rồi kéo bằng chuột thật (hit-test như user)
@@ -382,6 +846,18 @@ try {
   log((mpass ? '  [PASS] ' : '  [FAIL] ') + 'no page scroll at 390x844 - ' + mfit.sh + 'x' + mfit.sw + ' in ' + mfit.ih + 'x' + mfit.iw);
   if (!mpass) failed++;
   await shot('04-mobile.png');
+  try {
+    await evalExpr('(function(){ if (!document.getElementById("modeToggle")) return "missing"; state.id = "luat-ck-rut-gon"; state.idx = 0; state.flipped = false; render(true); var b = document.getElementById("modeToggle"); if (b.getAttribute("aria-pressed") !== "true") b.click(); return "ok"; })()');
+    await sleep(300);
+    const sfit = await evalExpr('(function(){ var f = document.getElementById("front"); f.scrollTop = 0; var q = f.querySelector(".q"); var fr = f.getBoundingClientRect(); var qr = q ? q.getBoundingClientRect() : null; return { fitOk: document.documentElement.scrollHeight <= window.innerHeight + 1 && document.documentElement.scrollWidth <= window.innerWidth, topOk: !!qr && qr.top >= fr.top - 1 && qr.bottom <= fr.bottom + 1, hasA: !!f.querySelector(".short-a") }; })()');
+    const spass = sfit.fitOk && sfit.topOk && sfit.hasA;
+    log((spass ? '  [PASS] ' : '  [FAIL] ') + 'short mode at 390x844 front fits - fitOk=' + sfit.fitOk + ' topOk=' + sfit.topOk + ' hasAnswer=' + sfit.hasA);
+    if (!spass) failed++;
+    await shot('06-short-mobile.png');
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] short mobile check: ' + (err && err.message ? err.message : err));
+  }
   await cdp.send('Emulation.clearDeviceMetricsOverride');
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 764, height: 1600, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
