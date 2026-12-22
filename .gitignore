@@ -6,6 +6,8 @@
 .pnd-sdd/plans/*
 !.pnd-sdd/plans/.gitkeep
 !.pnd-sdd/plans/pnd-sdd-refactor-plan.md
+!.pnd-sdd/plans/pnd-sdd-refactor-verify.md
+!.pnd-sdd/plans/pnd-sdd-refactor-review.md
 .dsh-vision-router/
 .playwright-mcp/
 node_modules/
