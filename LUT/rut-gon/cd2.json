@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rg-cd2-s13-dang-ky-ctdc-va-chao-ban-lan-dau",
+    "front": "<p class=\"q\">Phân biệt hồ sơ đăng ký công ty đại chúng với hồ sơ đăng ký chào bán cổ phiếu lần đầu ra công chúng: điều kiện và thành phần hồ sơ khác nhau thế nào?</p>",
+    "back": "<p class=\"tag\">CTĐC: Điều 32; IPO chặt hơn</p>\n<ul>\n<li><strong>1 · CTĐC:</strong> vốn đã góp, vốn chủ sở-hữu, cơ-cấu cổ-đông; hồ-sơ theo luật-định.</li>\n<li><strong>2 · IPO:</strong> PA phát-hành/sử-dụng vốn qua ĐHĐCĐ; tỷ-lệ bán ngoài cổ-đông lớn; cam-kết nắm-giữ cổ-đông lớn; hồ-sơ gồm cáo-bạch, BCTC 02 năm đã kiểm-toán.</li>\n<li>IPO thành-công qua ĐK với UBCKNN → thành CTĐC (điểm b khoản 1 Điều 32).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 13, Luật Chứng khoán 2019 (Điều 32), Thông tư 19/2025/TT-BTC sửa bởi Thông tư 80/2026/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s10-11-dieu-kien-dinh-luong-ctdc",
+    "front": "<p class=\"q\">Công ty cổ phần trở thành công ty đại chúng theo điều kiện định lượng nào? Khác công ty cổ phần thông thường ở điểm gì?</p>",
+    "back": "<p class=\"tag\">CTĐC: điểm a khoản 1 Điều 32</p>\n<ul>\n<li>Vốn điều-lệ đã góp, vốn chủ sở-hữu đều ≥30 tỷ đồng.</li>\n<li>≥10% cổ-phiếu biểu-quyết do ≥100 NĐT không phải cổ-đông lớn nắm-giữ.</li>\n<li>CTCP thường: không vốn tối-thiểu (trừ ngành đặc-thù); cổ-đông ≥03, không giới-hạn trên.</li>\n<li>CTĐC thêm nghĩa-vụ Luật Chứng khoán; CTCP thường chỉ Luật Doanh nghiệp.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 10, 11, Luật Chứng khoán 2019 (điểm a khoản 1 Điều 32)</p>"
+  },
+  {
+    "id": "rg-cd2-s19-quyen-nghia-vu-ctdc-lck",
+    "front": "<p class=\"q\">Ngoài quyền và nghĩa vụ của công ty cổ phần theo Luật Doanh nghiệp, công ty đại chúng còn phải thực hiện những nghĩa vụ nào theo Luật Chứng khoán?</p>",
+    "back": "<p class=\"tag\">Nghĩa-vụ riêng CTĐC (Điều 34)</p>\n<ul>\n<li>Thông-báo tỷ-lệ sở-hữu nước-ngoài tối-đa; nguyên-tắc 50% theo điều-ước/ngành hạn-chế/danh-mục hạn-chế tiếp-cận.</li>\n<li>Đăng-ký cổ-phiếu tập-trung tại Tổng công-ty Lưu-ký/Bù-trừ Chứng-khoán Việt Nam; đăng-ký giao-dịch UPCoM.</li>\n<li>Công-bố thông-tin; tuân-thủ quản-trị theo Luật Doanh nghiệp + pháp-luật chứng-khoán.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 19, Luật Chứng khoán 2019 (Điều 34)</p>"
+  },
+  {
+    "id": "rg-cd2-s21-dang-ky-giao-dich-30-ngay",
+    "front": "<p class=\"q\">Công ty đại chúng phải đăng ký giao dịch cổ phiếu trên hệ thống giao dịch cho chứng khoán chưa niêm yết trong thời hạn bao lâu kể từ ngày Ủy ban Chứng khoán Nhà nước xác nhận hoàn tất việc đăng ký công ty đại chúng?</p><p class=\"q\">7 ngày · 30 ngày · 06 tháng · 01 năm</p>",
+    "back": "<p class=\"tag\">Đáp án: 30 ngày</p>\n<ul>\n<li>CTĐC (điểm a khoản 1 Điều 32) phải đăng ký giao dịch cổ phiếu trong 30 ngày từ ngày UBCKNN xác nhận hoàn tất đăng ký CTĐC.</li>\n<li>Không đăng ký lưu ký/niêm yết/đăng ký giao dịch trong 01 năm → hủy tư cách CTĐC (điểm d khoản 1 Điều 38).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 21, 23, Luật Chứng khoán 2019 (điểm d khoản 1 Điều 34; điểm d khoản 1 Điều 38)</p>"
+  },
+  {
+    "id": "rg-cd2-s21-22-thong-bao-ty-le-so-huu-nuoc-ngoai",
+    "front": "<p class=\"q\">Công ty đại chúng phải thông báo tỷ lệ sở hữu nước ngoài tối đa trong thời hạn nào, và phải thông báo trước khi nộp hồ sơ nào?</p><p class=\"q\">A. 07 ngày làm việc　B. 01 tháng　C. 10 ngày làm việc　D. 01 năm</p>",
+    "back": "<p class=\"tag\">Đáp án: A, 07 ngày làm-việc; báo trước hồ-sơ</p>\n<ul>\n<li>07 ngày làm-việc từ ngày UBCKNN xác-nhận hoàn-tất ĐK CTĐC.</li>\n<li>Báo trước nộp hồ-sơ theo Nghị-định 155/2020/NĐ-CP: niêm-yết/chuyển niêm-yết, đăng-ký giao-dịch, chào-bán/phát-hành chứng-khoán, cổ-đông chào-bán cổ-phiếu; không khái-quát mọi hồ-sơ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 19, 21, 22, Nghị-định 155/2020/NĐ-CP (Điều 141, đã sửa-đổi, bổ-sung) (chưa xác định căn cứ)</p>"
+  },
+  {
+    "id": "rg-cd2-s23-huy-tu-cach-bai-toan",
+    "front": "<p class=\"q\">Bốn công ty đại chúng X, Y, Z, M (tại thời điểm 30/7/2026): X chưa công bố Báo cáo tài chính 2024, 2025 và Nghị quyết Đại hội đồng cổ đông thường niên 2025, 2026; Y đã công bố Báo cáo tài chính 2024, 2025 nhưng chưa công bố nghị quyết 2025, 2026; Z chưa công bố Báo cáo tài chính 2024, 2025 nhưng đã công bố nghị quyết 2025, 2026; M được xác nhận đăng ký năm 22/6/2025 nhưng chưa đăng ký giao dịch. Công ty nào bị hủy tư cách công ty đại chúng?</p>",
+    "back": "<p class=\"tag\">Đáp án: X, Z, M hủy; Y chưa</p>\n<ul>\n<li><strong>X:</strong> BCTC kiểm-toán + nghị-quyết ĐHĐCĐ thường-niên đều không CBTT 02 năm liên-tục (điểm b, c khoản 1 Điều 38).</li>\n<li><strong>Z:</strong> BCTC 2024, 2025 chưa CBTT đủ 02 năm liên-tục (điểm b), dù nghị-quyết đủ.</li>\n<li><strong>M:</strong> quá 01 năm (22/6/2025-30/7/2026) chưa đăng-ký giao-dịch (điểm d).</li>\n<li><strong>Y:</strong> BCTC đủ 2 năm; nghị-quyết thiếu kỳ 2025, chưa đủ 02 năm liên-tục (điểm c).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 23, Luật Chứng khoán 2019 (khoản 1 Điều 38)</p>"
+  },
+  {
+    "id": "rg-cd2-s29-33-hai-mo-hinh-quan-tri",
+    "front": "<p class=\"q\">Công ty đại chúng tổ chức quản lý theo mấy mô hình? Phân biệt Ban kiểm soát và Ủy ban kiểm toán.</p>",
+    "back": "<p class=\"tag\">Hai mô-hình quản-trị (khoản 1 Điều 137 Luật Doanh nghiệp 2020)</p>\n<ul>\n<li><strong>Mô-hình 1:</strong> ĐHĐCĐ, HĐQT, BKS, Giám-đốc/Tổng giám-đốc.</li>\n<li><strong>Mô-hình 2:</strong> ĐHĐCĐ, HĐQT, Giám-đốc/Tổng giám-đốc; ≥20% TV HĐQT độc-lập; có UBKT thuộc HĐQT.</li>\n<li><strong>BKS:</strong> ĐHĐCĐ bầu, giám-sát HĐQT/Giám-đốc/Tổng giám-đốc; TV không phải người quản-lý.</li>\n<li><strong>UBKT:</strong> chuyên-môn thuộc HĐQT, HĐQT bổ-nhiệm; Chủ-tịch là TV HĐQT độc-lập, TV khác không điều-hành.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 29, 32, 33, Luật Doanh nghiệp 2020 (khoản 1 Điều 137), Thông tư 116/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s35-tieu-chuan-thanh-vien-doc-lap",
+    "front": "<p class=\"q\">Thành viên độc lập Hội đồng quản trị của công ty đại chúng phải đáp ứng những tiêu chuẩn nào?</p>",
+    "back": "<p class=\"tag\">5 nhóm tiêu-chuẩn TV độc-lập HĐQT</p>\n<ul>\n<li>Không làm-việc cho công-ty/mẹ/con; không đã làm trong ≥03 năm liền-trước.</li>\n<li>Không hưởng lương/thù-lao, trừ phụ-cấp TV HĐQT.</li>\n<li>Người thân (vợ/chồng, bố mẹ, con, anh/chị/em ruột) không là cổ-đông lớn/người quản-lý công-ty, công-ty con.</li>\n<li>Không sở-hữu trực/gián-tiếp ≥01% cổ-phần biểu-quyết.</li>\n<li>Không từng là TV HĐQT/BKS ≥05 năm liền-trước, trừ bổ-nhiệm liên-tục 02 nhiệm-kỳ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 35, Thông tư 116/2020/TT-BTC, Nghị-định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd2-s37-42-ty-le-doc-lap-khong-dieu-hanh",
+    "front": "<p class=\"q\">Hội đồng quản trị công ty niêm yết phải có tối thiểu bao nhiêu thành viên độc lập? Công ty đại chúng phải có tối thiểu bao nhiêu thành viên không điều hành?</p>",
+    "back": "<p class=\"tag\">Tối thiểu TV độc-lập/không điều-hành</p>\n<ul>\n<li><strong>Độc-lập (niêm-yết):</strong> HĐQT 03-05 TV ≥01; 06-08 ≥02; 09-11 ≥03.</li>\n<li><strong>Không điều-hành (CTĐC, Nghị-định 245/2025/NĐ-CP):</strong> cùng mức 01/02/03.</li>\n<li><strong>Mô-hình 2 chưa niêm-yết:</strong> độc-lập ≥1/5 TV HĐQT.</li>\n<li>Slide 39, 74: nhiều CT niêm-yết Mô-hình 1 thiếu TV độc-lập.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 37, 39, 42, Nghị-định 155/2020/NĐ-CP (sửa bởi Nghị-định 245/2025/NĐ-CP), Luật Doanh nghiệp 2020 (Điều 137)</p>"
+  },
+  {
+    "id": "rg-cd2-s43-chu-tich-hdqt-khong-kiem-tong-giam-doc",
+    "front": "<p class=\"q\">Chủ tịch Hội đồng quản trị của công ty đại chúng có được kiêm nhiệm Tổng giám đốc/Giám đốc của chính công ty đó không? Thành viên Hội đồng quản trị được đồng thời là thành viên Hội đồng quản trị tại tối đa bao nhiêu công ty khác?</p><p class=\"q\">A. Được kiêm nhiệm; tối đa 3 công ty　B. Không được kiêm nhiệm; tối đa 5 công ty　C. Không được kiêm nhiệm; không hạn chế</p>",
+    "back": "<p class=\"tag\">Đáp án: B</p>\n<ul>\n<li>Chủ tịch HĐQT không kiêm Tổng giám đốc/Giám đốc của CTĐC.</li>\n<li>TV HĐQT chỉ được đồng thời là TV HĐQT (hoặc Hội đồng thành viên theo Nghị định 245/2025/NĐ-CP) tại tối đa 05 công ty khác.</li>\n<li>TV HĐQT: có chuyên môn, kinh nghiệm quản trị; không bắt buộc là cổ đông trừ Điều lệ khác; không thuộc diện cấm thành lập, quản lý doanh nghiệp.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 43, 72, Luật Doanh nghiệp 2020, Nghị định 245/2025/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd2-s45-46-tham-quyen-hdqt",
+    "front": "<p class=\"q\">Hội đồng quản trị của công ty đại chúng có những quyền và nghĩa vụ trọng tâm nào? Hội đồng quản trị họp bao lâu một lần?</p>",
+    "back": "<p class=\"tag\">Thẩm-quyền HĐQT; họp mỗi quý</p>\n<ul>\n<li>Chịu trách-nhiệm trước cổ-đông; chiến-lược, kế-hoạch trung-hạn/hằng-năm.</li>\n<li>Mua lại ≤10% từng loại đã bán trong 12 tháng; hợp-đồng/giao-dịch ≥35% tổng giá-trị tài-sản (trừ Điều-lệ khác).</li>\n<li>Bầu/miễn-nhiệm/bãi-nhiệm Chủ-tịch HĐQT; bổ-nhiệm/miễn-nhiệm Giám-đốc/Tổng giám-đốc, người quản-lý khác theo Điều-lệ; giám-sát điều-hành hằng-ngày.</li>\n<li>Kiến-nghị tổ-chức lại/giải-thể/phá-sản; quy-chế HĐQT/quản-trị trình ĐHĐCĐ; bổ-nhiệm Người phụ-trách quản-trị; báo-cáo ĐHĐCĐ thường-niên.</li>\n<li>Họp ít-nhất 1/quý; có-thể bất-thường.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 45, 46, Luật Doanh nghiệp 2020, Thông-tư 116/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s73-chu-tich-hdqt-bks-do-ai-bau",
+    "front": "<p class=\"q\">Chủ tịch Hội đồng quản trị do ai bầu? Ban kiểm soát do ai bầu? Ủy ban kiểm toán do ai bổ nhiệm?</p><p class=\"q\">Đại hội đồng cổ đông · Hội đồng quản trị · Ủy ban kiểm toán · Ban Giám đốc/Tổng Giám đốc</p>",
+    "back": "<p class=\"tag\">Đáp án</p>\n<ul>\n<li><strong>Chủ tịch HĐQT:</strong> do HĐQT bầu trong số TV HĐQT.</li>\n<li><strong>BKS:</strong> do ĐHĐCĐ bầu.</li>\n<li><strong>UBKT và Chủ tịch UBKT:</strong> do HĐQT bổ nhiệm tại cuộc họp HĐQT.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 29, 33, 45, 53, 73, Luật Doanh nghiệp 2020</p>"
+  },
+  {
+    "id": "rg-cd2-s47-nguoi-phu-trach-quan-tri",
+    "front": "<p class=\"q\">Người phụ trách quản trị công ty ở công ty đại chúng là ai, do ai bổ nhiệm và có chức năng gì?</p>",
+    "back": "<p class=\"tag\">Người phụ-trách quản-trị CTĐC</p>\n<ul>\n<li>≥01 người, HĐQT bổ-nhiệm; hỗ-trợ quản-trị công-ty.</li>\n<li>Không kiêm tổ-chức kiểm-toán đang kiểm-toán BCTC công-ty.</li>\n<li>Tổ-chức họp ĐHĐCĐ/HĐQT/BKS, lập nghị-quyết; tư-vấn thủ-tục; cung-cấp thông-tin/biên-bản cho TV HĐQT, BKS; giám-sát CBTT; đầu-mối liên-lạc; bảo-mật.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 47, Thông tư 116/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s48-52-ban-kiem-soat",
+    "front": "<p class=\"q\">Ban kiểm soát của công ty đại chúng gồm bao nhiêu người? Tiêu chuẩn Trưởng Ban kiểm soát và quyền hạn cốt lõi ra sao?</p>",
+    "back": "<p class=\"tag\">BKS CTĐC</p>\n<ul>\n<li>03-05 TV; nhiệm-kỳ ≤05 năm, bầu lại không-hạn-chế.</li>\n<li>Trưởng BKS: bằng ĐH ngành kinh-tế/tài-chính/kế-toán/kiểm-toán/luật/quản-trị kinh-doanh/liên-quan (trừ Điều-lệ cao hơn).</li>\n<li>Không là quản-lý công-ty; không thuộc kế-toán/tài-chính; không là TV/nhân-viên tổ-chức đã kiểm-toán BCTC trong 03 năm liền-trước; không thân-thuộc người quản-lý công-ty/mẹ.</li>\n<li>Giám-sát HĐQT/Giám-đốc/Tổng giám-đốc, kiểm-tra quản-lý/điều-hành/kế-toán/BCTC hợp-lý/hợp-pháp/trung-thực/cẩn-trọng.</li>\n<li>Đề-xuất ĐHĐCĐ duyệt tổ-chức kiểm-toán; tiếp-cận hồ-sơ.</li>\n<li>Vi-phạm: báo văn-bản HĐQT trong 48 giờ, yêu-cầu chấm-dứt/khắc-phục.</li>\n<li>Họp ≥02 lần/năm; ≥2/3 dự.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 48-52, Luật Doanh nghiệp 2020, Thông-tư 116/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s53-55-uy-ban-kiem-toan",
+    "front": "<p class=\"q\">Ủy ban kiểm toán của công ty đại chúng theo Mô hình 2 gồm những ai? Có quyền hạn chính gì?</p>",
+    "back": "<p class=\"tag\">UBKT Mô-hình 2 (họp ≥02 lần/năm)</p>\n<ul>\n<li>≥02 TV (Chủ-tịch độc-lập, TV khác không điều-hành); HĐQT bổ-nhiệm tại họp HĐQT.</li>\n<li>TV hiểu kế-toán/kiểm-toán/pháp-luật/hoạt-động công-ty; Chủ-tịch bằng ĐH ngành kinh-tế/tài-chính/kế-toán/kiểm-toán/luật/quản-trị kinh-doanh (trừ Điều-lệ cao hơn); không thuộc kế-toán/tài-chính; không là TV/nhân-viên tổ-chức kiểm-toán BCTC trong 03 năm liền-trước.</li>\n<li>Giám-sát BCTC, CBTT tài-chính; rà-soát kiểm-soát nội-bộ, rủi-ro; giao-dịch người liên-quan thuộc thẩm-quyền HĐQT/ĐHĐCĐ; giám-sát kiểm-toán nội-bộ.</li>\n<li>Kiến-nghị kiểm-toán độc-lập/thù-lao/hợp-đồng; giám-sát tuân-thủ pháp-luật/quy-định nội-bộ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 53-55, Luật Doanh nghiệp 2020, Thông-tư 116/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s57-65-xung-dot-loi-ich-giao-dich-lien-quan",
+    "front": "<p class=\"q\">Giao dịch với người có liên quan ở công ty đại chúng bị kiểm soát thế nào? Ngưỡng 35% và 10% khác nhau ra sao?</p>",
+    "back": "<p class=\"tag\">Ngăn xung-đột lợi-ích; ngưỡng duyệt</p>\n<ul>\n<li>Công-khai lợi-ích; cấm dùng/tiết-lộ tin nội-bộ; chỉ dùng tin chức-vụ vì CTĐC.</li>\n<li>TV HĐQT cấm biểu-quyết giao-dịch lợi cho mình/người liên-quan.</li>\n<li>Cấm cho-vay/bảo-lãnh cổ-đông cá-nhân, người liên-quan (trừ tổ-chức tín-dụng); hạn-chế tương-tự tổ-chức liên-quan.</li>\n<li>≥35% tổng giá-trị tài-sản (hoặc lũy-kế 12 tháng ≥35%) với người quản-lý, cổ-đông >10%, người liên-quan → ĐHĐCĐ; <35% HĐQT.</li>\n<li>Vay/bán tài-sản >10% tổng giá-trị với cổ-đông ≥51% biểu-quyết/người liên-quan → ĐHĐCĐ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 57, 58, 62-65, Luật Doanh nghiệp 2020, Thông-tư 116/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd2-s59-61-nguoi-co-lien-quan-nguoi-noi-bo",
+    "front": "<p class=\"q\">“Người có liên quan” theo Luật Chứng khoán gồm những trường hợp nào? “Người nội bộ” gồm những ai?</p>",
+    "back": "<p class=\"tag\">Người có liên-quan, nội-bộ</p>\n<ul>\n<li><strong>Liên-quan:</strong> DN + người nội-bộ của DN (tương-tự quỹ/đầu-tư đại-chúng); >10% cổ-phiếu biểu-quyết/vốn-góp; kiểm-soát/bị kiểm-soát/cùng kiểm-soát; thân-nhân theo luật-định; quản-lý quỹ với quỹ được quản-lý; hợp-đồng đại-diện; diện Luật Doanh nghiệp (mẹ/con, chi-phối).</li>\n<li><strong>Nội-bộ:</strong> Chủ-tịch, TV HĐQT/Hội-đồng thành-viên, đại-diện pháp-luật, Tổng giám-đốc/Giám-đốc, Phó, Giám-đốc tài-chính, Kế-toán trưởng, tương-đương (ĐHĐCĐ bầu/HĐQT bổ-nhiệm).</li>\n<li>Trưởng/TV BKS, kiểm-toán nội-bộ, thư-ký, phụ-trách quản-trị, ủy-quyền CBTT.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 59-61, Luật Chứng khoán 2019 (Điều 4), Luật Doanh nghiệp 2020 (Điều 4)</p>"
+  },
+  {
+    "id": "rg-cd2-s67-69-dhdcd-thuong-nien",
+    "front": "<p class=\"q\">Đại hội đồng cổ đông thường niên của công ty đại chúng phải họp trong thời hạn nào? Thẩm quyền quyết định nào của Đại hội đồng cổ đông dễ bị nhầm với Hội đồng quản trị?</p>",
+    "back": "<p class=\"tag\">ĐHĐCĐ thường-niên: thời-hạn, thẩm-quyền</p>\n<ul>\n<li>Họp mỗi năm 1 lần, trong 04 tháng từ kết-thúc năm tài-chính; gia-hạn ≤06 tháng.</li>\n<li>Mọi cổ-đông biểu-quyết; quyết-định cao-nhất: định-hướng phát-triển; loại/số cổ-phần chào-bán từng loại; cổ-tức năm từng loại.</li>\n<li>Bầu/miễn-nhiệm/bãi-nhiệm TV HĐQT/BKS; đầu-tư/bán tài-sản ≥35% tổng giá-trị (trừ Điều-lệ khác); tổ-chức lại/giải-thể.</li>\n<li>Thông-qua: kế-hoạch kinh-doanh năm, BCTC năm, báo-cáo quản-trị HĐQT/BKS, cổ-tức từng cổ-phần.</li>\n<li>TV HĐQT/BKS phải dự trả-lời cổ-đông; bất-khả-kháng báo-cáo bằng văn-bản.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 67-69, Luật Doanh nghiệp 2020</p>"
+  }
+]
