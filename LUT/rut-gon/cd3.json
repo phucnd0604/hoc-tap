@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rg-cd3-01",
+    "front": "<p class=\"q\">Công ty chứng khoán là gì? Được cấp phép thực hiện những nghiệp vụ kinh doanh nào, và có điều kiện lồng nhau ra sao giữa các nghiệp vụ?</p>",
+    "back": "<p class=\"tag\">Khái niệm và điều kiện lồng nhau</p>\n<ul>\n<li>Doanh nghiệp kinh doanh chứng khoán, thực hiện một/số/toàn bộ bốn nghiệp vụ: môi giới, tự doanh, bảo lãnh phát hành, tư vấn đầu tư chứng khoán.</li>\n<li>Chỉ cấp tự doanh khi đã có môi giới; chỉ cấp bảo lãnh khi có tự doanh; tư vấn cấp độc lập.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 5, 16, 17 · Luật Chứng khoán 2019 (khoản 29 đến 32 Điều 4; Điều 72)</p>"
+  },
+  {
+    "id": "rg-cd3-02",
+    "front": "<p class=\"q\">Công ty chứng khoán có vị trí như thế nào trên thị trường chứng khoán Việt Nam? Việt Nam đang áp dụng mô hình tổ chức kinh doanh chứng khoán nào?</p>",
+    "back": "<p class=\"tag\">Mô hình chuyên doanh</p>\n<ul>\n<li>Ba khối: quản lý (Ủy ban Chứng khoán Nhà nước, Sở giao dịch, Tổng công ty lưu ký và bù trừ chứng khoán Việt Nam); trung gian (công ty chứng khoán, quản lý quỹ); nhà đầu tư.</li>\n<li>Pháp nhân chuyên doanh riêng, không qua ngân hàng thương mại; ngân hàng, bảo hiểm góp vốn đạt tỷ lệ Điều 74 (thẻ cd3-05).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 6, 8, 29 · Luật Chứng khoán 2019 (Điều 74)</p>"
+  },
+  {
+    "id": "rg-cd3-03",
+    "front": "<p class=\"q\">Công ty chứng khoán được tổ chức theo loại hình doanh nghiệp nào? Điều kiện về cơ cấu cổ đông, thành viên góp vốn là gì?</p>",
+    "back": "<p class=\"tag\">Loại hình, vốn góp tối thiểu</p>\n<ul>\n<li>Cổ phần: tối thiểu 02 cổ đông sáng lập, đều tổ chức.</li>\n<li>Một thành viên: chủ là bảo hiểm, ngân hàng hoặc tổ chức nước ngoài đạt khoản 2 Điều 77.</li>\n<li>Tổ chức góp ≥65% vốn điều lệ; bảo hiểm/ngân hàng ≥30%.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 8, 9 · Luật Chứng khoán 2019 (khoản 3 Điều 74; Điều 77)</p>"
+  },
+  {
+    "id": "rg-cd3-04",
+    "front": "<p class=\"q\">Vốn điều lệ tối thiểu để cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán theo từng nghiệp vụ là bao nhiêu?</p>",
+    "back": "<p class=\"tag\">Vốn điều lệ tối thiểu</p>\n<ul>\n<li>Môi giới 25 tỷ; tự doanh 50 tỷ; bảo lãnh 165 tỷ; tư vấn 10 tỷ. Nhiều nghiệp vụ cộng tổng mức.</li>\n<li>120 tỷ: vốn chi nhánh nước ngoài, không phải lưu ký nội.</li>\n<li>Phái sinh: tự doanh trên 600 tỷ, tư vấn 250 tỷ, kết hợp 800 tỷ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 17, 19, 20, 22, 24 · Luật Chứng khoán 2019 (khoản 1 Điều 74); Nghị định 155/2020/NĐ-CP (Điều 175) (chưa xác định căn cứ)</p>"
+  },
+  {
+    "id": "rg-cd3-05",
+    "front": "<p class=\"q\">Điều kiện đối với cổ đông, thành viên góp vốn thành lập công ty chứng khoán gồm những gì? Cổ phần của cổ đông sáng lập bị hạn chế chuyển nhượng như thế nào?</p>",
+    "back": "<p class=\"tag\">Điều kiện sáng lập</p>\n<ul>\n<li>Cá nhân: không cấm lập/quản lý doanh nghiệp (Luật Doanh nghiệp).</li>\n<li>Tổ chức: pháp nhân hợp pháp; lãi 02 năm liền trước; báo cáo kiểm toán chấp nhận toàn phần; nước ngoài Điều 77.</li>\n<li>Sở hữu ≥10% một công ty (kèm liên quan) không >5% công ty khác.</li>\n<li>Không chuyển nhượng 03 năm từ cấp phép, trừ lẫn nhau.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 9 · Luật Chứng khoán 2019 (khoản 2 Điều 74; khoản 4 Điều 91)</p>"
+  },
+  {
+    "id": "rg-cd3-06",
+    "front": "<p class=\"q\">Điều kiện về nhân sự và cơ sở vật chất để được cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán là gì? Tổng Giám đốc (Giám đốc) công ty chứng khoán phải đạt tiêu chuẩn nào?</p>",
+    "back": "<p class=\"tag\">Nhân sự và Tổng Giám đốc</p>\n<ul>\n<li>Tổng Giám đốc; ≥03 nhân viên chứng chỉ/nghiệp vụ; ≥01 kiểm soát tuân thủ; trụ sở, vật chất đạt.</li>\n<li>Không truy cứu hình sự/án tù/cấm hành nghề; không xử phạt chứng khoán 06 tháng qua.</li>\n<li>≥02 năm kinh nghiệm tài chính/chứng khoán/ngân hàng/bảo hiểm (hoặc tài chính/kế toán/đầu tư doanh nghiệp); chứng chỉ phân tích tài chính/quản lý quỹ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 9, 17 · Luật Chứng khoán 2019 (khoản 4 và 5 Điều 74)</p>"
+  },
+  {
+    "id": "rg-cd3-07",
+    "front": "<p class=\"q\">Hồ sơ đề nghị cấp Giấy phép thành lập và hoạt động kinh doanh chứng khoán cần gồm những nhóm tài liệu nào? Luật quy định thời hạn xử lý hồ sơ đầy đủ, hợp lệ là bao lâu?</p>",
+    "back": "<p class=\"tag\">Hồ sơ cấp phép</p>\n<ul>\n<li>Giấy đề nghị; thuyết minh vật chất; phương án nhân sự/hoạt động; dự thảo điều lệ; vốn, kinh doanh cổ đông, quản lý.</li>\n<li>Hợp lệ: 30 ngày cấp/từ chối văn bản nêu lý do; mốc slide 20, 30 nguyên tắc/90 ngày không gộp — Điều 176–180 Nghị định 155/2020.</li>\n<li>Cấp phép rồi mới đăng ký doanh nghiệp.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 9 · Luật Chứng khoán 2019 (khoản 1 Điều 71; khoản 2 Điều 79)</p>"
+  },
+  {
+    "id": "rg-cd3-08",
+    "front": "<p class=\"q\">Công ty chứng khoán phải được Ủy ban Chứng khoán Nhà nước chấp thuận bằng văn bản trước khi thực hiện những hoạt động tổ chức nào?</p>",
+    "back": "<p class=\"tag\">Chấp thuận trước</p>\n<ul>\n<li>Tạm ngừng (trừ bất khả kháng); chào bán/niêm yết chứng khoán riêng nước ngoài; đầu tư gián tiếp nước ngoài.</li>\n<li>Thành lập/đóng chi nhánh, văn phòng đại diện, công ty con nước ngoài, phòng giao dịch; đổi nghiệp vụ chi nhánh; đổi tên/địa điểm.</li>\n<li>Vay mua, cho vay chứng khoán, ứng trước tiền bán.</li>\n<li>Thêm/bớt nghiệp vụ, đổi vốn/đại diện: điều chỉnh Giấy phép.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 9 · Luật Chứng khoán 2019 (Điều 79, Điều 87)</p>"
+  },
+  {
+    "id": "rg-cd3-09",
+    "front": "<p class=\"q\">Nguyên tắc tổ chức và hoạt động của công ty chứng khoán gồm những nội dung nào?</p>",
+    "back": "<p class=\"tag\">Nguyên tắc hoạt động</p>\n<ul>\n<li>Đạo đức nghề nghiệp; tách tài sản công ty/khách tránh xung đột lợi ích.</li>\n<li>Chi nhánh/phòng giao dịch/văn phòng đại diện thuộc công ty; tuân thủ quản trị công ty.</li>\n<li>Hội đồng/Ban Giám đốc không kiêm nhiệm công ty khác.</li>\n<li>Không dùng tiền khách; vốn khả dụng ≥180%; quy trình, kiểm soát nội bộ, quản trị rủi ro.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 10 · Luật Chứng khoán 2019 (khoản 1 Điều 89; Điều 92)</p>"
+  },
+  {
+    "id": "rg-cd3-10",
+    "front": "<p class=\"q\">Cơ cấu tổ chức của công ty chứng khoán gồm khối nghiệp vụ (front office), khối phụ trợ (back office) và các đơn vị trực thuộc nào? Văn phòng đại diện có được kinh doanh chứng khoán không?</p>",
+    "back": "<p class=\"tag\">Cơ cấu tổ chức</p>\n<ul>\n<li>Nghiệp vụ: môi giới/tự doanh/bảo lãnh phát hành/tư vấn tài chính và đầu tư.</li>\n<li>Phụ trợ: nghiên cứu-phát triển, phân tích-thị trường, tin học, pháp chế, kế toán/thanh toán/kiểm soát nội bộ, hành chính-nhân sự.</li>\n<li>Phòng giao dịch: môi giới/tư vấn/lưu ký/phân phối (bỏ đại lý nhận lệnh); chi nhánh ủy quyền đúng phép; văn phòng đại diện không kinh doanh.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 12, 13, 14 · Luật Chứng khoán 2019 (Điều 87)</p>"
+  },
+  {
+    "id": "rg-cd3-11",
+    "front": "<p class=\"q\">Chứng chỉ hành nghề chứng khoán gồm những loại nào? Cá nhân được cấp chứng chỉ hành nghề chứng khoán phải đáp ứng điều kiện gì?</p>",
+    "back": "<p class=\"tag\">Ba loại chứng chỉ hành nghề</p>\n<ul>\n<li>Môi giới chứng khoán; phân tích tài chính; quản lý quỹ.</li>\n<li>Năng lực dân sự đầy đủ; không truy cứu hình sự/cấm hành nghề; đại học trở lên, chuyên môn chứng khoán; đạt thi sát hạch đúng loại (pháp luật, nghiệp vụ).</li>\n<li>Nước ngoài: đạt thi pháp luật Việt Nam. Nhân viên: chứng chỉ đúng nghiệp vụ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 16 · Luật Chứng khoán 2019 (khoản 2 Điều 89; Điều 97, Điều 98)</p>"
+  },
+  {
+    "id": "rg-cd3-12",
+    "front": "<p class=\"q\">Nghiệp vụ môi giới chứng khoán là gì? Nêu quy trình thực hiện và các hành vi bị cấm khi làm môi giới.</p>",
+    "back": "<p class=\"tag\">Môi giới chứng khoán</p>\n<ul>\n<li>Trung gian mua/bán chứng khoán; vốn 25 tỷ, nhân sự chứng chỉ, vật chất.</li>\n<li>Mở tài khoản, lập lệnh, nhập lệnh (quầy/sàn/trực tuyến/chi nhánh), thông báo, theo dõi.</li>\n<li>Cấm: ý kiến tăng/giảm giá sai lôi kéo; hứa lãi suất/lợi nhuận; điểm ngoài phép; chưa ủy quyền; lộ tin khách hàng.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 17, 18 · Luật Chứng khoán 2019 (khoản 29 Điều 4; Điều 86, Điều 89, Điều 91); Thông tư 121/2020/TT-BTC (Điều 13–20)</p>"
+  },
+  {
+    "id": "rg-cd3-13",
+    "front": "<p class=\"q\">Nghiệp vụ tự doanh chứng khoán là gì? Điều kiện thực hiện và yêu cầu tách biệt với môi giới như thế nào?</p>",
+    "back": "<p class=\"tag\">Tự doanh</p>\n<ul>\n<li>Tự mua bán kiếm lợi nhuận/bình ổn giá/tạo lập thị trường; khác cổ phiếu quỹ/sửa lỗi.</li>\n<li>Môi giới trước; vốn ≥50 tỷ; chứng chỉ tự doanh.</li>\n<li>Tách tài khoản tự doanh/khách; ưu tiên lệnh khách. Phân tích top-down, chiến lược ngắn/trung/dài, quyết định đầu tư (thẻ cd3-17).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 19 · Luật Chứng khoán 2019 (khoản 30 Điều 4; khoản 2 Điều 72; khoản 5 Điều 89); Thông tư 121/2020/TT-BTC (Điều 22)</p>"
+  },
+  {
+    "id": "rg-cd3-14",
+    "front": "<p class=\"q\">Nghiệp vụ bảo lãnh phát hành chứng khoán là gì? Nêu điều kiện thực hiện, giới hạn tổng giá trị hợp đồng bảo lãnh và hạn chế về quan hệ giữa công ty chứng khoán với tổ chức phát hành.</p>",
+    "back": "<p class=\"tag\">Bảo lãnh</p>\n<ul>\n<li>Mua phần/toàn bộ bán lại, nốt chưa bán, hỗ trợ phân phối.</li>\n<li>165 tỷ; tự doanh; không kiểm soát đặc biệt 03 tháng trước.</li>\n<li>≤100% vốn chủ, ≤15 lần vốn điều lệ cuối quý.</li>\n<li>Cấm chi phối (≥10% vốn phát hành, kiểm soát, bổ nhiệm Tổng Giám đốc); cổ đông ≥30% không nắm ≥30%; quản trị không kiêm.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 20, 21 · Luật 2019 (khoản 31 Điều 4; khoản 3 Điều 72); Thông tư 121/2020/TT-BTC (Điều 23)</p>"
+  },
+  {
+    "id": "rg-cd3-15",
+    "front": "<p class=\"q\">Quy trình bảo lãnh phát hành diễn ra như thế nào? Phân biệt các loại hình bảo lãnh phát hành.</p>",
+    "back": "<p class=\"tag\">Quy trình bảo lãnh</p>\n<ul>\n<li>Yêu cầu, ký tư vấn/bảo lãnh, phương án/tổ hợp, hồ sơ chào bán, roadshow, cáo bạch/phiếu đăng ký/đặt cọc.</li>\n<li>Phép hiệu lực: phân phối 90 ngày (+30 tối đa nếu chưa hết); lưu ký, thanh toán, bình ổn.</li>\n<li>Chắc chắn: mua hết chưa bán. Nỗ lực tối đa: phân phối, không mua còn lại. Phạm vi: một phần/toàn bộ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 21 · Luật Chứng khoán 2019 (khoản 31 Điều 4); Thông tư 121/2020/TT-BTC (Điều 23)</p>"
+  },
+  {
+    "id": "rg-cd3-16",
+    "front": "<p class=\"q\">Nghiệp vụ tư vấn đầu tư chứng khoán là gì? Công ty chứng khoán phải thu thập thông tin gì của khách hàng và bị cấm làm gì khi tư vấn?</p>",
+    "back": "<p class=\"tag\">Tư vấn đầu tư</p>\n<ul>\n<li>Báo cáo phân tích/khuyến nghị chứng khoán; vốn 10 tỷ; cấm tư vấn mã nắm ≥10% vốn.</li>\n<li>Khách xác nhận: tài chính/thu nhập; mục tiêu; rủi ro; kinh nghiệm/hiểu biết.</li>\n<li>Cấm: phân tích sai; bảo đảm không lỗ (trừ thu nhập cố định); lệch mục tiêu/tài chính khách.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 22, 23, 29 · Luật Chứng khoán 2019 (khoản 32 Điều 4; khoản 6 Điều 89; khoản 1 Điều 91); Thông tư 121/2020/TT-BTC (Điều 24)</p>"
+  },
+  {
+    "id": "rg-cd3-17",
+    "front": "<p class=\"q\">Các hoạt động khác của công ty chứng khoán ngoài bốn nghiệp vụ cơ bản là gì? Nêu điều kiện kinh doanh chứng khoán phái sinh và quy định về tài sản của khách hàng.</p>",
+    "back": "<p class=\"tag\">Khác</p>\n<ul>\n<li>Phái sinh bốn nghiệp vụ trước; vốn 600 tự doanh, 250 tư vấn, 800 kết hợp tỷ; phụ trách, ≥05 chứng chỉ.</li>\n<li>Tư vấn quản trị/chiến lược/tái cơ cấu/sáp nhập/chào bán/cổ phần hoá/định giá; lưu ký một tài khoản/khách tách bạch, không phục vụ công ty/bên thứ ba; đăng ký/ủy thác/cho vay/ứng trước/repo.</li>\n<li>Tài sản của khách; phá sản/giải thể hoàn trả trừ nợ.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 24, 25, 27 · Luật 2019 (Điều 86, Điều 88); Thông tư 121/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd3-18",
+    "front": "<p class=\"q\">Quản lý an toàn tài chính của công ty chứng khoán gồm những hạn chế nào về vay nợ, cho vay và đầu tư? Tỷ lệ vốn khả dụng tối thiểu là bao nhiêu?</p>",
+    "back": "<p class=\"tag\">Tài chính</p>\n<ul>\n<li>Nợ ≤5/3 vốn (trừ quỹ/dự phòng/tiền khách); nợ ngắn ≤ tài sản.</li>\n<li>Cấm cho vay: chứng khoán trừ ký quỹ; cổ đông lớn/quản trị/kiểm soát.</li>\n<li>Trên vốn chủ: 70% trái phiếu/cổ phiếu niêm yết/dự án, 20% chưa niêm yết; bất động sản ≤50% tổng tài sản; cấm mua công ty khác trừ hợp nhất/sáp nhập ≤5% niêm yết.</li>\n<li>Vốn khả dụng ≥180%.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 10, 15 · Luật 2019 (khoản 6 Điều 91; Điều 92); Thông tư 91/2020/TT-BTC</p>"
+  },
+  {
+    "id": "rg-cd3-19",
+    "front": "<p class=\"q\">Khi nào công ty chứng khoán bị đình chỉ hoạt động, bị thu hồi Giấy phép? Việc tổ chức lại công ty chứng khoán phải đáp ứng điều kiện gì?</p>",
+    "back": "<p class=\"tag\">Đình chỉ/thu hồi</p>\n<ul>\n<li>Cấm mở rộng/chia lời/mua lại cổ phiếu (trừ lao động/sửa lỗi); 06 tháng vốn, 03 tháng khác.</li>\n<li>Hồ sơ sai, mất an toàn tài chính, sai mục đích/phép, hết hạn khắc phục.</li>\n<li>Không hoạt động 12 tháng, rút hết nghiệp vụ, không khắc phục vi phạm 60 ngày, giải thể/phá sản/hợp nhất/chia/sáp nhập.</li>\n<li>Tổ chức lại: chấp thuận trước (30 ngày), không hại khách.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 3, 9 · Luật 2019 (Điều 85, 93, 94, 95)</p>"
+  },
+  {
+    "id": "rg-cd3-20",
+    "front": "<p class=\"q\">Người nội bộ và người có liên quan của công ty chứng khoán, tổ chức phát hành là ai? Vì sao hai khái niệm này quan trọng khi áp dụng hạn chế bảo lãnh phát hành và hạn chế cho vay?</p>",
+    "back": "<p class=\"tag\">Người nội bộ</p>\n<ul>\n<li>Gia đình: vợ/chồng, cha mẹ đẻ/nuôi hai bên, con đẻ/nuôi/rể/dâu, anh chị em ruột, dâu/rể.</li>\n<li>Liên quan: doanh nghiệp-nội bộ; >10% biểu quyết/vốn; kiểm soát lẫn/chung; quỹ-quản lý; đại diện; Luật Doanh nghiệp.</li>\n<li>Hội đồng quản trị/đại diện/Tổng-Phó Giám đốc, tài chính, Kế toán trưởng/Ban kiểm soát/thư ký-quản trị/ủy quyền công bố.</li>\n<li>≥10% phát hành cấm bảo lãnh; nội bộ vay/giao dịch bị hạn chế.</li>\n</ul>\n<p class=\"src\">Nguồn: Phụ lục slide 1–5, 15, 20 · Luật 2019 (Điều 4)</p>"
+  }
+]
