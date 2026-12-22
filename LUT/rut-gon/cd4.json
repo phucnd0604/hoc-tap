@@ -1,0 +1,72 @@
+[
+  {
+    "id": "rg-cd4-s7-chao-ban-cong-chung-rieng-le",
+    "front": "<p class=\"q\">Chào bán chứng khoán ra công chúng và chào bán riêng lẻ được phân biệt theo tiêu chí nào?</p>",
+    "back": "<p class=\"tag\">Hai loại chào bán</p>\n<ul>\n  <li><strong>Chào bán ra công chúng</strong>: qua phương tiện thông tin đại chúng; từ 100 nhà đầu tư trở lên, không kể nhà đầu tư chứng khoán chuyên nghiệp; hoặc nhà đầu tư không xác định.</li>\n  <li><strong>Chào bán riêng lẻ</strong>: ngoài trường hợp trên; dưới 100 nhà đầu tư không kể chuyên nghiệp, hoặc chỉ nhà đầu tư chứng khoán chuyên nghiệp.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 7 · Luật Chứng khoán 2019 (khoản 19, 20 Điều 4)</p>"
+  },
+  {
+    "id": "rg-cd4-s8-so-sanh-rieng-le-ra-cong-chung",
+    "front": "<p class=\"q\">So sánh chào bán riêng lẻ và chào bán ra công chúng theo đối tượng chào bán, điều kiện lãi/lỗ, thẩm quyền và công bố thông tin.</p>",
+    "back": "<p class=\"tag\">Hai hình thức</p>\n<ul>\n  <li><strong>Riêng lẻ</strong>: chuyên nghiệp/chiến lược; không xét lãi/lỗ; Đại hội đồng cổ đông quyết, đăng ký kinh doanh (chưa đại chúng)/Ủy ban Chứng khoán Nhà nước; công bố ít.</li>\n  <li><strong>Ra công chúng</strong>: ≥100 nhà đầu tư không kể chuyên nghiệp; lãi, không lỗ lũy kế (thêm: lãi năm trước); cổ đông duyệt, Ủy ban cấp giấy; công bố chặt.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 8 · Luật Chứng khoán 2019 · Luật Doanh nghiệp 2020</p>"
+  },
+  {
+    "id": "rg-cd4-s9-10-dk-chao-ban-rieng-le",
+    "front": "<p class=\"q\">Điều kiện chào bán cổ phiếu riêng lẻ của công ty đại chúng, công ty chứng khoán, công ty quản lý quỹ đầu tư chứng khoán?</p>",
+    "back": "<p class=\"tag\">Điều kiện riêng lẻ</p>\n<ul>\n  <li>Đại hội đồng cổ đông duyệt phát hành/sử dụng tiền, tiêu chí/số lượng/giá; nhà đầu tư chiến lược/chuyên nghiệp (Điều 11; Luật 56/2024/QH15); đợt cách ≥06 tháng; theo tỷ lệ nước ngoài.</li>\n  <li>Hạn chế chuyển nhượng tối thiểu 03 năm (chiến lược), 01 năm (chuyên nghiệp) từ hoàn thành chào bán; trừ giữa chuyên nghiệp, án/quyết định Tòa án/Trọng tài, thừa kế.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 9, 10 · Luật Chứng khoán 2019 (Điều 11, Điều 31)</p>"
+  },
+  {
+    "id": "rg-cd4-s11-12-chao-ban-duoi-menh-gia",
+    "front": "<p class=\"q\">Công ty đại chúng chào bán cổ phiếu riêng lẻ dưới mệnh giá phải đáp ứng những điều kiện nào?</p>",
+    "back": "<p class=\"tag\">Dưới mệnh giá</p>\n<ul>\n  <li>Không vi phạm sở hữu chéo (Luật Doanh nghiệp); đợt cách ≥06 tháng; theo tỷ lệ nước ngoài.</li>\n  <li>Giá &lt; mệnh giá trên hệ thống: bình quân giá tham chiếu 60 ngày trước ngày chốt danh sách cổ đông (họp/lấy ý kiến).</li>\n  <li>Đủ thặng dư vốn cổ phần bù thặng dư âm, theo báo cáo tài chính kiểm toán gần nhất.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 11, 12 · Luật Chứng khoán 2019 (Điều 31) · Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd4-s17-18-dk-ipo",
+    "front": "<p class=\"q\">Điều kiện chào bán cổ phiếu lần đầu ra công chúng (IPO) của công ty cổ phần?</p>",
+    "back": "<p class=\"tag\">IPO</p>\n<ul>\n  <li>Vốn ≥30 tỷ; 02 năm trước lãi, không lỗ lũy kế.</li>\n  <li>Bán ≥15% cổ phiếu biểu quyết cho ≥100 nhà đầu tư không phải cổ đông lớn (10% nếu vốn ≥1.000 tỷ).</li>\n  <li>Cổ đông lớn giữ ≥20% vốn trong ≥01 năm; công ty chứng khoán tư vấn (trừ tự phát hành); không truy cứu/kết án chưa xóa tội xâm phạm trật tự quản lý kinh tế.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 17, 18 · Luật Chứng khoán 2019 (khoản 1 Điều 15)</p>"
+  },
+  {
+    "id": "rg-cd4-s23-dk-chao-ban-them-fpo",
+    "front": "<p class=\"q\">Điều kiện chào bán thêm cổ phiếu ra công chúng khác chào bán lần đầu ở điểm nào?</p>",
+    "back": "<p class=\"tag\">Chào thêm</p>\n<ul>\n  <li>Năm liền trước đăng ký có lãi, không lỗ lũy kế (chỉ 01 năm; IPO: 02 năm).</li>\n  <li>Mệnh giá thêm ≤ mệnh giá lưu hành, trừ bảo lãnh chắc chắn, tăng vốn chủ sở hữu, hoán đổi/hợp nhất/sáp nhập.</li>\n  <li>Dự án: bán ≥70% dự kiến (trừ chào hiện hữu theo tỷ lệ), có phương án bù thiếu hụt vốn.</li>\n  <li>Đủ điều kiện IPO tương ứng.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 17, 23 · Luật Chứng khoán 2019 (khoản 2 Điều 15)</p>"
+  },
+  {
+    "id": "rg-cd4-s24-ipo-gan-niem-yet",
+    "front": "<p class=\"q\">IPO gắn với niêm yết được thực hiện thế nào? Khi nào tổ chức phát hành chính thức trở thành công ty đại chúng?</p>",
+    "back": "<p class=\"tag\">IPO gắn niêm yết/đăng ký giao dịch</p>\n<ul>\n  <li>Nộp hồ sơ chào bán ra công chúng tới Ủy ban Chứng khoán Nhà nước đồng thời nộp hồ sơ niêm yết/đăng ký giao dịch (trừ chứng chỉ quỹ mở).</li>\n  <li>Hoàn thiện hồ sơ trong 30 ngày từ kết thúc đợt chào bán.</li>\n  <li>Chào thành công: phát hành trở thành công ty đại chúng từ thời điểm đó.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 24 · Luật Chứng khoán 2019 (điểm đ khoản 1 Điều 34)</p>"
+  },
+  {
+    "id": "rg-cd4-s29-30-dk-trai-phieu-ra-cong-chung",
+    "front": "<p class=\"q\">Điều kiện chào bán trái phiếu ra công chúng?</p>",
+    "back": "<p class=\"tag\">Trái phiếu</p>\n<ul>\n  <li>Vốn ≥30 tỷ theo sổ kế toán; năm trước lãi, không lỗ lũy kế, không nợ quá hạn &gt;01 năm.</li>\n  <li>Phương án phát hành/sử dụng/trả nợ vốn được duyệt; công ty chứng khoán tư vấn (trừ tự phát hành).</li>\n  <li>Không truy cứu/kết án chưa xóa tội kinh tế; Chính phủ: đại diện trái chủ, hệ số nợ, xếp hạng tín nhiệm; phong tỏa; niêm yết.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 29, 30 · Luật Chứng khoán 2019 · Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd4-s26-dk-chung-chi-quy-ra-cong-chung",
+    "front": "<p class=\"q\">Điều kiện chào bán chứng chỉ quỹ ra công chúng?</p>",
+    "back": "<p class=\"tag\">Chứng chỉ quỹ ra công chúng</p>\n<ul>\n  <li>Tổng giá trị đăng ký chào bán ≥50 tỷ.</li>\n  <li>Có phương án phát hành và đầu tư vốn thu được.</li>\n  <li>Ngân hàng giám sát giám sát; niêm yết trên hệ thống giao dịch sau đợt chào bán (trừ chứng chỉ quỹ mở).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 26 · Luật Chứng khoán 2019 · Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd4-s31-dang-ky-nhieu-dot",
+    "front": "<p class=\"q\">Đăng ký chào bán chứng khoán ra công chúng cho nhiều đợt có điều kiện gì và giới hạn thời gian ra sao?</p>",
+    "back": "<p class=\"tag\">Đăng ký chào bán nhiều đợt</p>\n<ul>\n  <li>Đáp ứng điều kiện chào bán cổ phiếu/trái phiếu ra công chúng tương ứng.</li>\n  <li>Huy động nhiều đợt theo dự án/kế hoạch được phê duyệt (trừ tổ chức tín dụng); kế hoạch nêu số lượng, thời gian từng đợt.</li>\n  <li>Mỗi đợt không quá 90 ngày; cách đợt trước không quá 12 tháng.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 31 · Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd4-s49-53-trinh-tu-phan-phoi",
+    "front": "<p class=\"q\">Trình tự xét duyệt hồ sơ và phân phối chứng khoán chào bán ra công chúng diễn ra trong các thời hạn nào?</p>",
+    "back": "<p class=\"tag\">1 · Xét duyệt</p>\n<ul>\n  <li>Ủy ban: 7 ngày làm việc sửa/bổ sung.</li>\n  <li>60 ngày (chào mua: 15 ngày); quá hạn dừng.</li>\n  <li>30 ngày đủ hồ sơ: cấp giấy; từ chối nêu lý do.</li>\n</ul>\n<p class=\"tag\">2 · Phân phối</p>\n<ul>\n  <li>Phong tỏa; đăng ký ≥20 ngày; vượt: theo tỷ lệ.</li>\n  <li>≤90 ngày (gia hạn ≤30 ngày); báo cáo 10 ngày.</li>\n  <li>Chuyển giao chứng khoán ≤30 ngày từ kết thúc.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 49, 52, 53 · Luật Chứng khoán 2019 · Nghị định 155/2020/NĐ-CP</p>"
+  },
+  {
+    "id": "rg-cd4-s54-57-dinh-chi-huy-bo-chao-ban",
+    "front": "<p class=\"q\">Khi nào Ủy ban Chứng khoán Nhà nước đình chỉ, hủy bỏ đợt chào bán ra công chúng? Hậu quả về tiền của nhà đầu tư?</p>",
+    "back": "<p class=\"tag\">Đình chỉ</p>\n<ul>\n  <li>≤60 ngày khi hồ sơ sai lệch/bỏ sót quan trọng, phân phối sai quy định.</li>\n  <li>7 ngày: công bố; thu hồi, hoàn tiền 15 ngày theo yêu cầu; khắc phục xong: bán tiếp, hủy đình chỉ trong 7 ngày.</li>\n</ul>\n<p class=\"tag\">Hủy bỏ</p>\n<ul>\n  <li>Quá 60 ngày không khắc phục: hủy bỏ đợt chào bán.</li>\n  <li>7 ngày: công bố; thu hồi, hoàn tiền 15 ngày; quá hạn bồi thường.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 54–57 · Luật Chứng khoán 2019 (Điều 27, Điều 28)</p>"
+  },
+  {
+    "id": "rg-cd4-s74-76-chao-mua-cong-khai",
+    "front": "<p class=\"q\">Trường hợp nào phải chào mua công khai cổ phiếu công ty đại chúng? Các ngưỡng sở hữu là bao nhiêu?</p>",
+    "back": "<p class=\"tag\">Ngưỡng</p>\n<ul>\n  <li>≥25% biểu quyết công ty đại chúng/chứng chỉ quỹ đóng.</li>\n  <li>Giữ ≥25%, mua tiếp: 35%, 45%, 55%, 65%, 75%.</li>\n  <li>Đã mua toàn bộ, giữ ≥80%: 30 ngày mua tiếp phần còn lại.</li>\n</ul>\n<p class=\"tag\">Trình tự</p>\n<ul>\n  <li>Nộp Ủy ban + gửi mục tiêu; công bố 03 ngày; báo kết quả 15 ngày từ đủ hồ sơ.</li>\n  <li>Tiền: bảo lãnh tín dụng/phong tỏa đủ tiền; cổ phiếu: 155/2020/NĐ-CP.</li>\n</ul>\n<p class=\"src\">Nguồn: slide 74–76 · Luật Chứng khoán 2019 · Nghị định 155/2020/NĐ-CP (Điều 54)</p>"
+  },
+  {
+    "id": "rg-cd4-s65-70-xu-phat-chao-ban",
+    "front": "<p class=\"q\">Mức phạt hành chính trọng tâm với vi phạm hồ sơ và thực hiện chào bán chứng khoán ra công chúng?</p>",
+    "back": "<p class=\"tag\">Hồ sơ</p>\n<ul>\n  <li>Không sửa/bổ sung sai/thiếu: phạt 100–150 triệu.</li>\n  <li>Sai lệch/che giấu: phạt 400–500 triệu.</li>\n  <li>Giả giấy tờ/xác nhận: phạt 2.500–3.000 triệu, tịch thu.</li>\n</ul>\n<p class=\"tag\">Thực hiện</p>\n<ul>\n  <li>Chưa đủ/nộp/cấp giấy bán: phạt 500–600 triệu.</li>\n  <li>Sai/đổi tiền sai thẩm quyền (ủy quyền ≥50%): phạt 300–400 triệu.</li>\n  <li>Thu hồi+hoàn tiền+lãi: khoản 5 Điều 9 (khoản 2, 3) 60 ngày; khoản 8 Điều 10 (khoản 4–6).</li>\n</ul>\n<p class=\"src\">Nguồn: slide 65–70 · 156/2020/NĐ-CP (Điều 9, Điều 10); 128/2021/NĐ-CP; 306/2025/NĐ-CP · 17/VBHN-BTC (chưa xác định căn cứ)</p>"
+  }
+]
