@@ -86,11 +86,41 @@
   .subject-option:hover{background:var(--accent-soft)}
   .subject-option:focus{background:var(--accent-soft)}
   .subject-option[aria-selected="true"]{background:var(--accent-soft); color:var(--accent-ink)}
-  .meta{display:flex; gap:6px; margin-left:auto}
+  .meta{display:flex; gap:6px; margin-left:auto; position:relative}
   .pill{
     padding:6px 11px; border-radius:999px; background:var(--card); border:1px solid var(--line);
     font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap;
   }
+  .pos-btn{
+    display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .pos-btn:hover{background:var(--accent-soft); border-color:var(--accent)}
+  .pos-btn[aria-expanded="true"]{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,93,80,.14)}
+  .pos-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .pos-btn:disabled{opacity:.55; cursor:not-allowed}
+  .pos-list{
+    position:absolute; right:0; top:calc(100% + 8px);
+    width:min(86vw,360px); max-height:min(60vh,420px);
+    overflow-y:auto; overflow-x:hidden;
+    margin:0; padding:6px; list-style:none;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 18px 40px rgba(42,38,32,.16);
+    opacity:0; transform:translateY(-6px) scale(.98); pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease; z-index:50;
+  }
+  .pos-wrap.open .pos-list{opacity:1; transform:none; pointer-events:auto}
+  .pos-group{
+    padding:8px 10px 4px; font-size:11px; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted-2); pointer-events:none;
+  }
+  .pos-option{
+    padding:8px 10px; border-radius:10px; font-size:13px; font-weight:600;
+    color:var(--ink); cursor:pointer; outline:none;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .pos-option:hover, .pos-option:focus{background:var(--accent-soft)}
+  .pos-option[aria-selected="true"]{background:var(--accent-soft); color:var(--accent-ink)}
 
   /* ---------- Sân khấu thẻ ---------- */
   main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 18px 4px; width:100%; overflow:hidden}
@@ -173,7 +203,7 @@
     .subject-btn{max-width:60vw; font-size:14px}
   }
   @media (prefers-reduced-motion: reduce){
-    .card, .subject-list, .chev, .act, .subject-btn{transition:none}
+    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list{transition:none}
   }
   @media (max-height:560px){
     .act{width:48px; height:48px}
@@ -221,7 +251,13 @@
   </div>
 
   <div class="meta">
-    <span class="pill" id="pos"></span>
+    <div class="pos-wrap" id="posWrap">
+      <button id="posBtn" class="pill pos-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="posList" aria-label="Chọn thẻ">
+        <span id="pos"></span>
+        <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul id="posList" class="pos-list" role="listbox" aria-label="Chọn thẻ"></ul>
+    </div>
     <span class="pill" id="knownCount"></span>
   </div>
 </header>
@@ -318,10 +354,12 @@ const $ = function(id){ return document.getElementById(id); };
 const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back'), under:$('under'),
   pos:$('pos'), knownCount:$('knownCount'),
   subjectWrap:$('subjectWrap'), subjectBtn:$('subjectBtn'), subjectName:$('subjectName'), subjectList:$('subjectList'),
+  posWrap:$('posWrap'), posBtn:$('posBtn'), posList:$('posList'),
   prev:$('prev'), flip:$('flip'), next:$('next'), mark:$('mark'),
   modeWrap:$('modeWrap'), modeToggle:$('modeToggle'), flipWrap:$('flipWrap'), hint:$('hint') };
 
 let menuIndex = 0;
+let posIndex = 0;
 
 function current(){ return state.deck[state.idx] || null; }
 function progressKey(id){ return 'fc:' + id + ':progress:v1'; }
@@ -545,6 +583,7 @@ function populateMenu(){
 
 function openMenu(){
   if (!SUBJECTS.length || menuOpen()) return;
+  closePosMenu(false);
   els.subjectWrap.classList.add('open');
   els.subjectBtn.setAttribute('aria-expanded', 'true');
   const opts = menuOptions();
@@ -593,6 +632,86 @@ els.subjectWrap.addEventListener('keydown', function(e){
 });
 document.addEventListener('click', function(e){
   if (!els.subjectWrap.contains(e.target)) closeMenu(false);
+});
+
+// ===== DROPDOWN CHỌN THẺ =====
+function posMenuOpen(){ return els.posWrap.classList.contains('open'); }
+function posOptions(){ return Array.prototype.slice.call(els.posList.querySelectorAll('.pos-option')); }
+function cardChapter(card){
+  const m = card && card.id ? String(card.id).match(/cd(\d+)/i) : null;
+  return m ? 'CD' + Number(m[1]) : 'Khác';
+}
+function cardSnippet(card){
+  const tmp = document.createElement('div');
+  tmp.innerHTML = (card && card.front) || '';
+  const text = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+  return text.length > 72 ? text.slice(0, 72) + '…' : text;
+}
+function populatePosMenu(){
+  els.posList.innerHTML = '';
+  let lastChapter = null;
+  state.deck.forEach(function(card, i){
+    const chapter = cardChapter(card);
+    if (chapter !== lastChapter){
+      lastChapter = chapter;
+      const g = document.createElement('li');
+      g.className = 'pos-group';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = chapter;
+      els.posList.appendChild(g);
+    }
+    const li = document.createElement('li');
+    li.className = 'pos-option';
+    li.setAttribute('role', 'option');
+    li.dataset.idx = String(i);
+    li.tabIndex = -1;
+    li.textContent = '#' + (i + 1) + ' · ' + cardSnippet(card);
+    li.setAttribute('aria-selected', i === state.idx ? 'true' : 'false');
+    els.posList.appendChild(li);
+  });
+}
+function focusPosOption(i){
+  const opts = posOptions();
+  if (!opts.length) return;
+  const idx = (i + opts.length) % opts.length;
+  opts.forEach(function(o){ o.tabIndex = -1; });
+  opts[idx].tabIndex = 0;
+  opts[idx].focus();
+  opts[idx].scrollIntoView({ block: 'nearest' });
+  posIndex = idx;
+}
+function openPosMenu(){
+  if (!state.deck.length || posMenuOpen()) return;
+  populatePosMenu();
+  closeMenu(false);
+  els.posWrap.classList.add('open');
+  els.posBtn.setAttribute('aria-expanded', 'true');
+  focusPosOption(state.idx);
+}
+function closePosMenu(focusBtn){
+  if (!posMenuOpen()) return;
+  els.posWrap.classList.remove('open');
+  els.posBtn.setAttribute('aria-expanded', 'false');
+  if (focusBtn) els.posBtn.focus();
+}
+
+els.posBtn.addEventListener('click', function(){
+  if (posMenuOpen()) closePosMenu(true); else openPosMenu();
+});
+els.posBtn.addEventListener('keydown', function(e){
+  if (!posMenuOpen() && e.key === 'ArrowDown'){ e.preventDefault(); e.stopPropagation(); openPosMenu(); }
+});
+els.posWrap.addEventListener('keydown', function(e){
+  if (!posMenuOpen()) return;
+  if (e.key === 'Escape'){ e.preventDefault(); closePosMenu(true); return; }
+  if (e.key === 'Tab'){ closePosMenu(false); return; }
+  if (e.key === 'ArrowDown'){ e.preventDefault(); focusPosOption(posIndex + 1); return; }
+  if (e.key === 'ArrowUp'){ e.preventDefault(); focusPosOption(posIndex - 1); return; }
+  if (e.key === 'Home'){ e.preventDefault(); focusPosOption(0); return; }
+  if (e.key === 'End'){ e.preventDefault(); focusPosOption(posOptions().length - 1); return; }
+});
+document.addEventListener('click', function(e){
+  if (!els.posWrap.contains(e.target)) closePosMenu(false);
 });
 
 // ===== NẠP DỮ LIỆU MÔN =====

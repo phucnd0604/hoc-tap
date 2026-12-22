@@ -278,6 +278,71 @@ async function pageSuite() {
     await wait(250);
     ok('outside click closes dropdown', !wrap.classList.contains('open'));
 
+    // card picker (dropdown chọn thẻ ở phần đếm thẻ)
+    const posWrap = document.getElementById('posWrap');
+    const posBtn = document.getElementById('posBtn');
+    const posEl = document.getElementById('pos');
+    ok('card picker button exists',
+      !!posWrap && !!posBtn && posBtn.tagName === 'BUTTON' && posBtn.parentElement === posWrap &&
+      posBtn.getAttribute('aria-haspopup') === 'listbox' && posBtn.getAttribute('aria-controls') === 'posList' &&
+      posBtn.getAttribute('aria-expanded') === 'false' && !!posEl && posBtn.contains(posEl) &&
+      posEl.textContent === 'Thẻ 1/205',
+      posBtn ? ('tag=' + posBtn.tagName + ' expanded=' + posBtn.getAttribute('aria-expanded') + ' pos=' + (posEl ? posEl.textContent : 'null')) : 'no #posBtn');
+    if (posBtn) {
+      posBtn.click();
+      await wait(250);
+      const posOpts = document.querySelectorAll('.pos-option');
+      const posFirst = document.querySelector('.pos-option[data-idx="0"]');
+      const groups = Array.prototype.slice.call(document.querySelectorAll('.pos-group')).map(function(g){ return g.textContent.trim(); });
+      const expectGroups = ['CD1', 'CD2', 'CD3', 'CD4', 'CD5', 'CD6', 'CD7', 'CD8', 'CD9', 'CD10'];
+      ok('card picker opens with all cards grouped by chapter',
+        !!posWrap && posWrap.classList.contains('open') && posBtn.getAttribute('aria-expanded') === 'true' &&
+        posOpts.length === 205 && !!posFirst && posFirst.getAttribute('aria-selected') === 'true' &&
+        posFirst.textContent.includes('#1') && groups.length === 10 && groups.join(',') === expectGroups.join(','),
+        'opts=' + posOpts.length + ' groups=' + groups.join(',') + ' firstSel=' + (posFirst ? posFirst.getAttribute('aria-selected') : 'null'));
+      const focusOpt = document.activeElement;
+      if (focusOpt && focusOpt.classList.contains('pos-option')) focusOpt.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await wait(120);
+      ok('card picker Esc closes and restores focus',
+        !!posWrap && !posWrap.classList.contains('open') && posBtn.getAttribute('aria-expanded') === 'false' && document.activeElement === posBtn,
+        'open=' + (posWrap ? posWrap.classList.contains('open') : 'null') + ' active=' + (document.activeElement ? (document.activeElement.id || document.activeElement.className) : 'null'));
+
+      posBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      await wait(120);
+      const activeAfterDown = document.activeElement;
+      const openedByDown = !!posWrap && posWrap.classList.contains('open');
+      const startOk = !!activeAfterDown && activeAfterDown.classList.contains('pos-option') && activeAfterDown.dataset.idx === String(state.idx);
+      const fireKey = function(key){ const el = document.activeElement; if (el) el.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true })); };
+      const activeIdx = function(){ return document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.idx : null; };
+      fireKey('ArrowDown');
+      const idxDown = activeIdx();
+      fireKey('ArrowUp');
+      const idxUp = activeIdx();
+      fireKey('End');
+      const idxEnd = activeIdx();
+      fireKey('Home');
+      const idxHome = activeIdx();
+      fireKey('ArrowUp');
+      const idxWrap = activeIdx();
+      ok('card picker ArrowDown opens and navigates options',
+        openedByDown && startOk && idxDown === String(state.idx + 1) && idxUp === String(state.idx) &&
+        idxEnd === '204' && idxHome === '0' && idxWrap === '204',
+        'open=' + openedByDown + ' start=' + startOk + ' seq=' + [idxDown, idxUp, idxEnd, idxHome, idxWrap].join(','));
+      if (posWrap && posWrap.classList.contains('open')) posBtn.click();
+      await wait(120);
+      if (posWrap && !posWrap.classList.contains('open')) posBtn.click();
+      await wait(120);
+      document.body.click();
+      await wait(120);
+      ok('card picker outside click closes', !!posWrap && !posWrap.classList.contains('open') && posBtn.getAttribute('aria-expanded') === 'false',
+        'open=' + (posWrap ? posWrap.classList.contains('open') : 'null'));
+    } else {
+      ok('card picker opens with all cards grouped by chapter', false, 'no #posBtn');
+      ok('card picker Esc closes and restores focus', false, 'no #posBtn');
+      ok('card picker ArrowDown opens and navigates options', false, 'no #posBtn');
+      ok('card picker outside click closes', false, 'no #posBtn');
+    }
+
     // short mode (môn luat-ck-rut-gon): câu hỏi + đáp án trên mặt trước, không lật
     const modeBtn = document.getElementById('modeToggle');
     const modeWrap = document.getElementById('modeWrap');
@@ -357,6 +422,43 @@ try {
   for (const r of suite.results) {
     log((r.pass ? '  [PASS] ' : '  [FAIL] ') + r.name + (r.detail ? ' - ' + r.detail : ''));
     if (!r.pass) failed++;
+  }
+
+  // layout picker chọn thẻ ở các viewport
+  try {
+    const sizes = [[390, 844], [764, 485], [1280, 800]];
+    for (const [w, h] of sizes) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+      await sleep(250);
+      const opened = await evalExpr('(function(){ var b = document.getElementById("posBtn"); var wrap = document.getElementById("posWrap"); if (!b || !wrap) return false; if (!wrap.classList.contains("open")) b.click(); return wrap.classList.contains("open"); })()');
+      await sleep(250);
+      const m = await evalExpr('(function(){ var list = document.getElementById("posList"); var pos = document.getElementById("pos"); if (!list || !pos) return null; var r = list.getBoundingClientRect(); return { sh: document.documentElement.scrollHeight, ih: window.innerHeight, sw: document.documentElement.scrollWidth, iw: window.innerWidth, top: r.top, bottom: r.bottom, left: r.left, right: r.right, listSH: list.scrollHeight, listCH: list.clientHeight, posSW: pos.scrollWidth, posCW: pos.clientWidth }; })()');
+      const fitOk = !!opened && !!m && m.sh <= m.ih + 1 && m.sw <= m.iw && m.top >= -1 && m.bottom <= m.ih + 1 && m.left >= -1 && m.right <= m.iw + 1 && m.posSW <= m.posCW;
+      log((fitOk ? '  [PASS] ' : '  [FAIL] ') + 'no page scroll and picker fits at ' + w + 'x' + h + (m ? ' - ' + m.sh + 'x' + m.sw + ' in ' + m.ih + 'x' + m.iw + ', list ' + Math.round(m.left) + ',' + Math.round(m.top) + '..' + Math.round(m.right) + ',' + Math.round(m.bottom) : ' - no #posList'));
+      if (!fitOk) failed++;
+      const scrollOk = !!opened && !!m && m.listSH > m.listCH;
+      log((scrollOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker menu scrolls internally at ' + w + 'x' + h + (m ? ' - ' + m.listSH + ' > ' + m.listCH : ' - no #posList'));
+      if (!scrollOk) failed++;
+      const drag = await evalExpr('(function(){ var d = document.documentElement; if (typeof setDragVisual !== "function") return null; setDragVisual(260); var r = { sw: d.scrollWidth, iw: window.innerWidth }; els.swipe.style.transform = ""; resetUnder(); return r; })()');
+      const dragOk = !!opened && !!drag && drag.sw <= drag.iw;
+      log((dragOk ? '  [PASS] ' : '  [FAIL] ') + 'drag 260px with picker open: no horizontal overflow' + (drag ? ' - ' + drag.sw + ' vs ' + drag.iw : ''));
+      if (!dragOk) failed++;
+      await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
+      await sleep(150);
+    }
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await sleep(200);
+    const rm = await evalExpr('(function(){ var b = document.getElementById("posBtn"); var wrap = document.getElementById("posWrap"); if (b && wrap && !wrap.classList.contains("open")) b.click(); var l = document.getElementById("posList"); return l ? getComputedStyle(l).transitionDuration : null; })()');
+    const rmOk = rm === '0s';
+    log((rmOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker reduced motion disables transition - ' + rm);
+    if (!rmOk) failed++;
+    await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
+    await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] });
+    await cdp.send('Emulation.clearDeviceMetricsOverride');
+    await sleep(250);
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] picker layout: ' + (err && err.message ? err.message : err));
   }
 
   // real mouse input: flip trước, rồi kéo bằng chuột thật (hit-test như user)
