@@ -23,7 +23,7 @@ Repo này theo quy trình SDD qua `pnd-sdd`. Đọc `docs/agents/config.md` trư
 
 ### Issue tracker
 
-Issues live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`. For SDD work, specs/tickets are GitHub Issues on `phucnd0604/hoc-tap` per `docs/agents/config.md` (labels `pnd-sdd:spec`/`pnd-sdd:ticket`); plans are drafted in `.pnd-sdd/plans/` and posted as ticket comments.
+SDD specs/tickets are GitHub Issues on `phucnd0604/hoc-tap` per `docs/agents/config.md` (labels `pnd-sdd:spec`/`pnd-sdd:ticket`); plans are drafted in `.pnd-sdd/plans/` and posted as ticket comments. The legacy local-markdown convention under `.scratch/<feature>/` is retired (its tracker doc was removed); `.scratch/` now holds only `check.mjs` output and legacy notes.
 
 ### Triage labels
 

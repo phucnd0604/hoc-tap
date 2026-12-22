@@ -41,14 +41,15 @@ other key above is unchanged.
 
 ## Notes for this repo
 
-- Legacy tracker: `docs/agents/issue-tracker.md` still describes the older
-  `.scratch/<feature>/` convention (one file per ticket, gitignored). For SDD
-  work the GitHub map above wins; retiring the legacy convention is an
-  owner decision recorded in `.pnd-sdd/plans/pnd-sdd-refactor-plan.md`,
-  not done silently here. The draft at
+- Legacy tracker (retired): the older `.scratch/<feature>/`
+  local-markdown convention (one file per ticket, gitignored) was
+  retired by owner decision 2026-12-22; its tracker doc is removed and
+  GitHub Issues are the only tracker. The draft at
   `docs/features/pnd-sdd-refactor/spec.md` predates the GitHub switch and
-  is retained as a working draft only — the spec of record is the GitHub
-  Issue, never a copy in `docs/features/`.
+  is retained as a working draft only — the spec of record is GitHub
+  issue #1 (`pnd-sdd:spec` + `pnd-sdd:approved`), never a copy in
+  `docs/features/`. Ticket issues: #2 (T-01), #3 (T-02), #4 (T-03),
+  #5 (T-04).
 - Scratch: `.tmp/` (gitignored) is the SDD scratch destination; on this
   GitHub backend nothing under `.tmp/` is ever linked from an issue,
   comment, or PR body. `.scratch/` stays for `check.mjs` output

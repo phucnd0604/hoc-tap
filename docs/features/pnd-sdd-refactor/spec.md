@@ -25,10 +25,11 @@ item 18 integrates CD3/CD5–CD10 cards into `LUT/cards.js` on `main`.
   `local`), `default_branch: main`, `test_commands: node check.mjs`,
   `artifact_language: vi`, `spec_dir`/`ticket_dir` empty (GitHub
   Issues), `plan_dir: .pnd-sdd/plans`. This file is a working draft
-  predating the GitHub switch; per config the spec of record is a
-  GitHub Issue titled `[pnd-sdd-refactor] SPC-2026-12-22: ...` with
-  label `pnd-sdd:spec`, created only when the owner approves (G1) —
-  never copied into `docs/features/` as the record.
+  predating the GitHub switch; per config the spec of record is
+  GitHub issue #1 (labels `pnd-sdd:spec` + `pnd-sdd:approved`, approved
+  by owner via coordinator 2026-12-22) — never copied into
+  `docs/features/` as the record. Ticket issues: #2 (T-01), #3 (T-02),
+  #4 (T-03), #5 (T-04).
 - `AGENTS.md` — `### SDD pipeline` subsection; scratch covers `.tmp/`
   (SDD default) and `.scratch/` (`check.mjs` output, legacy).
 - `.pnd-sdd/plans/` structure; runtime plans gitignored, this proposal
@@ -42,10 +43,10 @@ item 18 integrates CD3/CD5–CD10 cards into `LUT/cards.js` on `main`.
 1. Tracker migration: DECIDED by owner 2026-12-22 — GitHub Issues on
    `phucnd0604/hoc-tap` (verified: default branch `main`, issues
    enabled). The scaffolding commit first picked `local`; the
-   follow-up commit corrects config and syncs docs. Still open:
-   retiring the legacy `.scratch/<feature>/` doc
-   (`docs/agents/issue-tracker.md`) so one convention is authoritative,
-   and creating the spec/ticket issues (gated by G1–G3 approvals).
+   follow-up commit corrects config and syncs docs. Legacy tracker
+   doc retired 2026-12-22 (T-02 / issue #3): file removed, GitHub
+   Issues are the only tracker. Spec issue #1 and ticket issues #2–#5
+   created the same day.
 2. Branch slug: suite pattern is `feat/<slug>`/`fix/<slug>`; this Orca
    branch is `phucnd0604/pnd-sdd-refactor`. Not renamed mid-flight.
 3. `GLOSSARY.md` / `docs/adr/` referenced by `docs/agents/domain.md` do
@@ -60,5 +61,6 @@ item 18 integrates CD3/CD5–CD10 cards into `LUT/cards.js` on `main`.
 
 - `node check.mjs` exits 0 in this worktree (real output in report).
 - `git diff` vs base touches no card content (`LUT/cards.js` unchanged).
-- Gates: G1–G3 apply to the out-of-scope items — this spec stays
-  `draft` until the owner approves; no tickets/plan execution before.
+- Gates: owner approved 2026-12-22 (issue #1 carries
+  `pnd-sdd:approved`); tickets #2–#5 published with `blocked_by`
+  edges. Plan execution per ticket still needs G3 approval.
