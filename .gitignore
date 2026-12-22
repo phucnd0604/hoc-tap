@@ -2,12 +2,8 @@
 .scratch/
 .tmp/
 
-# pnd-sdd runtime plans (committed owner-approval proposals excepted)
-.pnd-sdd/plans/*
-!.pnd-sdd/plans/.gitkeep
-!.pnd-sdd/plans/pnd-sdd-refactor-plan.md
-!.pnd-sdd/plans/pnd-sdd-refactor-verify.md
-!.pnd-sdd/plans/pnd-sdd-refactor-review.md
+# pnd-sdd local plans (gitignored; posted to tickets as comments, never committed)
+.pnd-sdd/plans/
 .dsh-vision-router/
 .playwright-mcp/
 node_modules/

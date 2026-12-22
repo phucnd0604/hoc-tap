@@ -38,7 +38,7 @@ Bộ thẻ ghi nhớ (vuốt/lật) để ôn môn Luật Chứng khoán và th�
 Repo theo quy trình SDD qua `pnd-sdd`; cấu hình ở `docs/agents/config.md` (tracker GitHub `phucnd0604/hoc-tap`, lệnh kiểm tra `node check.mjs`).
 
 - Spec/Tickets: GitHub Issues trên repo (label `pnd-sdd:spec`/`pnd-sdd:ticket`, tiêu đề `[<slug>] SPC-<yyyy-mm-dd>: ...` / `[<slug>] T-<nn>: ...`); không copy spec vào `docs/features/`.
-- Plan: soạn ở `.pnd-sdd/plans/` rồi đăng thành comment trên ticket (file chạy lúc thực thi thì gitignore; bản đề xuất chờ duyệt được commit kèm ngoại lệ trong `.gitignore`).
+- Plan: soạn local ở `.pnd-sdd/plans/` (gitignore hoàn toàn, không commit) rồi đăng thành comment trên ticket; verify/review cũng chỉ lưu local, bằng chứng close trích inline trên issue.
 - File tạm dùng một lần → `.tmp/` (gitignore); output của `check.mjs` vẫn ở `.scratch/check/`.
 
 ## Deploy

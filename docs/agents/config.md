@@ -44,18 +44,18 @@ other key above is unchanged.
 - Legacy tracker (retired): the older `.scratch/<feature>/`
   local-markdown convention (one file per ticket, gitignored) was
   retired by owner decision 2026-12-22; its tracker doc is removed and
-  GitHub Issues are the only tracker. The draft at
-  `docs/features/pnd-sdd-refactor/spec.md` predates the GitHub switch and
-  is retained as a working draft only — the spec of record is GitHub
-  issue #1 (`pnd-sdd:spec` + `pnd-sdd:approved`), never a copy in
-  `docs/features/`. Ticket issues: #2 (T-01), #3 (T-02), #4 (T-03),
-  #5 (T-04).
+  GitHub Issues are the only tracker. The spec of record is GitHub
+  issue #1 (`pnd-sdd:spec` + `pnd-sdd:approved`); no spec copy is kept
+  in `docs/features/`. Ticket issues: #2 (T-01), #3 (T-02), #4 (T-03),
+  #5 (T-04). The T-04 module-boundaries assessment is recorded in full
+  as an evidence comment on issue #5, not as a committed file.
 - Scratch: `.tmp/` (gitignored) is the SDD scratch destination; on this
   GitHub backend nothing under `.tmp/` is ever linked from an issue,
   comment, or PR body. `.scratch/` stays for `check.mjs` output
   (`.scratch/check/`) and legacy notes — see `AGENTS.md`.
-- Plans under `.pnd-sdd/plans/` are gitignored at runtime; committed plan
-  proposals awaiting owner approval are the documented exception —
-  see `.gitignore`.
+- Plans live only in local `.pnd-sdd/plans/` (fully gitignored, never
+  committed); plan content is posted as a comment on its ticket.
+  Verify/review records likewise stay local; close evidence is inlined
+  on the issues.
 - Learning content is untouched by SDD scaffolding: `LUT/`,
   `LUT/cards.js`, `subjects.js`, `flashcards.html`.
