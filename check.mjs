@@ -277,6 +277,74 @@ async function pageSuite() {
     document.body.click();
     await wait(250);
     ok('outside click closes dropdown', !wrap.classList.contains('open'));
+
+    // short mode (môn luat-ck-rut-gon): câu hỏi + đáp án trên mặt trước, không lật
+    const modeBtn = document.getElementById('modeToggle');
+    const modeWrap = document.getElementById('modeWrap');
+    ok('short mode toggle exists', !!modeBtn && !!modeWrap);
+    if (modeBtn) {
+      const prevSubjectId = state.id;
+      state.id = 'luat-ck-rut-gon';
+      state.idx = 0;
+      state.flipped = false;
+      render(true);
+      await wait(80);
+      ok('short mode offered on rut-gon subject', !!modeWrap && !modeWrap.hidden, modeWrap ? String(modeWrap.hidden) : 'no wrap');
+      ok('short mode on by default for rut-gon', modeBtn.getAttribute('aria-pressed') === 'true');
+      const cShort = current();
+      const aTxt = document.createElement('div'); aTxt.innerHTML = cShort.back;
+      const frontEl = document.getElementById('front');
+      const shortA = frontEl.querySelector('.short-a');
+      ok('short mode shows answer on front', !!shortA && shortA.textContent.trim().length > 0 && frontEl.textContent.includes(aTxt.textContent.trim().slice(0, 40)));
+      ok('short mode hides flip button', document.getElementById('flipWrap').hidden === true);
+      document.getElementById('flip').click();
+      await wait(80);
+      ok('short mode: flip button does not flip', !card.classList.contains('flipped') && !state.flipped);
+      pe(swipe, 'pointerdown', cx, cy); pe(swipe, 'pointerup', cx, cy);
+      await wait(80);
+      ok('short mode: tap does not flip', !card.classList.contains('flipped'));
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+      await wait(80);
+      ok('short mode: Space does not flip', !card.classList.contains('flipped'));
+      const idxBefore = state.idx;
+      document.getElementById('next').click();
+      for (let i = 0; i < 40 && state.busy; i++) await wait(100);
+      await wait(100);
+      ok('short mode persists across cards', state.idx !== idxBefore && !!frontEl.querySelector('.short-a') && modeBtn.getAttribute('aria-pressed') === 'true', 'idx=' + state.idx);
+      modeBtn.click();
+      await wait(80);
+      ok('toggle off: normal mode restores flip', !frontEl.querySelector('.short-a') && document.getElementById('flipWrap').hidden === false && modeBtn.getAttribute('aria-pressed') === 'false');
+      document.getElementById('flip').click();
+      await wait(80);
+      ok('normal mode flips again', card.classList.contains('flipped'));
+      document.getElementById('flip').click();
+      await wait(80);
+      ok('short choice stored (off)', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '0');
+      modeBtn.click();
+      await wait(80);
+      ok('toggle on stores pref', (localStorage.getItem('fc:luat-ck-rut-gon:shortmode:v1') || '') === '1');
+      state.deck.push({ id: '__shortlong__', front: '<p class="q">Câu hỏi kiểm tra dài</p>', back: '<ul>' + '<li>Ý kiểm tra dài được lặp lại nhiều lần để tạo tràn nội dung trong mặt trước thẻ ở chế độ ngắn</li>'.repeat(30) + '</ul><p class="src">Nguồn kiểm tra cuối thẻ</p>' });
+      state.idx = state.deck.length - 1;
+      render(true);
+      await wait(80);
+      frontEl.scrollTop = 0;
+      const fq = frontEl.querySelector('.q').getBoundingClientRect();
+      const ff = frontEl.getBoundingClientRect();
+      ok('short mode long card: top not clipped', fq.top >= ff.top - 1 && fq.bottom <= ff.bottom + 1, Math.round(fq.top) + '..' + Math.round(fq.bottom) + ' in ' + Math.round(ff.top) + '..' + Math.round(ff.bottom));
+      frontEl.scrollTop = frontEl.scrollHeight;
+      await wait(80);
+      const fsrc = frontEl.querySelector('.src').getBoundingClientRect();
+      ok('short mode long card: bottom reachable by scroll', fsrc.bottom <= ff.bottom + 1 && fsrc.top >= ff.top - 1, Math.round(fsrc.top) + '..' + Math.round(fsrc.bottom));
+      state.deck.pop();
+      modeBtn.click();
+      await wait(80);
+      state.id = prevSubjectId;
+      state.idx = 0;
+      state.flipped = false;
+      render(true);
+      await wait(80);
+      ok('restore: original subject back to normal flip mode', document.getElementById('flipWrap').hidden === false && !card.classList.contains('flipped'));
+    }
   } catch (err) {
     results.push({ name: 'suite crashed', pass: false, detail: String((err && err.stack) || err) });
   }
@@ -382,6 +450,18 @@ try {
   log((mpass ? '  [PASS] ' : '  [FAIL] ') + 'no page scroll at 390x844 - ' + mfit.sh + 'x' + mfit.sw + ' in ' + mfit.ih + 'x' + mfit.iw);
   if (!mpass) failed++;
   await shot('04-mobile.png');
+  try {
+    await evalExpr('(function(){ if (!document.getElementById("modeToggle")) return "missing"; state.id = "luat-ck-rut-gon"; state.idx = 0; state.flipped = false; render(true); var b = document.getElementById("modeToggle"); if (b.getAttribute("aria-pressed") !== "true") b.click(); return "ok"; })()');
+    await sleep(300);
+    const sfit = await evalExpr('(function(){ var f = document.getElementById("front"); f.scrollTop = 0; var q = f.querySelector(".q"); var fr = f.getBoundingClientRect(); var qr = q ? q.getBoundingClientRect() : null; return { fitOk: document.documentElement.scrollHeight <= window.innerHeight + 1 && document.documentElement.scrollWidth <= window.innerWidth, topOk: !!qr && qr.top >= fr.top - 1 && qr.bottom <= fr.bottom + 1, hasA: !!f.querySelector(".short-a") }; })()');
+    const spass = sfit.fitOk && sfit.topOk && sfit.hasA;
+    log((spass ? '  [PASS] ' : '  [FAIL] ') + 'short mode at 390x844 front fits - fitOk=' + sfit.fitOk + ' topOk=' + sfit.topOk + ' hasAnswer=' + sfit.hasA);
+    if (!spass) failed++;
+    await shot('06-short-mobile.png');
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] short mobile check: ' + (err && err.message ? err.message : err));
+  }
   await cdp.send('Emulation.clearDeviceMetricsOverride');
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 764, height: 1600, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
