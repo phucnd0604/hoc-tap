@@ -131,6 +131,13 @@
   .tag{font-weight:700; color:var(--accent); margin:1.1em 0 .2em; font-size:.98em}
   .tag:first-child{margin-top:0}
   .src{margin-top:1.3em; padding-top:.85em; border-top:1px dashed var(--line); color:var(--muted-2); font-size:.82em; line-height:1.55}
+  /* Chế độ ngắn (môn rút gọn): đáp án nằm ngay trên mặt trước, không lật. */
+  .face.front.short{justify-content:flex-start}
+  .face.front.short .q{font-size:clamp(18px,2vw,22px)}
+  .short-a{margin-top:.9em; padding-top:.85em; border-top:1px solid var(--line); font-size:clamp(14px,1.6vw,15.5px); line-height:1.65}
+  .short-a ul{margin:.4em 0 .8em; padding-left:1.15em}
+  .short-a li{margin:.38em 0}
+  .act-mode[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
 
   .hint{color:var(--muted); font-size:12.5px; text-align:center; max-width:640px}
 
@@ -190,7 +197,7 @@
     .face.front{border-bottom:1px solid var(--line); margin-bottom:14px}
     .face[hidden]{display:block !important}
     .q{font-size:16pt}
-    .back{font-size:11pt}
+    .back, .short-a{font-size:11pt}
   }
 </style>
 </head>
@@ -229,17 +236,23 @@
       </div>
     </div>
   </div>
-  <div class="hint">Kéo để chuyển thẻ · chạm để lật</div>
+  <div class="hint" id="hint">Kéo để chuyển thẻ · chạm để lật</div>
 </main>
 
 <nav class="actions" aria-label="Điều khiển thẻ">
+  <div class="act-wrap" id="modeWrap" hidden>
+    <button id="modeToggle" class="act act-mode" type="button" aria-pressed="false" aria-label="Bật chế độ ngắn" title="Chế độ ngắn: hiện câu hỏi và đáp án cùng lúc, không lật thẻ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+    </button>
+    <span class="act-label">Ngắn</span>
+  </div>
   <div class="act-wrap">
     <button id="prev" class="act act-prev" type="button" aria-label="Thẻ trước" title="Thẻ trước">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
     </button>
     <span class="act-label">Trước</span>
   </div>
-  <div class="act-wrap">
+  <div class="act-wrap" id="flipWrap">
     <button id="flip" class="act act-flip" type="button" aria-label="Lật thẻ" title="Lật thẻ">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v5h-5"/></svg>
     </button>
@@ -298,13 +311,15 @@ const SUBJECT_DATA = window.SUBJECT_DATA;
 const SUBJECTS = Array.isArray(window.SUBJECTS) ? window.SUBJECTS : [];
 const loaders = {};
 
-const state = { id: null, deck: [], idx: 0, known: {}, flipped: false, busy: false, drag: null, loading: false };
+const state = { id: null, deck: [], idx: 0, known: {}, flipped: false, busy: false, drag: null, loading: false, short: false, shortForId: null };
+const SHORT_SUBJECT = 'luat-ck-rut-gon';
 
 const $ = function(id){ return document.getElementById(id); };
 const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back'), under:$('under'),
   pos:$('pos'), knownCount:$('knownCount'),
   subjectWrap:$('subjectWrap'), subjectBtn:$('subjectBtn'), subjectName:$('subjectName'), subjectList:$('subjectList'),
-  prev:$('prev'), flip:$('flip'), next:$('next'), mark:$('mark') };
+  prev:$('prev'), flip:$('flip'), next:$('next'), mark:$('mark'),
+  modeWrap:$('modeWrap'), modeToggle:$('modeToggle'), flipWrap:$('flipWrap'), hint:$('hint') };
 
 let menuIndex = 0;
 
@@ -313,6 +328,35 @@ function progressKey(id){ return 'fc:' + id + ':progress:v1'; }
 function loadKnown(id){ try { return JSON.parse(localStorage.getItem(progressKey(id))) || {}; } catch(e){ return {}; } }
 function saveKnown(){ try { localStorage.setItem(progressKey(state.id), JSON.stringify(state.known)); } catch(e){} }
 function countKnown(){ return state.deck.filter(function(d){ return state.known[d.id]; }).length; }
+
+// Chế độ ngắn: chỉ môn rút gọn; lựa chọn nhớ theo môn (mặc định bật ở môn rút gọn).
+function shortEligible(){ return state.id === SHORT_SUBJECT; }
+function loadShort(id){
+  try { const v = localStorage.getItem('fc:' + id + ':shortmode:v1'); if (v !== null) return v === '1'; } catch(e){}
+  return id === SHORT_SUBJECT;
+}
+function saveShort(){ try { localStorage.setItem('fc:' + state.id + ':shortmode:v1', state.short ? '1' : '0'); } catch(e){} }
+function syncShortForSubject(){
+  if (state.shortForId !== state.id){ state.short = loadShort(state.id); state.shortForId = state.id; }
+}
+function shortOn(){ return shortEligible() && state.short; }
+function applyModeUI(){
+  const eligible = shortEligible();
+  const on = eligible && state.short;
+  els.modeWrap.hidden = !eligible;
+  els.modeToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+  els.modeToggle.setAttribute('aria-label', on ? 'Tắt chế độ ngắn' : 'Bật chế độ ngắn');
+  els.modeToggle.disabled = !current();
+  els.flipWrap.hidden = on;
+  els.hint.textContent = on ? 'Kéo để chuyển thẻ · câu hỏi và đáp án cùng hiển thị' : 'Kéo để chuyển thẻ · chạm để lật';
+}
+function toggleShort(){
+  if (!shortEligible() || !current()) return;
+  state.short = !state.short;
+  state.flipped = false;
+  saveShort();
+  render(true);
+}
 
 function updateMeta(){
   els.pos.textContent = 'Thẻ ' + (state.deck.length ? state.idx + 1 : 0) + '/' + state.deck.length;
@@ -336,15 +380,19 @@ function resetFlipInstant(){
 }
 
 function render(resetFlip){
+  syncShortForSubject();
   const c = current();
-  els.front.innerHTML = c ? c.front : '<p class="q">Chưa có thẻ trong môn này.</p>';
-  els.back.innerHTML = c ? c.back : '';
+  const on = shortOn();
+  els.front.innerHTML = c ? (on ? c.front + '<div class="short-a">' + c.back + '</div>' : c.front) : '<p class="q">Chưa có thẻ trong môn này.</p>';
+  els.back.innerHTML = (c && !on) ? c.back : '';
+  els.front.classList.toggle('short', on);
   updateMeta();
+  applyModeUI();
   if (resetFlip) resetFlipInstant();
 }
 
 function doFlip(){
-  if (state.busy || !current()) return;
+  if (state.busy || !current() || shortOn()) return;
   state.flipped = !state.flipped;
   Anim.flip(els.card, state.flipped);
 }
@@ -592,6 +640,7 @@ function activate(id){
 
 // ===== NÚT + BÀN PHÍM =====
 els.flip.addEventListener('click', doFlip);
+els.modeToggle.addEventListener('click', toggleShort);
 els.prev.addEventListener('click', function(){ animateNav(-1); });
 els.next.addEventListener('click', function(){ animateNav(1); });
 els.mark.addEventListener('click', toggleKnown);
