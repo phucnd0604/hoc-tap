@@ -53,8 +53,8 @@ window.TIPS_DATA["luat-ck"] = {
       items: [
         {
           id: "tip-cd2-1",
-          keyword: "Chuỗi 30 tỷ đồng – 10% – 100 người",
-          tip: "Công ty đại chúng: vốn điều lệ đã góp từ 30 tỷ đồng trở lên, đồng thời có tối thiểu 10% số cổ phiếu có quyền biểu quyết do ít nhất 100 nhà đầu tư không phải cổ đông lớn nắm giữ. Thiếu một nhịp nào trong chuỗi là không đạt.",
+          keyword: "Chuỗi 30 tỷ – 30 tỷ – 10% – 100 người",
+          tip: "Công ty đại chúng: vốn điều lệ đã góp từ 30 tỷ đồng trở lên và vốn chủ sở hữu từ 30 tỷ đồng trở lên, đồng thời có tối thiểu 10% số cổ phiếu có quyền biểu quyết do ít nhất 100 nhà đầu tư không phải cổ đông lớn nắm giữ. Thiếu một mốc nào là không đạt.",
           ref: "slide 10, 11 · điểm a khoản 1 Điều 32 Luật Chứng khoán 2019"
         },
         {
@@ -228,26 +228,26 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd6-2",
           keyword: "Niêm yết cổ phiếu: đôi 30 tỷ – 30 tỷ, sinh lời 5%, 2 năm có lãi",
-          tip: "Điều kiện niêm yết: vốn điều lệ đã góp từ 30 tỷ đồng trở lên và giá trị vốn hóa tối thiểu 30 tỷ đồng (phải đạt đồng thời cả đôi); tỷ lệ sinh lời trên vốn chủ sở hữu (ROE) năm liền trước tối thiểu 5%; 2 năm liền trước có lãi; tối thiểu 15% cổ phiếu do ít nhất 100 cổ đông không phải cổ đông lớn nắm giữ (vốn từ 1.000 tỷ đồng thì 10%). Tổ chức đăng ký niêm yết còn phải được Đại hội đồng cổ đông thông qua niêm yết và đã giao dịch tối thiểu 2 năm, trừ tổ chức đã chào bán cổ phiếu ra công chúng hoặc doanh nghiệp cổ phần hóa.",
+          tip: "Điều kiện niêm yết: vốn điều lệ đã góp từ 30 tỷ đồng trở lên và giá trị vốn hóa tối thiểu 30 tỷ đồng (phải đạt đồng thời cả đôi); tỷ lệ sinh lời trên vốn chủ sở hữu (ROE) năm liền trước tối thiểu 5%; 2 năm liền trước có lãi; tối thiểu 15% cổ phiếu do ít nhất 100 cổ đông không phải cổ đông lớn nắm giữ (vốn từ 1.000 tỷ đồng thì 10%). Tổ chức đăng ký niêm yết còn phải được Đại hội đồng cổ đông thông qua niêm yết và đã giao dịch trên Upcom tối thiểu 2 năm (trừ tổ chức đã chào bán cổ phiếu ra công chúng hoặc doanh nghiệp cổ phần hóa).",
           ref: "slide 15, 16 · điểm a, b, c, d khoản 1 Điều 109 Nghị định 155/2020/NĐ-CP"
         },
         {
           id: "tip-cd6-3",
           keyword: "Chấp thuận niêm yết 30 ngày – đưa vào giao dịch 90 ngày",
           tip: "Sở giao dịch chứng khoán quyết định chấp thuận niêm yết trong 30 ngày kể từ ngày nhận hồ sơ đầy đủ, hợp lệ; tổ chức đăng ký niêm yết phải đưa cổ phiếu vào giao dịch trong 90 ngày kể từ ngày được chấp thuận — quá 90 ngày là một trường hợp hủy bỏ niêm yết bắt buộc.",
-          ref: "slide 17 · khoản 1, khoản 2 Điều 111; điểm đ khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP"
+          ref: "khoản 1, khoản 2 Điều 111; điểm đ khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP"
         },
         {
           id: "tip-cd6-4",
           keyword: "Hủy niêm yết bắt buộc: 1 năm ngừng kinh doanh – 12 tháng không giao dịch – 3 năm lỗ",
           tip: "Ba mốc thời gian hay ra đề: ngừng hoặc bị ngừng hoạt động sản xuất, kinh doanh chính từ 1 năm; cổ phiếu không có giao dịch trong 12 tháng; kết quả kinh doanh thua lỗ 3 năm liên tục hoặc vốn chủ sở hữu âm — đều bị hủy niêm yết bắt buộc.",
-          ref: "slide 17 · điểm b, d, e khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP · Điều 12 Luật Chứng khoán 2019"
+          ref: "điểm b, d, e khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP · Điều 12 Luật Chứng khoán 2019"
         },
         {
           id: "tip-cd6-5",
           keyword: "Hủy niêm yết tự nguyện sau 2 năm; niêm yết lại sau 2 năm trên hệ thống giao dịch cho chứng khoán chưa niêm yết",
           tip: "Chỉ được hủy niêm yết tự nguyện sau tối thiểu 2 năm kể từ ngày được chấp thuận niêm yết, và phải được Đại hội đồng cổ đông thông qua (trên 50% số phiếu biểu quyết của cổ đông không phải cổ đông lớn). Cổ phiếu bị hủy niêm yết chỉ đăng ký niêm yết lại sau khi giao dịch tối thiểu 2 năm trên hệ thống giao dịch cho chứng khoán chưa niêm yết (Upcom).",
-          ref: "slide 17 · khoản 1 Điều 121; khoản 1 Điều 122 Nghị định 155/2020/NĐ-CP · Điều 12 Luật Chứng khoán 2019"
+          ref: "khoản 1 Điều 121; khoản 1 Điều 122 Nghị định 155/2020/NĐ-CP · Điều 12 Luật Chứng khoán 2019"
         },
         {
           id: "tip-cd6-6",
@@ -366,7 +366,7 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd9-4",
           keyword: "Bốn tội danh Điều 209–212 Bộ luật Hình sự",
-          tip: "Tội thao túng thị trường chứng khoán (Điều 209); tội công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán (Điều 210); tội lợi dụng thông tin nội bộ để giao dịch chứng khoán (Điều 211); tội lạm dụng vị trí, quyền hạn để giao dịch chứng khoán (Điều 212). Cá nhân tù có thời hạn tối đa 7 năm (riêng Điều 209 là 5 năm); pháp nhân thương mại phạt tiền tối đa 10 tỷ đồng (Điều 210, Điều 211), riêng Điều 209 tối đa 5 tỷ đồng.",
+          tip: "Điều 209: tội cố ý công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán; Điều 210: tội sử dụng thông tin nội bộ để mua bán chứng khoán; Điều 211: tội thao túng thị trường chứng khoán; Điều 212: tội làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán. Cá nhân tù có thời hạn tối đa 7 năm (riêng Điều 209 là 5 năm); pháp nhân thương mại phạt tiền tối đa 10 tỷ đồng (Điều 210, Điều 211), riêng Điều 209 tối đa 5 tỷ đồng.",
           ref: "slide 17–21 (bản 2022) · Điều 209, Điều 210, Điều 211, Điều 212; Điều 27 Bộ luật Hình sự 2015"
         },
         {
@@ -427,7 +427,7 @@ window.TIPS_DATA["luat-ck"] = {
     }
   ],
   numbers: [
-    { id: "num-1", value: "30 tỷ đồng", label: "Vốn điều lệ đã góp tối thiểu của công ty đại chúng (kèm tối thiểu 10% cổ phiếu cho từ 100 nhà đầu tư không phải cổ đông lớn)", ref: "CD1, CD2 · điểm a khoản 1 Điều 32 Luật Chứng khoán 2019" },
+    { id: "num-1", value: "30 tỷ đồng (vốn góp và vốn chủ sở hữu)", label: "Công ty đại chúng: vốn điều lệ đã góp từ 30 tỷ đồng trở lên và vốn chủ sở hữu từ 30 tỷ đồng trở lên, kèm tối thiểu 10% cổ phiếu cho từ 100 nhà đầu tư không phải cổ đông lớn", ref: "CD1, CD2 · điểm a khoản 1 Điều 32 Luật Chứng khoán 2019" },
     { id: "num-2", value: "100 nhà đầu tư", label: "Ngưỡng chào bán ra công chúng, không kể nhà đầu tư chứng khoán chuyên nghiệp", ref: "CD1, CD4 · khoản 19 Điều 4 Luật Chứng khoán 2019" },
     { id: "num-3", value: "5%", label: "Cổ đông lớn: sở hữu từ 5% số cổ phiếu có quyền biểu quyết trở lên; thay đổi qua ngưỡng 1% báo cáo trong 5 ngày làm việc", ref: "CD1, CD8 · khoản 18 Điều 4 Luật Chứng khoán 2019 · Thông tư 96/2020/TT-BTC" },
     { id: "num-4", value: "24 giờ", label: "Thời hạn công bố thông tin bất thường của công ty đại chúng, kể từ khi xảy ra sự kiện", ref: "CD1, CD8 · khoản 1 Điều 11 Thông tư 96/2020/TT-BTC" },
