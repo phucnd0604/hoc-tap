@@ -134,10 +134,10 @@
   .under{
     position:absolute; inset:0; border-radius:var(--radius); background:var(--card);
     border:1px solid var(--line); box-shadow:0 8px 20px rgba(42,38,32,.05);
-    transform:translateY(16px) scale(.955); pointer-events:none;
+    transform:translateY(16px) scale(.955); pointer-events:none; overflow:hidden; z-index:0;
   }
   .swipe{
-    position:absolute; inset:0; border-radius:var(--radius);
+    position:absolute; inset:0; border-radius:var(--radius); z-index:1;
     box-shadow:var(--shadow-card); touch-action:pan-y; cursor:grab;
     will-change:transform; user-select:none;
   }
@@ -159,6 +159,7 @@
   .face.back{transform:rotateY(180deg); overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent}
   .face.back::-webkit-scrollbar{width:8px}
   .face.back::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px}
+  .under .under-face{border:0; border-radius:inherit; box-shadow:none; background:transparent; overflow:hidden}
 
   .q{font-family:var(--serif); font-size:clamp(21px,2.5vw,27px); font-weight:700; line-height:1.36; letter-spacing:-.005em; margin:.22em 0; color:var(--ink)}
   .back{font-size:clamp(15px,1.65vw,16.5px); line-height:1.72; color:var(--ink)}
@@ -216,7 +217,7 @@
     .subject-btn{max-width:60vw; font-size:14px}
   }
   @media (prefers-reduced-motion: reduce){
-    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list, .tips-btn{transition:none}
+    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list, .tips-btn, .swipe, .under, .under .face{transition:none}
   }
   @media (max-height:560px){
     .act{width:48px; height:48px}
@@ -331,26 +332,38 @@
 // ===== BỘ ANIMATION DÙNG CHUNG (JS) =====
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Anim = {
-  flip(cardEl, toBack){ cardEl.classList.toggle('flipped', toBack); },
+  flip(cardEl, toBack){
+    if (REDUCED){
+      cardEl.classList.add('noflip');
+      cardEl.classList.toggle('flipped', toBack);
+      void cardEl.offsetWidth;
+      cardEl.classList.remove('noflip');
+      return;
+    }
+    cardEl.classList.toggle('flipped', toBack);
+  },
   out(el, dir){
-    const w = (el.offsetWidth || 320) + 80;
+    if (REDUCED) return Promise.resolve();
     const from = el.style.transform || 'none';
+    el.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
     return el.animate([
       { transform: from, opacity: 1 },
-      { transform: 'translateX(' + (dir * w) + 'px) rotate(' + (dir * 16) + 'deg)', opacity: .85 }
-    ], { duration: REDUCED ? 1 : 260, easing: 'cubic-bezier(.35,0,.75,1)', fill: 'forwards' }).finished.catch(function(){});
+      { transform: 'translateX(' + (dir * 24) + 'px) rotateY(' + (dir * -78) + 'deg)', opacity: .92 }
+    ], { duration: 320, easing: 'cubic-bezier(.35,0,.75,1)', fill: 'forwards' }).finished.catch(function(){});
   },
   enter(el){
+    if (REDUCED) return Promise.resolve();
     return el.animate([
       { transform: 'translateY(18px) scale(.96)', opacity: .5 },
       { transform: 'none', opacity: 1 }
-    ], { duration: REDUCED ? 1 : 300, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
+    ], { duration: 300, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
   },
   back(el, from){
+    if (REDUCED) return Promise.resolve();
     return el.animate([
       { transform: from || 'none' },
       { transform: 'none' }
-    ], { duration: REDUCED ? 1 : 220, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
+    ], { duration: 220, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
   },
   pulse(el){
     if (REDUCED) return;
@@ -487,15 +500,28 @@ function resetFlipInstant(){
   els.card.classList.remove('noflip');
 }
 
+function frontMarkup(c, on){
+  return c ? (on ? c.front + '<div class="short-a">' + c.back + '</div>' : c.front) : '<p class="q">Chưa có thẻ trong môn này.</p>';
+}
+
+function renderUnder(dir){
+  if (state.deck.length < 2){ els.under.innerHTML = ''; return; }
+  const len = state.deck.length;
+  const idx = (state.idx + dir + len) % len;
+  const c = state.deck[idx];
+  const on = shortOn();
+  els.under.innerHTML = '<div class="face front under-face' + (on ? ' short' : '') + '">' + frontMarkup(c, on) + '</div>';
+}
+
 function render(resetFlip){
   const c = current();
   const on = shortOn();
-  els.front.innerHTML = c ? (on ? c.front + '<div class="short-a">' + c.back + '</div>' : c.front) : '<p class="q">Chưa có thẻ trong môn này.</p>';
+  els.front.innerHTML = frontMarkup(c, on);
   els.back.innerHTML = (c && !on) ? c.back : '';
   els.front.classList.toggle('short', on);
   updateMeta();
   applyModeUI();
-  if (resetFlip) resetFlipInstant();
+  if (resetFlip){ resetFlipInstant(); resetUnder(); }
 }
 
 function doFlip(){
@@ -517,22 +543,35 @@ function toggleKnown(){
 function settle(){
   els.swipe.getAnimations().forEach(function(a){ a.cancel(); });
   els.swipe.style.transform = '';
+  els.swipe.style.transformOrigin = '';
 }
 
 function animateNav(dir){
   if (state.busy || state.deck.length < 2) return;
   state.busy = true;
+  if (REDUCED){
+    settle();
+    state.idx = (state.idx + dir + state.deck.length) % state.deck.length;
+    state.flipped = false;
+    render(true);
+    resetUnder();
+    state.busy = false;
+    return;
+  }
+  renderUnder(dir);
   Anim.out(els.swipe, dir).then(function(){
     settle();
     state.idx = (state.idx + dir + state.deck.length) % state.deck.length;
     state.flipped = false;
     render(true);
+    resetUnder();
     return Anim.enter(els.swipe);
   }).then(function(){
     settle();
     state.busy = false;
   }).catch(function(){
     settle();
+    resetUnder();
     state.busy = false;
   });
 }
@@ -541,8 +580,13 @@ function animateNav(dir){
 function currentTransform(){ return els.swipe.style.transform || 'none'; }
 
 function setDragVisual(dx){
-  const rot = Math.max(-12, Math.min(12, dx * 0.05));
-  els.swipe.style.transform = 'translateX(' + dx + 'px) rotate(' + rot + 'deg)';
+  const dir = dx > 0 ? 1 : -1;
+  const width = els.swipe.offsetWidth || 480;
+  const ratio = Math.max(-1, Math.min(1, dx / Math.max(160, width * 0.45)));
+  const angle = -ratio * 78;
+  els.swipe.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+  els.swipe.style.transform = 'translateX(' + (dx * 0.12) + 'px) rotateY(' + angle + 'deg)';
+  renderUnder(dir);
   const p = Math.min(1, Math.abs(dx) / 220);
   els.under.style.transform = 'translateY(' + (16 - 9 * p) + 'px) scale(' + (0.955 + 0.04 * p) + ')';
 }
@@ -550,6 +594,7 @@ function setDragVisual(dx){
 function resetUnder(){
   els.under.style.transition = '';
   els.under.style.transform = '';
+  els.under.innerHTML = '';
 }
 
 els.swipe.addEventListener('pointerdown', function(e){
@@ -575,6 +620,17 @@ window.addEventListener('pointermove', function(e){
   setDragVisual(dx);
 });
 
+function returnSwipe(from){
+  if (REDUCED){
+    settle();
+    resetUnder();
+    return;
+  }
+  els.swipe.style.transform = '';
+  resetUnder();
+  Anim.back(els.swipe, from).then(function(){ settle(); });
+}
+
 function endDrag(e){
   const d = state.drag;
   if (!d || e.pointerId !== d.id) return;
@@ -591,23 +647,16 @@ function endDrag(e){
   }
 
   if (state.deck.length < 2){
-    const from = currentTransform();
-    els.swipe.style.transform = '';
-    Anim.back(els.swipe, from).then(settle);
-    resetUnder();
+    returnSwipe(currentTransform());
     return;
   }
 
   const far = moved > Math.min(120, els.swipe.offsetWidth * 0.28);
   const fast = velocity > 0.6 && moved > 70;
   if (far || fast){
-    resetUnder();
     animateNav(d.dx > 0 ? 1 : -1);
   } else {
-    const from = currentTransform();
-    els.swipe.style.transform = '';
-    Anim.back(els.swipe, from).then(settle);
-    resetUnder();
+    returnSwipe(currentTransform());
   }
 }
 
@@ -617,7 +666,7 @@ window.addEventListener('pointercancel', function(e){
   if (!d || e.pointerId !== d.id) return;
   state.drag = null;
   els.swipe.classList.remove('dragging');
-  els.swipe.style.transform = '';
+  settle();
   resetUnder();
 });
 
