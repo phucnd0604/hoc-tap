@@ -34,9 +34,7 @@
     margin:0; overflow-x:hidden; overscroll-behavior-x:none;
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
     color:var(--ink); height:100vh; height:100dvh; display:flex; flex-direction:column;
-    background:
-      radial-gradient(900px 520px at 12% -12%, #FBF7EC 0%, rgba(251,247,236,0) 60%),
-      var(--bg);
+    background:var(--bg);
   }
   button{font:inherit}
   :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:10px}
@@ -162,13 +160,14 @@
   .face.back::-webkit-scrollbar{width:8px}
   .face.back::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px}
 
-  .q{font-family:var(--serif); font-size:clamp(20px,2.4vw,25px); font-weight:600; line-height:1.42; letter-spacing:0; margin:.3em 0; color:var(--ink)}
-  .back{font-size:clamp(15px,1.7vw,16.5px); line-height:1.7; color:var(--ink)}
-  .back ul{margin:.4em 0 .8em; padding-left:1.15em}
-  .back li{margin:.38em 0}
-  .tag{font-weight:700; color:var(--accent); margin:1.1em 0 .2em; font-size:.98em}
+  .q{font-family:var(--serif); font-size:clamp(21px,2.5vw,27px); font-weight:700; line-height:1.36; letter-spacing:-.005em; margin:.22em 0; color:var(--ink)}
+  .back{font-size:clamp(15px,1.65vw,16.5px); line-height:1.72; color:var(--ink)}
+  .back ul{margin:.55em 0 .95em; padding-left:1.25em}
+  .back li{margin:.46em 0}
+  .back li::marker{color:var(--accent)}
+  .tag{font-weight:700; color:var(--accent); margin:1.35em 0 .45em; font-size:.95em; line-height:1.45; letter-spacing:.005em}
   .tag:first-child{margin-top:0}
-  .src{margin-top:1.3em; padding-top:.85em; border-top:1px dashed var(--line); color:var(--muted-2); font-size:.82em; line-height:1.55}
+  .src{margin-top:1.55em; padding-top:.95em; border-top:1px dashed var(--line); color:var(--muted-2); font-size:.82em; line-height:1.6}
   /* Chế độ ngắn (môn rút gọn): đáp án nằm ngay trên mặt trước, không lật. */
   .face.front.short{justify-content:flex-start}
   .face.front.short .q{font-size:clamp(18px,2vw,22px)}

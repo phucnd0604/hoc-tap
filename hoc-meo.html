@@ -22,9 +22,7 @@
   body{
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
     color:var(--ink); min-height:100vh;
-    background:
-      radial-gradient(900px 520px at 12% -12%, #FBF7EC 0%, rgba(251,247,236,0) 60%),
-      var(--bg);
+    background:var(--bg);
   }
   button{font:inherit}
   :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:10px}
@@ -57,46 +55,50 @@
 
   /* ---------- Nội dung ---------- */
   main{max-width:920px; margin:0 auto; padding:6px 18px 44px}
-  .page-title{font-family:var(--serif); font-size:clamp(21px,2.6vw,27px); font-weight:700; margin:10px 0 6px; line-height:1.3}
-  .lead{margin:0 0 16px; color:var(--muted); font-size:14px; line-height:1.6; max-width:70ch}
+  .page-title{font-family:var(--serif); font-size:clamp(24px,3vw,32px); font-weight:700; margin:16px 0 8px; line-height:1.22; letter-spacing:-.005em}
+  .lead{margin:0 0 22px; color:var(--muted); font-size:15px; line-height:1.65; max-width:68ch}
 
   .chapter, .numbers{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    box-shadow:0 6px 18px rgba(42,38,32,.06); padding:18px 20px 12px; margin:14px 0;
+    box-shadow:0 6px 18px rgba(42,38,32,.06); padding:22px 22px 16px; margin:18px 0;
   }
-  .ch-title{font-family:var(--serif); font-size:18px; font-weight:700; margin:0 0 10px; color:var(--accent-ink)}
+  .ch-title{font-family:var(--serif); font-size:20px; font-weight:700; margin:0 0 12px; color:var(--accent-ink); line-height:1.35}
 
   ul.tips{list-style:none; margin:0; padding:0}
-  .tip{border-top:1px dashed var(--line); padding:10px 2px 8px}
+  .tip{border-top:1px dashed var(--line); padding:14px 2px 12px}
   .tip:first-child{border-top:0}
   .kw{
-    display:inline-block; font-size:13px; font-weight:700; color:var(--accent-ink);
+    display:inline-block; font-size:12.5px; font-weight:700; color:var(--accent-ink);
     background:var(--accent-soft); border:1px solid rgba(31,93,80,.25); border-radius:999px;
-    padding:3px 10px; margin:0 0 6px;
+    padding:4px 11px; margin:0 0 8px; letter-spacing:.01em;
   }
-  .tip-text{margin:4px 0 6px; font-size:14.5px; line-height:1.65}
-  .tip .ref{color:var(--muted-2); font-size:12px; line-height:1.5}
+  .tip-text{margin:2px 0 8px; font-size:15px; line-height:1.68; color:var(--ink)}
+  .tip .ref{color:var(--muted-2); font-size:12.5px; line-height:1.55}
 
-  .num-table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.5}
+  .num-table{width:100%; border-collapse:collapse; font-size:14px; line-height:1.55}
   .num-table th{
     text-align:left; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--muted-2); border-bottom:1px solid var(--line-strong); padding:6px 8px;
+    color:var(--muted-2); border-bottom:1px solid var(--line-strong); padding:8px 10px;
   }
-  .num-table td{border-bottom:1px dashed var(--line); padding:8px; vertical-align:top}
+  .num-table td{border-bottom:1px dashed var(--line); padding:11px 10px; vertical-align:top}
   .num-table tr:last-child td{border-bottom:0}
   .num-table .val{font-weight:700; color:var(--accent-ink)}
-  .num-table .ref{color:var(--muted-2); font-size:12px}
+  .num-table .ref{color:var(--muted-2); font-size:12px; line-height:1.5}
 
   @media (max-width:640px){
     header{padding:10px 14px}
-    main{padding:4px 14px 36px}
-    .chapter, .numbers{padding:14px 14px 8px}
+    main{padding:6px 14px 36px}
+    .page-title{margin:12px 0 6px}
+    .lead{margin-bottom:18px; font-size:14.5px}
+    .chapter, .numbers{padding:16px 14px 10px; margin:14px 0}
+    .ch-title{font-size:18.5px; margin-bottom:10px}
+    .tip{padding:12px 2px 10px}
     .wordmark{display:none}
   }
   @media (max-width:480px){
     .num-table{font-size:12.5px}
     .num-table th{padding:6px 6px}
-    .num-table td{padding:7px 6px}
+    .num-table td{padding:8px 6px}
   }
   @media (prefers-reduced-motion: reduce){
     .back-btn{transition:none}

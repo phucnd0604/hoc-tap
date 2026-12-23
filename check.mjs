@@ -194,6 +194,8 @@ async function pageSuite() {
 
     const fit = { sh: document.documentElement.scrollHeight, ih: window.innerHeight, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
     ok('no page vertical scroll', fit.sh <= fit.ih + 1 && fit.sw <= fit.iw, fit.sh + 'x' + fit.sw + ' in ' + fit.ih + 'x' + fit.iw);
+    const fcBg = getComputedStyle(document.body).backgroundImage;
+    ok('flashcards solid paper background', fcBg === 'none', fcBg);
 
     const meta = (typeof SUBJECTS !== 'undefined' ? SUBJECTS : []).filter((s) => s.id === state.id)[0];
     ok('subject name shown', !!meta && document.getElementById('subjectName').textContent === meta.name);
@@ -722,6 +724,8 @@ async function hocMeoSuite() {
     ok('tips page resolves subject from registry', !!subject, subject ? subject.name : 'no luat-ck in SUBJECTS');
     const nameEl = document.getElementById('subjectName');
     ok('tips page shows subject name', !!nameEl && !!subject && nameEl.textContent === subject.name, nameEl ? nameEl.textContent : 'no #subjectName');
+    const tipsBg = getComputedStyle(document.body).backgroundImage;
+    ok('tips page solid paper background', tipsBg === 'none', tipsBg);
     ok('registry declares tips src for luat-ck', !!subject && !!subject.tips && subject.tips.src === 'LUT/tips.js',
       subject && subject.tips ? 'tips.src=' + subject.tips.src : 'no tips field in registry');
 
@@ -764,6 +768,13 @@ async function hocMeoSuite() {
   return { results: results };
 }
 
+await mkdir(SHOTS, { recursive: true });
+async function shot(name) {
+  const res = await cdp.send('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(SHOTS, name), Buffer.from(res.data, 'base64'));
+  log('  [shot] ' + name);
+}
+
 let failed = 0;
 try {
   const suite = await evalExpr('(' + pageSuite.toString() + ')()');
@@ -791,8 +802,14 @@ try {
       const dragOk = !!opened && !!drag && drag.sw <= drag.iw;
       log((dragOk ? '  [PASS] ' : '  [FAIL] ') + 'drag 260px with picker open: no horizontal overflow' + (drag ? ' - ' + drag.sw + ' vs ' + drag.iw : ''));
       if (!dragOk) failed++;
+      const noHOverflow = !!m && m.sw <= m.iw + 1;
+      const noVScroll = (w === 390 && h === 844) || (w === 764 && h === 485) ? !!m && m.sh <= m.ih + 1 : true;
+      const responsiveOk = noHOverflow && noVScroll;
+      log((responsiveOk ? '  [PASS] ' : '  [FAIL] ') + 'flashcards responsive layout at target sizes at ' + w + 'x' + h + (m ? ' - ' + m.sh + 'x' + m.sw + ' in ' + m.ih + 'x' + m.iw : ' - no metrics'));
+      if (!responsiveOk) failed++;
       await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
       await sleep(150);
+      await shot('10-flashcards-' + w + 'x' + h + '.png');
     }
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await sleep(200);
@@ -910,12 +927,6 @@ try {
     console.error('  [FAIL] scroll check: ' + (err && err.message ? err.message : err));
   }
 
-  await mkdir(SHOTS, { recursive: true });
-  async function shot(name) {
-    const res = await cdp.send('Page.captureScreenshot', { format: 'png' });
-    await writeFile(join(SHOTS, name), Buffer.from(res.data, 'base64'));
-    log('  [shot] ' + name);
-  }
   await shot('01-front.png');
   await evalExpr('(function(){ document.getElementById("flip").click(); return true; })()');
   await sleep(700);
@@ -948,6 +959,10 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 764, height: 1600, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
   await sleep(350);
+  const printState = await evalExpr('(function(){ var shown = function(el){ if (!el) return false; var cs = getComputedStyle(el); var r = el.getBoundingClientRect(); return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 0 && r.height > 0; }; var hidden = function(el){ if (!el) return true; var cs = getComputedStyle(el); return cs.display === "none" || cs.visibility === "hidden"; }; return { front: shown(document.getElementById("front")), back: shown(document.getElementById("back")), headerHidden: hidden(document.querySelector("header")), navHidden: hidden(document.querySelector("nav")), hintHidden: hidden(document.getElementById("hint")) }; })()');
+  const printOk = !!printState && printState.front && printState.back && printState.headerHidden && printState.navHidden && printState.hintHidden;
+  log((printOk ? '  [PASS] ' : '  [FAIL] ') + 'print shows both faces without controls' + (printState ? ' - ' + JSON.stringify(printState) : ''));
+  if (!printOk) failed++;
   await shot('05-print.png');
   await cdp.send('Emulation.setEmulatedMedia', { media: '' });
   await cdp.send('Emulation.clearDeviceMetricsOverride');
@@ -984,6 +999,10 @@ try {
       log((tpass ? '  [PASS] ' : '  [FAIL] ') + 'tips page no horizontal overflow at ' + w + 'x' + h + ' - ' + (tfit ? tfit.sw + ' vs ' + tfit.iw : 'no metrics'));
       if (!tpass) failed++;
       if (w === 390) await shot('08-tips-mobile.png');
+      await evalExpr('(function(){ window.scrollTo(0, 0); return true; })()');
+      await sleep(100);
+      const tipShot = { '390x844': '13', '764x485': '14', '1280x800': '15' }[w + 'x' + h];
+      await shot(tipShot + '-tips-' + w + 'x' + h + '.png');
     }
     await cdp.send('Emulation.clearDeviceMetricsOverride');
     await sleep(250);
