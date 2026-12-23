@@ -99,6 +99,12 @@
   .pos-btn[aria-expanded="true"]{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,93,80,.14)}
   .pos-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .pos-btn:disabled{opacity:.55; cursor:not-allowed}
+  .tips-btn{
+    display:inline-flex; align-items:center; gap:6px; color:var(--accent-ink); cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .tips-btn:hover{background:var(--accent-soft); border-color:var(--accent)}
+  .tips-btn svg{width:13px; height:13px; flex:0 0 auto}
   .pos-list{
     position:absolute; right:0; top:calc(100% + 8px);
     width:min(86vw,360px); max-height:min(60vh,420px);
@@ -211,7 +217,7 @@
     .subject-btn{max-width:60vw; font-size:14px}
   }
   @media (prefers-reduced-motion: reduce){
-    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list{transition:none}
+    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list, .tips-btn{transition:none}
   }
   @media (max-height:560px){
     .act{width:48px; height:48px}
@@ -267,6 +273,10 @@
       <ul id="posList" class="pos-list" role="listbox" aria-label="Chọn thẻ" aria-hidden="true"></ul>
     </div>
     <span class="pill" id="knownCount"></span>
+    <button id="tipsBtn" class="pill tips-btn" type="button" title="Trang Mẹo học môn này" onclick="location.href='hoc-meo.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      Mẹo học
+    </button>
   </div>
 </header>
 

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4EFE3">
+<title>Mẹo học</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Token màu dùng chung với trang thẻ (flashcards.html) — không tái dùng engine flashcard. */
+  :root{
+    --bg:#F4EFE3; --card:#FFFDF7; --ink:#2A2620; --muted:#6B6154; --muted-2:#7A6F60;
+    --accent:#1F5D50; --accent-soft:#E7EFEA; --accent-ink:#17463C;
+    --line:#DCD3C2; --line-strong:#CFC4B0;
+    --radius:14px;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    color:var(--ink); min-height:100vh;
+    background:
+      radial-gradient(900px 520px at 12% -12%, #FBF7EC 0%, rgba(251,247,236,0) 60%),
+      var(--bg);
+  }
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:10px}
+
+  /* ---------- Header ---------- */
+  header{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 18px; max-width:920px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:9px; min-width:0}
+  .logo{
+    width:30px; height:30px; border-radius:8px; background:var(--accent);
+    display:grid; place-items:center; box-shadow:0 4px 10px rgba(31,93,80,.20); flex:0 0 auto;
+  }
+  .logo svg{width:17px; height:17px; color:#FFFDF7}
+  .wordmark{
+    font-family:var(--serif); font-size:12px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .pill{
+    padding:6px 11px; border-radius:999px; background:var(--card); border:1px solid var(--line);
+    font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap;
+  }
+  .back-btn{
+    display:inline-flex; align-items:center; gap:8px; margin-left:auto;
+    padding:8px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line);
+    color:var(--accent-ink); font-weight:700; font-size:13.5px; text-decoration:none;
+    box-shadow:0 2px 6px rgba(42,38,32,.05);
+    transition:background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .back-btn:hover{background:var(--accent-soft); border-color:var(--accent)}
+  .back-btn svg{width:15px; height:15px; flex:0 0 auto}
+
+  /* ---------- Nội dung ---------- */
+  main{max-width:920px; margin:0 auto; padding:6px 18px 44px}
+  .page-title{font-family:var(--serif); font-size:clamp(21px,2.6vw,27px); font-weight:700; margin:10px 0 6px; line-height:1.3}
+  .lead{margin:0 0 16px; color:var(--muted); font-size:14px; line-height:1.6; max-width:70ch}
+
+  .chapter, .numbers{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 6px 18px rgba(42,38,32,.06); padding:18px 20px 12px; margin:14px 0;
+  }
+  .ch-title{font-family:var(--serif); font-size:18px; font-weight:700; margin:0 0 10px; color:var(--accent-ink)}
+
+  ul.tips{list-style:none; margin:0; padding:0}
+  .tip{border-top:1px dashed var(--line); padding:10px 2px 8px}
+  .tip:first-child{border-top:0}
+  .kw{
+    display:inline-block; font-size:13px; font-weight:700; color:var(--accent-ink);
+    background:var(--accent-soft); border:1px solid rgba(31,93,80,.25); border-radius:999px;
+    padding:3px 10px; margin:0 0 6px;
+  }
+  .tip-text{margin:4px 0 6px; font-size:14.5px; line-height:1.65}
+  .tip .ref{color:var(--muted-2); font-size:12px; line-height:1.5}
+
+  .num-table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.5}
+  .num-table th{
+    text-align:left; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted-2); border-bottom:1px solid var(--line-strong); padding:6px 8px;
+  }
+  .num-table td{border-bottom:1px dashed var(--line); padding:8px; vertical-align:top}
+  .num-table tr:last-child td{border-bottom:0}
+  .num-table .val{font-weight:700; color:var(--accent-ink)}
+  .num-table .ref{color:var(--muted-2); font-size:12px}
+
+  @media (max-width:640px){
+    header{padding:10px 14px}
+    main{padding:4px 14px 36px}
+    .chapter, .numbers{padding:14px 14px 8px}
+    .wordmark{display:none}
+  }
+  @media (max-width:480px){
+    .num-table{font-size:12.5px}
+    .num-table th{padding:6px 6px}
+    .num-table td{padding:7px 6px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .back-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>
+      </svg>
+    </span>
+    <span class="wordmark">Mẹo học</span>
+  </div>
+  <span class="pill" id="subjectName">Chưa có dữ liệu</span>
+  <a id="backBtn" class="back-btn" href="flashcards.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    Quay lại học thẻ
+  </a>
+</header>
+
+<main>
+  <h1 class="page-title" id="pageTitle">Mẹo học</h1>
+  <p class="lead" id="pageLead">Keyword dấu hiệu nhớ và mẹo gợi nhớ cho từng chương — kèm căn cứ để đối chiếu với thẻ học.</p>
+  <div id="tipsRoot"></div>
+</main>
+
+<script src="subjects.js"></script>
+<script src="LUT/tips.js"></script>
+<script>
+// ===== Trang Mẹo học: render thuần từ dữ liệu, không dùng engine flashcard, không lưu tiến độ =====
+(function(){
+  var SUBJECTS = Array.isArray(window.SUBJECTS) ? window.SUBJECTS : [];
+  var TIPS = window.TIPS_DATA || {};
+  var subject = null;
+  for (var i = 0; i < SUBJECTS.length; i++) {
+    if (TIPS[SUBJECTS[i].id]) { subject = SUBJECTS[i]; break; }
+  }
+  var root = document.getElementById('tipsRoot');
+  if (!subject) {
+    document.getElementById('subjectName').textContent = 'Chưa có dữ liệu';
+    root.innerHTML = '<p class="lead">Chưa có dữ liệu mẹo cho môn nào.</p>';
+    return;
+  }
+  var data = TIPS[subject.id] || {};
+  document.title = 'Mẹo học · ' + subject.name;
+  document.getElementById('subjectName').textContent = subject.name;
+  document.getElementById('pageTitle').textContent = 'Mẹo học môn ' + subject.name;
+
+  var h = '';
+  (data.chapters || []).forEach(function(ch){
+    h += '<section class="chapter" id="ch-' + ch.id + '">';
+    h += '<h2 class="ch-title">' + ch.title + '</h2>';
+    h += '<ul class="tips">';
+    (ch.items || []).forEach(function(it){
+      h += '<li class="tip" id="' + it.id + '">';
+      h += '<span class="kw">' + it.keyword + '</span>';
+      h += '<p class="tip-text">' + it.tip + '</p>';
+      h += '<span class="ref">Căn cứ: ' + it.ref + '</span>';
+      h += '</li>';
+    });
+    h += '</ul></section>';
+  });
+  if ((data.numbers || []).length) {
+    h += '<section class="numbers" id="numbers">';
+    h += '<h2 class="ch-title">Số liệu hay quên</h2>';
+    h += '<table class="num-table"><thead><tr><th>Con số</th><th>Nội dung</th><th>Căn cứ</th></tr></thead><tbody>';
+    (data.numbers || []).forEach(function(n){
+      h += '<tr class="num-row" id="' + n.id + '"><td class="val">' + n.value + '</td><td class="label">' + n.label + '</td><td class="ref">' + n.ref + '</td></tr>';
+    });
+    h += '</tbody></table></section>';
+  }
+  root.innerHTML = h;
+})();
+</script>
+</body>
+</html>

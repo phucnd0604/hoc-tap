@@ -4,5 +4,6 @@
 // Môn có chế độ Ngắn (bản rút gọn): thêm trường short: { id, src } trỏ tới dữ liệu rút gọn.
 window.SUBJECTS = [
   { id: "luat-ck", name: "Luật Chứng khoán & TTCK", src: "LUT/cards.js",
-    short: { id: "luat-ck-rut-gon", src: "LUT/cards-rut-gon.js" } }
+    short: { id: "luat-ck-rut-gon", src: "LUT/cards-rut-gon.js" },
+    tips: { src: "LUT/tips.js" } }
 ];
