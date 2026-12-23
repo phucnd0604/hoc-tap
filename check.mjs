@@ -803,6 +803,23 @@ async function pageSuite() {
       'rightAngle=' + Math.round(dragRightSigned) + ' rightOrigin=' + Math.round(dragRightOrigin) + '/' + dragWidth +
       ' leftAngle=' + Math.round(dragLeftSigned) + ' leftOrigin=' + Math.round(dragLeftOrigin));
 
+    await resetNav();
+    const edgeEl = document.getElementById('edgeShadow');
+    pe(swipe, 'pointerdown', cx2, cy2);
+    pe(swipe, 'pointermove', cx2 + 35, cy2);
+    await wait(20);
+    const shadowSmall = edgeEl ? parseFloat(getComputedStyle(edgeEl).opacity) : 0;
+    for (const step of [75, 115, 150]) { pe(swipe, 'pointermove', cx2 + step, cy2); await wait(20); }
+    const shadowFar = edgeEl ? parseFloat(getComputedStyle(edgeEl).opacity) : 0;
+    const shadowEdge = edgeEl ? (edgeEl.classList.contains('right') ? 'right' : edgeEl.classList.contains('left') ? 'left' : '') : '';
+    pe(swipe, 'pointercancel', cx2 + 150, cy2);
+    await wait(80);
+    const shadowAfter = edgeEl ? parseFloat(getComputedStyle(edgeEl).opacity) : 0;
+    ok('page turn hinge edge shadow follows drag progress',
+      !!edgeEl && shadowSmall > 0 && shadowFar > shadowSmall && shadowFar <= 1 &&
+      shadowEdge === 'right' && shadowAfter === 0,
+      'small=' + shadowSmall + ' far=' + shadowFar + ' edge=' + shadowEdge + ' after=' + shadowAfter);
+
     const navProbes = [];
     const swipeDriver = function(dir){
       let active = false;
@@ -835,6 +852,9 @@ async function pageSuite() {
       const duringAngle = turnDeg(swipe);
       const duringSigned = turnSignedDeg(swipe);
       const duringOrigin = turnOriginX(swipe);
+      const duringShadeEl = document.getElementById('edgeShadow');
+      const duringShadow = duringShadeEl ? parseFloat(getComputedStyle(duringShadeEl).opacity) : 0;
+      const duringShadowEdge = duringShadeEl ? (duringShadeEl.classList.contains('right') ? 'right' : duringShadeEl.classList.contains('left') ? 'left' : '') : '';
       const duringUnder = (els.under.textContent || '').replace(/\s+/g, ' ').trim().includes(targetTxt);
       await driver(false);
       await waitIdle();
@@ -845,6 +865,7 @@ async function pageSuite() {
         !card.classList.contains('flipped') && cardAngle < 1 && frontTxt.includes(targetTxt) &&
         (els.under.textContent || '').trim() === '';
       navProbes.push({ name: name, dir: dir, pass: pass, duringSigned: duringSigned, duringOrigin: duringOrigin,
+        duringShadow: duringShadow, duringShadowEdge: duringShadowEdge,
         detail: name + ': angle=' + Math.round(duringAngle) + ' signed=' + Math.round(duringSigned) + ' origin=' + Math.round(duringOrigin) +
           ' under=' + duringUnder + ' idx=' + state.idx + '/' + expIdx +
           ' flipped=' + card.classList.contains('flipped') + ' cardAngle=' + Math.round(cardAngle) + ' front=' + frontTxt.includes(targetTxt) });
@@ -864,6 +885,11 @@ async function pageSuite() {
         return p.dir > 0 ? p.duringSigned > 5 && p.duringOrigin > w * 0.75 : p.duringSigned < -5 && p.duringOrigin < w * 0.25;
       }),
       navProbes.map(function(p){ return p.name + ':' + Math.round(p.duringSigned) + '/' + Math.round(p.duringOrigin); }).join(' | '));
+    ok('page turn hinge edge shadow follows navigation direction',
+      navProbes.length === 6 && navProbes.every(function(p){
+        return p.duringShadow > 0 && p.duringShadow <= 1 && p.duringShadowEdge === (p.dir > 0 ? 'right' : 'left');
+      }),
+      navProbes.map(function(p){ return p.name + ':' + p.duringShadow + '/' + p.duringShadowEdge; }).join(' | '));
 
     await resetNav();
     const progressKeyNav = 'fc:' + state.id + ':progress:v1';
