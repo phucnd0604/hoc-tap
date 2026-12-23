@@ -33,7 +33,7 @@ other key above is unchanged.
 
 - Spec: one GitHub Issue with label `pnd-sdd:spec`, titled per `title_format` (`[<slug>] SPC-<yyyy-mm-dd>: <title>`). Never copy into `docs/features/`.
 - Spec approval: add label `pnd-sdd:approved` and comment 'approved by <user>'.
-- Ticket: Issue with label `pnd-sdd:ticket`; body carries 'spec: #<n>' and 'blocked_by: #<n>, #<n>'.
+- Ticket: Issue with label `pnd-sdd:ticket`; body carries 'spec: [<slug>: SPC-<yyyy-mm-dd> (#<n>)](<url>)' and 'blocked_by: [<slug>: T-<nn> (#<n>)](<url>), ...' (or 'blocked_by: none'). Never bare '#<n>'.
 - A blocker is open while its issue is not closed.
 - Create ticket: `gh issue create --repo phucnd0604/hoc-tap --label pnd-sdd:ticket --title '<title_format>' --body-file -` (default '[<slug>] <id>: <title>')
 - Plan: write local `.pnd-sdd/plans/<slug>-<ticket-id>-plan.md` and post the plan content as a comment on the ticket; approval = label `pnd-sdd:plan-approved` + comment 'plan approved by <user>'.
