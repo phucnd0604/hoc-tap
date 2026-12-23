@@ -256,6 +256,174 @@ window.TIPS_DATA["luat-ck"] = {
           ref: "slide 20, 21 · Điều 10, Điều 11 Thông tư 120/2020/TT-BTC"
         }
       ]
+    },
+    {
+      id: "cd7",
+      title: "CD7 · Đăng ký, lưu ký, bù trừ và thanh toán chứng khoán",
+      items: [
+        {
+          id: "tip-cd7-1",
+          keyword: "Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam: Nhà nước nắm trên 50%",
+          tip: "Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam là doanh nghiệp thành lập theo Luật Chứng khoán và Luật Doanh nghiệp, do Nhà nước nắm giữ trên 50% vốn điều lệ hoặc tổng số cổ phần có quyền biểu quyết — cùng công thức sở hữu như Sở Giao dịch Chứng khoán Việt Nam.",
+          ref: "slide 4–6 (bản 2024) · Điều 54 Luật Chứng khoán 2019"
+        },
+        {
+          id: "tip-cd7-2",
+          keyword: "Thành viên bù trừ trực tiếp 1.000 / 250 tỷ – thành viên bù trừ chung 7.000 / 900 tỷ",
+          tip: "Thành viên bù trừ trực tiếp: vốn điều lệ, vốn chủ sở hữu tối thiểu 1.000 tỷ đồng nếu là ngân hàng thương mại, chi nhánh ngân hàng nước ngoài; 250 tỷ đồng nếu là công ty chứng khoán. Thành viên bù trừ chung: 7.000 tỷ đồng (ngân hàng) hoặc 900 tỷ đồng (công ty chứng khoán).",
+          ref: "slide 10, 12, 19–24 (bản 2024) · Điều 151 Nghị định 155/2020/NĐ-CP"
+        },
+        {
+          id: "tip-cd7-3",
+          keyword: "Một nhà đầu tư – một tài khoản lưu ký tại mỗi thành viên lưu ký",
+          tip: "Tại mỗi thành viên lưu ký, nhà đầu tư mở một tài khoản lưu ký chứng khoán, trừ trường hợp luật định riêng: công ty chứng khoán nước ngoài được mở 2 tài khoản tách biệt (cho chính mình và cho khách hàng); doanh nghiệp bảo hiểm mở 2 tài khoản theo nguồn vốn.",
+          ref: "slide 27–30, 65–68 (bản 09.2025) · Điều 14 Thông tư 119/2020/TT-BTC"
+        },
+        {
+          id: "tip-cd7-4",
+          keyword: "Thanh toán T+2 cổ phiếu, chứng chỉ quỹ – T+1 trái phiếu doanh nghiệp niêm yết",
+          tip: "Ngày thanh toán của giao dịch cổ phiếu, chứng chỉ quỹ là T+2; trái phiếu doanh nghiệp niêm yết hiện hành là T+1. Tiền và chứng khoán về tài khoản nhà đầu tư vào đúng ngày thanh toán — nhớ \"cổ phiếu chờ 2 ngày, trái phiếu 1 ngày\".",
+          ref: "slide 83, 84 (bản 09.2025) · Thông tư 145/2026/TT-BTC và quy chế nghiệp vụ của Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam"
+        },
+        {
+          id: "tip-cd7-5",
+          keyword: "Hai mốc giờ: 10 giờ 45 ngày T+2 tiền đủ – 14 giờ 45 ngày T+1 vay chứng khoán xong",
+          tip: "Thành viên lưu ký phải có đủ tiền chậm nhất 10 giờ 45 ngày thanh toán T+2; nếu thiếu chứng khoan thì phải đi vay và vay xong chậm nhất 14 giờ 45 ngày T+1 — không kịp thì giao dịch bị lùi thanh toán tối đa 3 ngày giao dịch.",
+          ref: "slide 83, 84 (bản 09.2025) · Điều 28 Thông tư 145/2026/TT-BTC"
+        },
+        {
+          id: "tip-cd7-6",
+          keyword: "Quỹ hỗ trợ thanh toán đóng góp lũy kế tối đa 15–20 tỷ đồng",
+          tip: "Trước đối tác bù trừ trung tâm, quỹ hỗ trợ thanh toán do thành viên lưu ký đóng góp: mức cố định ban đầu 120 triệu đồng, hằng năm 0,01% giá trị giao dịch được thanh toán (tối đa 2,5 tỷ đồng/năm), lũy kế tối đa 15 tỷ đồng với thành viên lưu ký là ngân hàng, 20 tỷ đồng với thành viên khác.",
+          ref: "slide 32–34 (bản rà soát Thông tư 145) · Điều 35 Thông tư 119/2020/TT-BTC"
+        }
+      ]
+    },
+    {
+      id: "cd8",
+      title: "CD8 · Công bố thông tin trên thị trường chứng khoán",
+      items: [
+        {
+          id: "tip-cd8-1",
+          keyword: "Bộ bốn thời hạn công bố định kỳ: 90 – 110 – 21 – 45 ngày",
+          tip: "Báo cáo tài chính năm chậm nhất 90 ngày kể từ kết thúc năm tài chính (quy định gia hạn đã bỏ); báo cáo thường niên chậm nhất 20 ngày sau ngày công bố báo cáo tài chính năm nhưng không quá 110 ngày; tài liệu họp Đại hội đồng cổ đông thường niên tối thiểu 21 ngày trước ngày khai mạc; báo cáo tài chính bán niên không quá 45 ngày (tổ chức niêm yết, công ty đại chúng quy mô lớn).",
+          ref: "slide 18, 19, 28, 29 · Thông tư 96/2020/TT-BTC"
+        },
+        {
+          id: "tip-cd8-2",
+          keyword: "Thời hạn 24 giờ: bất thường và theo yêu cầu",
+          tip: "Sự kiện bất thường trong danh mục phải công bố trong 24 giờ kể từ khi xảy ra; thông tin theo yêu cầu của Ủy ban Chứng khoán Nhà nước, Sở giao dịch chứng khoán cũng trong 24 giờ kể từ khi nhận yêu cầu.",
+          ref: "slide 22–27 · khoản 1 Điều 11 và quy định công bố theo yêu cầu Thông tư 96/2020/TT-BTC"
+        },
+        {
+          id: "tip-cd8-3",
+          keyword: "Cổ đông lớn từ 5% – thay đổi qua ngưỡng 1% báo cáo 5 ngày làm việc",
+          tip: "Cổ đông lớn là cổ đông sở hữu từ 5% số cổ phiếu có quyền biểu quyết trở lên. Khi trở thành, không còn là cổ đông lớn hoặc thay đổi qua các ngưỡng 1%: công bố thông tin và báo cáo trong 5 ngày làm việc kể từ ngày có sự thay đổi.",
+          ref: "slide 36, 37 · khoản 18 Điều 4 Luật Chứng khoán 2019 · Thông tư 96/2020/TT-BTC"
+        },
+        {
+          id: "tip-cd8-4",
+          keyword: "Người nội bộ: báo trước 3 ngày làm việc – kết quả 5 ngày làm việc",
+          tip: "Người nội bộ, người có liên quan dự kiến giao dịch trong ngày từ 50 triệu đồng trở lên (hoặc trong tháng từ 200 triệu đồng trở lên): công bố trước tối thiểu 3 ngày làm việc; sau đó công bố kết quả trong 5 ngày làm việc kể từ ngày hoàn tất giao dịch.",
+          ref: "slide 39–42 · Thông tư 96/2020/TT-BTC"
+        },
+        {
+          id: "tip-cd8-5",
+          keyword: "Ngưỡng sự kiện 15% và 10% tổng tài sản",
+          tip: "Công ty đại chúng: mua, bán tài sản hoặc giao dịch lớn hơn 15% tổng tài sản là sự kiện bất thường. Tổ chức niêm yết, công ty đại chúng quy mô lớn: ngưỡng hạ xuống 10% trở lên. Mua lại cổ phiếu làm giảm tài sản trên 10% thì trong 15 ngày phải thông báo chủ nợ và công bố.",
+          ref: "slide 24–26, 31, 32, 17, 20, 21 · Thông tư 96/2020/TT-BTC"
+        },
+        {
+          id: "tip-cd8-6",
+          keyword: "Công ty đại chúng quy mô lớn: vốn góp từ 120 tỷ đồng",
+          tip: "Bắt đầu nghĩa vụ công bố như tổ chức niêm yết kể từ thời điểm có vốn góp của chủ sở hữu từ 120 tỷ đồng trở lên tại báo cáo tài chính năm gần nhất đã kiểm toán.",
+          ref: "slide 28–33 · Thông tư 96/2020/TT-BTC"
+        }
+      ]
+    },
+    {
+      id: "cd9",
+      title: "CD9 · Giám sát, thanh tra và xử lý vi phạm",
+      items: [
+        {
+          id: "tip-cd9-1",
+          keyword: "Giám sát thị trường ba cấp từ năm 2021",
+          tip: "Ủy ban Chứng khoán Nhà nước giám sát toàn thị trường; Sở giao dịch chứng khoán giám sát hoạt động giao dịch; Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam giám sát đăng ký, lưu ký, bù trừ, thanh toán và tỷ lệ sở hữu nước ngoài. Trước năm 2021 chỉ có hai cấp.",
+          ref: "slide 19, 20 (bản 05.2026) · Điều 9, Điều 46, Điều 55, Điều 89, Điều 116 Luật Chứng khoán 2019"
+        },
+        {
+          id: "tip-cd9-2",
+          keyword: "Mức phạt tối đa Điều 132: 10 lần khoản thu và 3 tỷ đồng",
+          tip: "Thao túng thị trường, sử dụng thông tin nội bộ: phạt tối đa 10 lần khoản thu trái pháp luật đối với tổ chức, 5 lần đối với cá nhân. Hành vi vi phạm khác: tối đa 3 tỷ đồng đối với tổ chức, 1,5 tỷ đồng đối với cá nhân.",
+          ref: "slide 53, 57 (bản 05.2026) · Điều 132 Luật Chứng khoán 2019 · Điều 42 Nghị định 156/2020/NĐ-CP"
+        },
+        {
+          id: "tip-cd9-3",
+          keyword: "Thời hiệu xử phạt 2 năm – thời hạn truy cứu trách nhiệm hình sự 10 năm",
+          tip: "Vi phạm hành chính về chứng khoán có thời hiệu xử phạt 2 năm kể từ ngày thực hiện hành vi (đang thực hiện thì tính từ ngày chấm dứt); tội phạm về chứng khoán có thời hạn truy cứu trách nhiệm hình sự 10 năm — cặp số 2 và 10 dễ bẫy nhau.",
+          ref: "slide 46, 53 (bản 05.2026) · Điều 6 Luật Xử lý vi phạm hành chính · Điều 132 Luật Chứng khoán 2019 · Điều 27 Bộ luật Hình sự 2015"
+        },
+        {
+          id: "tip-cd9-4",
+          keyword: "Bốn tội danh Điều 209–212 Bộ luật Hình sự",
+          tip: "Tội thao túng thị trường chứng khoán (Điều 209); tội công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán (Điều 210); tội lợi dụng thông tin nội bộ để giao dịch chứng khoán (Điều 211); tội lạm dụng vị trí, quyền hạn để giao dịch chứng khoán (Điều 212). Pháp nhân thương mại phạt tiền tối đa 10 tỷ đồng; tù có thời hạn tối đa 7 năm (riêng Điều 209 là 5 năm).",
+          ref: "slide 17–21 (bản 2022) · Điều 209, Điều 210, Điều 211, Điều 212; Điều 27 Bộ luật Hình sự 2015"
+        },
+        {
+          id: "tip-cd9-5",
+          keyword: "Thẩm quyền xử phạt mới: Chánh Thanh tra 2,4 tỷ – Trưởng đoàn thanh tra 1,5 tỷ",
+          tip: "Theo Nghị định 306/2025/NĐ-CP: Chánh Thanh tra Chứng khoán Nhà nước, Giám đốc Sở Tài chính, Trưởng đoàn kiểm tra phạt tối đa 2,4 tỷ đồng (tổ chức) / 1,2 tỷ đồng (cá nhân); Trưởng đoàn thanh tra tối đa 1,5 tỷ đồng / 750 triệu đồng; Chủ tịch Ủy ban Chứng khoán Nhà nước và Chủ tịch Ủy ban nhân dân cấp tỉnh phạt đến mức tối đa của lĩnh vực.",
+          ref: "slide 54–56 · Điều 4, Điều 47 Nghị định 156/2020/NĐ-CP (sửa đổi bởi Nghị định 128/2021/NĐ-CP, Nghị định 306/2025/NĐ-CP)"
+        },
+        {
+          id: "tip-cd9-6",
+          keyword: "Hình thức bổ sung và biện pháp khắc phục: đình chỉ 1 đến 24 tháng",
+          tip: "Đình chỉ hoạt động giao dịch chứng khoán, hoạt động kinh doanh dịch vụ chứng khoán, chào mua công khai có thời hạn từ 1 tháng đến 24 tháng; tước quyền sử dụng giấy chứng nhận đăng ký hoạt động văn phòng đại diện, chứng chỉ hành nghề chứng khoán cũng từ 1 đến 24 tháng.",
+          ref: "slide 50–52 (bản 05.2026) · Nghị định 156/2020/NĐ-CP (sửa đổi theo Nghị định 128/2021/NĐ-CP, Nghị định 306/2025/NĐ-CP)"
+        }
+      ]
+    },
+    {
+      id: "cd10",
+      title: "CD10 · Tranh chấp và bồi thường thiệt hại",
+      items: [
+        {
+          id: "tip-cd10-1",
+          keyword: "Bốn cơ chế giải quyết tranh chấp: thương lượng – hòa giải – trọng tài – tòa án",
+          tip: "Quyền, lợi ích hợp pháp bị xâm phạm hoặc phát sinh tranh chấp trong hoạt động chứng khoán được giải quyết bằng thương lượng, hòa giải, trọng tài hoặc tòa án — đúng bốn con đường tại khoản 1 Điều 133.",
+          ref: "slide 25, 26, 58 · khoản 1 Điều 133 Luật Chứng khoán 2019"
+        },
+        {
+          id: "tip-cd10-2",
+          keyword: "Bộ ba Điều 584 – 585 – 589 Bộ luật Dân sự",
+          tip: "Điều 584: căn cứ phát sinh trách nhiệm bồi thường (hành vi trái pháp luật, thiệt hại thực tế, mối quan hệ nhân quả). Điều 585: nguyên tắc bồi thường toàn bộ và kịp thời. Điều 589: thiệt hại do xâm phạm tài sản gồm tài sản bị mất, bị hủy hoại, lợi ích gắn liền với việc sử dụng tài sản, chi phí ngăn chặn, hạn chế thiệt hại.",
+          ref: "slide 23, 32 (bản 2022) · Điều 584, Điều 585, Điều 589 Bộ luật Dân sự 2015 · khoản 2 Điều 133 Luật Chứng khoán 2019"
+        },
+        {
+          id: "tip-cd10-3",
+          keyword: "Khiếu nại hành chính: thời hiệu 90 ngày – giải quyết lần đầu 30 ngày",
+          tip: "Thời hiệu khiếu nại 90 ngày kể từ ngày nhận được hoặc biết được quyết định hành chính, hành vi hành chính. Thụ lý trong 7 ngày làm việc (Luật 136/2025/QH15 thay mốc 10 ngày); giải quyết lần đầu không quá 30 ngày, phức tạp 45 ngày; khiếu nại lần hai trong 30 ngày (vùng sâu, vùng xa 45 ngày).",
+          ref: "slide 62, 63, 66–69 · Điều 9, Điều 27–42 Luật Khiếu nại 2011 (sửa đổi bởi Luật 136/2025/QH15)"
+        },
+        {
+          id: "tip-cd10-4",
+          keyword: "Tố cáo: giải quyết 30 ngày, mỗi lần gia hạn thêm 30 ngày",
+          tip: "Tổng thời hạn giải quyết tố cáo không quá 30 ngày kể từ ngày thụ lý; vụ việc phức tạp gia hạn một lần không quá 30 ngày; đặc biệt phức tạp gia hạn hai lần, mỗi lần không quá 30 ngày. Thông báo việc thụ lý cho người tố cáo trong 5 ngày làm việc.",
+          ref: "slide 66, 67 (bản 05.2026) · Điều 29, Điều 30, Điều 42, Điều 43 Luật Tố cáo 2018"
+        },
+        {
+          id: "tip-cd10-5",
+          keyword: "Hết khiếu nại lần hai chưa thỏa đáng thì khởi kiện ra Tòa án",
+          tip: "Hết thời hạn giải quyết lần một, lần hai mà khiếu nại không được giải quyết hoặc không đồng ý với quyết định giải quyết thì có quyền khởi kiện vụ án hành chính tại Tòa án theo pháp luật về tố tụng hành chính.",
+          ref: "slide 66–69 (bản 10.2026) · Điều 42 Luật Khiếu nại 2011"
+        },
+        {
+          id: "tip-cd10-6",
+          keyword: "Khiếu nại của khách hàng công ty chứng khoán: tổ chức tự giải quyết",
+          tip: "Đây là khiếu nại của khách hàng do chính tổ chức kinh doanh chứng khoán giải quyết, không phải khiếu nại hành chính: công ty chứng khoán phải có bộ phận chuyên trách tiếp nhận, giải quyết; với công ty quản lý quỹ, tranh chấp trước hết qua thương lượng, hòa giải, không thỏa thuận thì đưa ra tòa án hoặc tổ chức có thẩm quyền.",
+          ref: "slide 68, 69 (bản 05.2026) · khoản 11 Điều 4, khoản 6 Điều 14 Thông tư 121/2020/TT-BTC · Điều 97 Thông tư 99/2020/TT-BTC"
+        }
+      ]
     }
   ],
   numbers: []
