@@ -240,8 +240,14 @@ async function pageSuite() {
     ok('drag no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth,
       document.documentElement.scrollWidth + ' vs ' + window.innerWidth);
     ok('drag applies transform', /translateX/.test(swipe.style.transform), swipe.style.transform);
-    els.swipe.style.transform = '';
+    settle();
     resetUnder();
+    const dragCleanOk = els.swipe.style.transform === '' && els.swipe.style.transformOrigin === '' &&
+      els.edgeShadow.style.opacity === '0' && !els.edgeShadow.classList.contains('left') && !els.edgeShadow.classList.contains('right') &&
+      (els.under.textContent || '').trim() === '' && els.under.style.transform === '';
+    ok('drag cleanup clears transform origin and hinge shadow', dragCleanOk,
+      'transformOrigin=' + els.swipe.style.transformOrigin + ' shadowOpacity=' + els.edgeShadow.style.opacity +
+      ' shadowClass=' + els.edgeShadow.className + ' under=' + (els.under.textContent || '').trim().slice(0, 20));
 
     state.deck.push({ id: '__check__', front: '<p class="q">check</p>', back: '<p>check</p>' });
     state.idx = 0;
@@ -1021,7 +1027,7 @@ try {
       const scrollOk = !!opened && !!m && m.listSH > m.listCH;
       log((scrollOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker menu scrolls internally at ' + w + 'x' + h + (m ? ' - ' + m.listSH + ' > ' + m.listCH : ' - no #posList'));
       if (!scrollOk) failed++;
-      const drag = await evalExpr('(function(){ var d = document.documentElement; if (typeof setDragVisual !== "function") return null; setDragVisual(260); var r = { sw: d.scrollWidth, iw: window.innerWidth }; els.swipe.style.transform = ""; resetUnder(); return r; })()');
+      const drag = await evalExpr('(function(){ var d = document.documentElement; if (typeof setDragVisual !== "function") return null; setDragVisual(260); var r = { sw: d.scrollWidth, iw: window.innerWidth }; settle(); resetUnder(); return r; })()');
       const dragOk = !!opened && !!drag && drag.sw <= drag.iw;
       log((dragOk ? '  [PASS] ' : '  [FAIL] ') + 'drag 260px with picker open: no horizontal overflow' + (drag ? ' - ' + drag.sw + ' vs ' + drag.iw : ''));
       if (!dragOk) failed++;
@@ -1033,6 +1039,14 @@ try {
       await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
       await sleep(150);
       await shot('10-flashcards-' + w + 'x' + h + '.png');
+      const turnShotName = '11-page-turn-' + w + 'x' + h + '.png';
+      const turnReady = await evalExpr('(function(){ if (typeof setDragVisual !== "function" || typeof settle !== "function") return null; setDragVisual(180); var swipe = document.getElementById("swipe"); var edge = document.getElementById("edgeShadow"); var tr = getComputedStyle(swipe).transform; var angle = 0; try { var m = new DOMMatrixReadOnly(tr); angle = Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI); } catch(e) { angle = 0; } return { angle: angle, shadow: edge ? parseFloat(getComputedStyle(edge).opacity) : 0, under: (document.getElementById("under").textContent || "").trim().length > 0 }; })()');
+      const turnOk = !!turnReady && turnReady.angle > 5 && turnReady.shadow > 0 && turnReady.under;
+      if (turnOk) { await sleep(100); await shot(turnShotName); }
+      log((turnOk ? '  [PASS] ' : '  [FAIL] ') + 'page-turn QA frame at ' + w + 'x' + h + (turnReady ? ' - ' + JSON.stringify(turnReady) + ' -> ' + turnShotName : ' - no state'));
+      if (!turnOk) failed++;
+      await evalExpr('(function(){ if (typeof settle === "function") settle(); resetUnder(); return true; })()');
+      await sleep(80);
     }
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await sleep(200);
