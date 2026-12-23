@@ -722,6 +722,8 @@ async function hocMeoSuite() {
     ok('tips page resolves subject from registry', !!subject, subject ? subject.name : 'no luat-ck in SUBJECTS');
     const nameEl = document.getElementById('subjectName');
     ok('tips page shows subject name', !!nameEl && !!subject && nameEl.textContent === subject.name, nameEl ? nameEl.textContent : 'no #subjectName');
+    ok('registry declares tips src for luat-ck', !!subject && !!subject.tips && subject.tips.src === 'LUT/tips.js',
+      subject && subject.tips ? 'tips.src=' + subject.tips.src : 'no tips field in registry');
 
     const chapters = document.querySelectorAll('.chapter');
     ok('tips page renders all 10 chapters CD1-CD10', chapters.length === 10, 'rendered=' + chapters.length + ' expected=10');
@@ -954,9 +956,13 @@ try {
   try {
     const lsBefore = await evalExpr('(function(){ try { var o = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o.push(k + "=" + localStorage.getItem(k)); } return o.join("|"); } catch (e) { return "err"; } })()');
     const loadedTips = cdp.waitEvent('Page.loadEventFired', 25000);
-    await cdp.send('Page.navigate', { url: ORIGIN + '/hoc-meo.html' });
+    const navByBtn = await evalExpr('(function(){ var b = document.getElementById("tipsBtn"); if (!b) return false; b.click(); return true; })()');
+    if (!navByBtn) await cdp.send('Page.navigate', { url: ORIGIN + '/hoc-meo.html' });
     await loadedTips;
     await sleep(900);
+    const landedByBtn = navByBtn && await evalExpr('(function(){ return location.pathname.indexOf("/hoc-meo.html") >= 0; })()');
+    log((landedByBtn ? '  [PASS] ' : '  [FAIL] ') + 'flashcards tips button navigates to hoc-meo' + (navByBtn ? '' : ' - no #tipsBtn on flashcards.html'));
+    if (!landedByBtn) failed++;
     const tips = await evalExpr('(' + hocMeoSuite.toString() + ')()');
     for (const r of tips.results) {
       log((r.pass ? '  [PASS] ' : '  [FAIL] ') + r.name + (r.detail ? ' - ' + r.detail : ''));
@@ -970,15 +976,37 @@ try {
     await evalExpr('(function(){ var n = document.getElementById("numbers"); if (n) n.scrollIntoView({ block: "start" }); return !!n; })()');
     await sleep(250);
     await shot('09-tips-numbers.png');
-    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
-    await sleep(300);
-    const tfit = await evalExpr('(function(){ return { sw: document.documentElement.scrollWidth, iw: window.innerWidth }; })()');
-    const tpass = !!tfit && tfit.sw <= tfit.iw + 1;
-    log((tpass ? '  [PASS] ' : '  [FAIL] ') + 'tips page no horizontal overflow at 390x844 - ' + (tfit ? tfit.sw + ' vs ' + tfit.iw : 'no metrics'));
-    if (!tpass) failed++;
-    await shot('08-tips-mobile.png');
+    for (const [w, h] of [[390, 844], [764, 485], [1280, 800]]) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+      await sleep(300);
+      const tfit = await evalExpr('(function(){ return { sw: document.documentElement.scrollWidth, iw: window.innerWidth }; })()');
+      const tpass = !!tfit && tfit.sw <= tfit.iw + 1;
+      log((tpass ? '  [PASS] ' : '  [FAIL] ') + 'tips page no horizontal overflow at ' + w + 'x' + h + ' - ' + (tfit ? tfit.sw + ' vs ' + tfit.iw : 'no metrics'));
+      if (!tpass) failed++;
+      if (w === 390) await shot('08-tips-mobile.png');
+    }
     await cdp.send('Emulation.clearDeviceMetricsOverride');
     await sleep(250);
+    const loadedBack = cdp.waitEvent('Page.loadEventFired', 25000);
+    const backNav = await evalExpr('(function(){ var a = document.getElementById("backBtn"); if (!a) return false; a.click(); return true; })()');
+    if (backNav) {
+      await loadedBack;
+      await sleep(500);
+      const backOk = await evalExpr('(function(){ return location.pathname === "/flashcards.html"; })()');
+      log((backOk ? '  [PASS] ' : '  [FAIL] ') + 'tips back button returns to flashcards');
+      if (!backOk) failed++;
+    } else {
+      log('  [FAIL] tips back button returns to flashcards - no #backBtn');
+      failed++;
+    }
+    // mở trực tiếp URL (không qua trang thẻ) vẫn phải đủ nội dung
+    const loadedDirect = cdp.waitEvent('Page.loadEventFired', 25000);
+    await cdp.send('Page.navigate', { url: ORIGIN + '/hoc-meo.html' });
+    await loadedDirect;
+    await sleep(600);
+    const directOk = await evalExpr('(function(){ return document.querySelectorAll(".chapter").length === 10 && document.querySelectorAll(".tip").length >= 30 && document.querySelectorAll(".num-row").length >= 1 && !!document.getElementById("backBtn"); })()');
+    log((directOk ? '  [PASS] ' : '  [FAIL] ') + 'hoc-meo direct URL has full content without flashcards page');
+    if (!directOk) failed++;
   } catch (err) {
     failed++;
     console.error('  [FAIL] hoc-meo suite: ' + (err && err.message ? err.message : err));
