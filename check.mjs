@@ -709,6 +709,48 @@ async function pageSuite() {
   return { results: results, deck: (typeof state !== 'undefined' ? state.deck.length : -1) };
 }
 
+// ---------- suite chạy trong trang Mẹo học ----------
+async function hocMeoSuite() {
+  const results = [];
+  const ok = (name, pass, detail) => results.push({ name, pass: !!pass, detail: detail === undefined ? '' : String(detail) });
+
+  try {
+    const data = (typeof TIPS_DATA !== 'undefined' && TIPS_DATA && TIPS_DATA['luat-ck']) || null;
+    ok('hoc-meo loads directly with tips data', !!data && Array.isArray(data.chapters),
+      data ? 'chapters=' + data.chapters.length : 'no window.TIPS_DATA["luat-ck"]');
+    const subject = (typeof SUBJECTS !== 'undefined' ? SUBJECTS : []).filter(function(s){ return s.id === 'luat-ck'; })[0] || null;
+    ok('tips page resolves subject from registry', !!subject, subject ? subject.name : 'no luat-ck in SUBJECTS');
+    const nameEl = document.getElementById('subjectName');
+    ok('tips page shows subject name', !!nameEl && !!subject && nameEl.textContent === subject.name, nameEl ? nameEl.textContent : 'no #subjectName');
+
+    const chapters = document.querySelectorAll('.chapter');
+    ok('tips page renders 2 chapters CD1-CD2', chapters.length === 2, 'rendered=' + chapters.length + ' expected=2');
+    const firstTitle = chapters.length ? chapters[0].querySelector('.ch-title') : null;
+    ok('chapter titles carry CD labels', !!firstTitle && /^CD1\b/.test(firstTitle.textContent.replace(/\s+/g, ' ')),
+      firstTitle ? firstTitle.textContent.trim().slice(0, 44) : 'no .ch-title');
+
+    const items = data && Array.isArray(data.chapters) ? data.chapters.reduce(function(n, ch){ return n + (ch.items || []).length; }, 0) : 0;
+    const domItems = document.querySelectorAll('.tip').length;
+    const dataOk = !!(data && data.chapters.every(function(ch){
+      return Array.isArray(ch.items) && ch.items.length >= 3 && ch.items.length <= 6 && ch.items.every(function(it){
+        return it && typeof it.keyword === 'string' && it.keyword.trim() && typeof it.tip === 'string' && it.tip.trim() && typeof it.ref === 'string' && it.ref.trim();
+      });
+    }));
+    ok('every tip item has keyword, tip and non-empty ref', dataOk && domItems === items && items > 0,
+      'domItems=' + domItems + ' dataItems=' + items + ' valid=' + dataOk);
+    const domRefs = Array.prototype.slice.call(document.querySelectorAll('.tip .ref')).filter(function(r){ return r.textContent.trim().length > 3; }).length;
+    ok('rendered tips show their references', domItems > 0 && domRefs === domItems, 'refs=' + domRefs + '/' + domItems);
+
+    const back = document.getElementById('backBtn');
+    ok('back button returns to flashcards',
+      !!back && back.tagName === 'A' && back.getAttribute('href') === 'flashcards.html' && /Quay lại học thẻ/.test(back.textContent),
+      back ? ('href=' + back.getAttribute('href') + ' text=' + back.textContent.trim().slice(0, 30)) : 'no #backBtn');
+  } catch (err) {
+    results.push({ name: 'hoc-meo suite crashed', pass: false, detail: String((err && err.stack) || err) });
+  }
+  return { results: results };
+}
+
 let failed = 0;
 try {
   const suite = await evalExpr('(' + pageSuite.toString() + ')()');
@@ -896,6 +938,37 @@ try {
   await shot('05-print.png');
   await cdp.send('Emulation.setEmulatedMedia', { media: '' });
   await cdp.send('Emulation.clearDeviceMetricsOverride');
+
+  // ===== Trang Mẹo học (hoc-meo.html) — mở trực tiếp URL, không qua trang thẻ =====
+  try {
+    const lsBefore = await evalExpr('(function(){ try { var o = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o.push(k + "=" + localStorage.getItem(k)); } return o.join("|"); } catch (e) { return "err"; } })()');
+    const loadedTips = cdp.waitEvent('Page.loadEventFired', 25000);
+    await cdp.send('Page.navigate', { url: ORIGIN + '/hoc-meo.html' });
+    await loadedTips;
+    await sleep(900);
+    const tips = await evalExpr('(' + hocMeoSuite.toString() + ')()');
+    for (const r of tips.results) {
+      log((r.pass ? '  [PASS] ' : '  [FAIL] ') + r.name + (r.detail ? ' - ' + r.detail : ''));
+      if (!r.pass) failed++;
+    }
+    const lsAfter = await evalExpr('(function(){ try { var o = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o.push(k + "=" + localStorage.getItem(k)); } return o.join("|"); } catch (e) { return "err"; } })()');
+    const lsOk = lsBefore === lsAfter;
+    log((lsOk ? '  [PASS] ' : '  [FAIL] ') + 'tips page writes no localStorage, tracks no progress' + (lsOk ? '' : ' - localStorage changed'));
+    if (!lsOk) failed++;
+    await shot('07-tips.png');
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
+    await sleep(300);
+    const tfit = await evalExpr('(function(){ return { sw: document.documentElement.scrollWidth, iw: window.innerWidth }; })()');
+    const tpass = !!tfit && tfit.sw <= tfit.iw + 1;
+    log((tpass ? '  [PASS] ' : '  [FAIL] ') + 'tips page no horizontal overflow at 390x844 - ' + (tfit ? tfit.sw + ' vs ' + tfit.iw : 'no metrics'));
+    if (!tpass) failed++;
+    await shot('08-tips-mobile.png');
+    await cdp.send('Emulation.clearDeviceMetricsOverride');
+    await sleep(250);
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] hoc-meo suite: ' + (err && err.message ? err.message : err));
+  }
 } catch (err) {
   failed++;
   console.error('  [FAIL] harness: ' + (err && err.message ? err.message : err));
