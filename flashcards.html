@@ -345,10 +345,10 @@ const Anim = {
   out(el, dir){
     if (REDUCED) return Promise.resolve();
     const from = el.style.transform || 'none';
-    el.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+    el.style.transformOrigin = dir > 0 ? 'right center' : 'left center';
     return el.animate([
       { transform: from, opacity: 1 },
-      { transform: 'translateX(' + (dir * 24) + 'px) rotateY(' + (dir * -78) + 'deg)', opacity: .92 }
+      { transform: 'translateX(' + (dir * 24) + 'px) rotateY(' + (dir * 78) + 'deg)', opacity: .92 }
     ], { duration: 320, easing: 'cubic-bezier(.35,0,.75,1)', fill: 'forwards' }).finished.catch(function(){});
   },
   enter(el){
@@ -583,8 +583,8 @@ function setDragVisual(dx){
   const dir = dx > 0 ? 1 : -1;
   const width = els.swipe.offsetWidth || 480;
   const ratio = Math.max(-1, Math.min(1, dx / Math.max(160, width * 0.45)));
-  const angle = -ratio * 78;
-  els.swipe.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+  const angle = ratio * 78;
+  els.swipe.style.transformOrigin = dir > 0 ? 'right center' : 'left center';
   els.swipe.style.transform = 'translateX(' + (dx * 0.12) + 'px) rotateY(' + angle + 'deg)';
   renderUnder(dir);
   const p = Math.min(1, Math.abs(dx) / 220);

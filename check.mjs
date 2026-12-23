@@ -720,6 +720,15 @@ async function pageSuite() {
         return Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI);
       } catch (e) { return NaN; }
     };
+    const turnSignedDeg = function(el){
+      const tr = getComputedStyle(el).transform;
+      if (!tr || tr === 'none') return 0;
+      try {
+        const m = new DOMMatrixReadOnly(tr);
+        return -Math.atan2(m.m13, m.m11) * 180 / Math.PI;
+      } catch (e) { return NaN; }
+    };
+    const turnOriginX = function(el){ return parseFloat(getComputedStyle(el).transformOrigin) || 0; };
     const r2 = swipe.getBoundingClientRect();
     const cx2 = r2.left + r2.width / 2;
     const cy2 = r2.top + r2.height / 2;
@@ -773,6 +782,27 @@ async function pageSuite() {
     ok('short drag returns without navigation', shortOk,
       'idx=' + state.idx + ' swipe=' + swipe.style.transform + ' computed=' + swipeAfterShort + ' under=' + (els.under.textContent || '').trim().slice(0, 20) + ' sameFront=' + (els.front.textContent === frontBeforeShort));
 
+    await resetNav();
+    pe(swipe, 'pointerdown', cx2, cy2);
+    for (const step of [35, 75, 115, 150]) { pe(swipe, 'pointermove', cx2 + step, cy2); await wait(20); }
+    const dragRightSigned = turnSignedDeg(swipe);
+    const dragRightOrigin = turnOriginX(swipe);
+    pe(swipe, 'pointercancel', cx2 + 150, cy2);
+    await wait(80);
+    await resetNav();
+    pe(swipe, 'pointerdown', cx2, cy2);
+    for (const step of [35, 75, 115, 150]) { pe(swipe, 'pointermove', cx2 - step, cy2); await wait(20); }
+    const dragLeftSigned = turnSignedDeg(swipe);
+    const dragLeftOrigin = turnOriginX(swipe);
+    pe(swipe, 'pointercancel', cx2 - 150, cy2);
+    await wait(80);
+    const dragWidth = swipe.offsetWidth;
+    ok('page turn swings with drag direction',
+      dragRightSigned > 5 && dragRightOrigin > dragWidth * 0.75 &&
+      dragLeftSigned < -5 && dragLeftOrigin < dragWidth * 0.25,
+      'rightAngle=' + Math.round(dragRightSigned) + ' rightOrigin=' + Math.round(dragRightOrigin) + '/' + dragWidth +
+      ' leftAngle=' + Math.round(dragLeftSigned) + ' leftOrigin=' + Math.round(dragLeftOrigin));
+
     const navProbes = [];
     const swipeDriver = function(dir){
       let active = false;
@@ -803,6 +833,8 @@ async function pageSuite() {
       await driver(true);
       await wait(90);
       const duringAngle = turnDeg(swipe);
+      const duringSigned = turnSignedDeg(swipe);
+      const duringOrigin = turnOriginX(swipe);
       const duringUnder = (els.under.textContent || '').replace(/\s+/g, ' ').trim().includes(targetTxt);
       await driver(false);
       await waitIdle();
@@ -812,8 +844,9 @@ async function pageSuite() {
       const pass = duringAngle > 3 && duringUnder && state.idx === expIdx && state.flipped === false &&
         !card.classList.contains('flipped') && cardAngle < 1 && frontTxt.includes(targetTxt) &&
         (els.under.textContent || '').trim() === '';
-      navProbes.push({ name: name, pass: pass,
-        detail: name + ': angle=' + Math.round(duringAngle) + ' under=' + duringUnder + ' idx=' + state.idx + '/' + expIdx +
+      navProbes.push({ name: name, dir: dir, pass: pass, duringSigned: duringSigned, duringOrigin: duringOrigin,
+        detail: name + ': angle=' + Math.round(duringAngle) + ' signed=' + Math.round(duringSigned) + ' origin=' + Math.round(duringOrigin) +
+          ' under=' + duringUnder + ' idx=' + state.idx + '/' + expIdx +
           ' flipped=' + card.classList.contains('flipped') + ' cardAngle=' + Math.round(cardAngle) + ' front=' + frontTxt.includes(targetTxt) });
     };
     await runNavProbe('swipe-next', 1, swipeDriver(1));
@@ -825,6 +858,12 @@ async function pageSuite() {
     ok('swipe, buttons and arrow keys use page turn',
       navProbes.length === 6 && navProbes.every(function(p){ return p.pass; }),
       navProbes.map(function(p){ return p.detail; }).join(' | '));
+    ok('page turn navigation swings with direction',
+      navProbes.length === 6 && navProbes.every(function(p){
+        const w = swipe.offsetWidth;
+        return p.dir > 0 ? p.duringSigned > 5 && p.duringOrigin > w * 0.75 : p.duringSigned < -5 && p.duringOrigin < w * 0.25;
+      }),
+      navProbes.map(function(p){ return p.name + ':' + Math.round(p.duringSigned) + '/' + Math.round(p.duringOrigin); }).join(' | '));
 
     await resetNav();
     const progressKeyNav = 'fc:' + state.id + ':progress:v1';
