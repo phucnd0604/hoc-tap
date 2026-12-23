@@ -724,7 +724,7 @@ async function hocMeoSuite() {
     ok('tips page shows subject name', !!nameEl && !!subject && nameEl.textContent === subject.name, nameEl ? nameEl.textContent : 'no #subjectName');
 
     const chapters = document.querySelectorAll('.chapter');
-    ok('tips page renders 2 chapters CD1-CD2', chapters.length === 2, 'rendered=' + chapters.length + ' expected=2');
+    ok('tips page renders all 10 chapters CD1-CD10', chapters.length === 10, 'rendered=' + chapters.length + ' expected=10');
     const firstTitle = chapters.length ? chapters[0].querySelector('.ch-title') : null;
     ok('chapter titles carry CD labels', !!firstTitle && /^CD1\b/.test(firstTitle.textContent.replace(/\s+/g, ' ')),
       firstTitle ? firstTitle.textContent.trim().slice(0, 44) : 'no .ch-title');
@@ -745,6 +745,17 @@ async function hocMeoSuite() {
     ok('back button returns to flashcards',
       !!back && back.tagName === 'A' && back.getAttribute('href') === 'flashcards.html' && /Quay lại học thẻ/.test(back.textContent),
       back ? ('href=' + back.getAttribute('href') + ' text=' + back.textContent.trim().slice(0, 30)) : 'no #backBtn');
+
+    const numData = data && Array.isArray(data.numbers) ? data.numbers : [];
+    const numOk = numData.length >= 1 && numData.every(function(n){
+      return n && typeof n.value === 'string' && n.value.trim() && typeof n.label === 'string' && n.label.trim() && typeof n.ref === 'string' && n.ref.trim();
+    });
+    const numSection = document.getElementById('numbers');
+    const numRows = document.querySelectorAll('.num-row').length;
+    const afterChapters = !!numSection && chapters.length > 0 && !!(numSection.compareDocumentPosition(chapters[chapters.length - 1]) & Node.DOCUMENT_POSITION_PRECEDING);
+    ok('numbers table has at least 1 full row and renders after chapters',
+      numOk && numRows === numData.length && numRows >= 1 && afterChapters,
+      'rows=' + numRows + ' dataRows=' + numData.length + ' valid=' + numOk + ' afterChapters=' + afterChapters);
   } catch (err) {
     results.push({ name: 'hoc-meo suite crashed', pass: false, detail: String((err && err.stack) || err) });
   }
@@ -956,6 +967,9 @@ try {
     log((lsOk ? '  [PASS] ' : '  [FAIL] ') + 'tips page writes no localStorage, tracks no progress' + (lsOk ? '' : ' - localStorage changed'));
     if (!lsOk) failed++;
     await shot('07-tips.png');
+    await evalExpr('(function(){ var n = document.getElementById("numbers"); if (n) n.scrollIntoView({ block: "start" }); return !!n; })()');
+    await sleep(250);
+    await shot('09-tips-numbers.png');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
     await sleep(300);
     const tfit = await evalExpr('(function(){ return { sw: document.documentElement.scrollWidth, iw: window.innerWidth }; })()');
