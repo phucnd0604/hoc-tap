@@ -194,6 +194,8 @@ async function pageSuite() {
 
     const fit = { sh: document.documentElement.scrollHeight, ih: window.innerHeight, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
     ok('no page vertical scroll', fit.sh <= fit.ih + 1 && fit.sw <= fit.iw, fit.sh + 'x' + fit.sw + ' in ' + fit.ih + 'x' + fit.iw);
+    const fcBg = getComputedStyle(document.body).backgroundImage;
+    ok('flashcards solid paper background', fcBg === 'none', fcBg);
 
     const meta = (typeof SUBJECTS !== 'undefined' ? SUBJECTS : []).filter((s) => s.id === state.id)[0];
     ok('subject name shown', !!meta && document.getElementById('subjectName').textContent === meta.name);
@@ -238,8 +240,14 @@ async function pageSuite() {
     ok('drag no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth,
       document.documentElement.scrollWidth + ' vs ' + window.innerWidth);
     ok('drag applies transform', /translateX/.test(swipe.style.transform), swipe.style.transform);
-    els.swipe.style.transform = '';
+    settle();
     resetUnder();
+    const dragCleanOk = els.swipe.style.transform === '' && els.swipe.style.transformOrigin === '' &&
+      els.edgeShadow.style.opacity === '0' && !els.edgeShadow.classList.contains('left') && !els.edgeShadow.classList.contains('right') &&
+      (els.under.textContent || '').trim() === '' && els.under.style.transform === '';
+    ok('drag cleanup clears transform origin and hinge shadow', dragCleanOk,
+      'transformOrigin=' + els.swipe.style.transformOrigin + ' shadowOpacity=' + els.edgeShadow.style.opacity +
+      ' shadowClass=' + els.edgeShadow.className + ' under=' + (els.under.textContent || '').trim().slice(0, 20));
 
     state.deck.push({ id: '__check__', front: '<p class="q">check</p>', back: '<p>check</p>' });
     state.idx = 0;
@@ -703,6 +711,229 @@ async function pageSuite() {
       await wait(80);
       ok('restore: original mode back to Dài normal flip', document.getElementById('flipWrap').hidden === false && !card.classList.contains('flipped') && state.short === false && state.id === 'luat-ck');
     }
+
+    // ===== Task 2: page-turn gesture, navigation and reduced motion =====
+    const plainText = function(html){
+      const d = document.createElement('div');
+      d.innerHTML = html || '';
+      return (d.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+    const turnDeg = function(el){
+      const tr = getComputedStyle(el).transform;
+      if (!tr || tr === 'none') return 0;
+      try {
+        const m = new DOMMatrixReadOnly(tr);
+        return Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI);
+      } catch (e) { return NaN; }
+    };
+    const turnSignedDeg = function(el){
+      const tr = getComputedStyle(el).transform;
+      if (!tr || tr === 'none') return 0;
+      try {
+        const m = new DOMMatrixReadOnly(tr);
+        return -Math.atan2(m.m13, m.m11) * 180 / Math.PI;
+      } catch (e) { return NaN; }
+    };
+    const turnOriginX = function(el){ return parseFloat(getComputedStyle(el).transformOrigin) || 0; };
+    const r2 = swipe.getBoundingClientRect();
+    const cx2 = r2.left + r2.width / 2;
+    const cy2 = r2.top + r2.height / 2;
+    const resetNav = async function(){
+      for (let i = 0; i < 60 && state.busy; i++) await wait(100);
+      state.idx = 0;
+      state.flipped = false;
+      render(true);
+      settle();
+      resetUnder();
+      await wait(60);
+    };
+
+    await resetNav();
+    const nextCard = state.deck[1 % state.deck.length];
+    const nextSnippet = plainText(nextCard.front).slice(0, 40);
+    const dragAngles = [];
+    let underShowsTarget = false;
+    pe(swipe, 'pointerdown', cx2, cy2);
+    for (const step of [35, 75, 115, 150]) {
+      pe(swipe, 'pointermove', cx2 + step, cy2);
+      await wait(20);
+      dragAngles.push(turnDeg(swipe));
+      if (step === 150) {
+        const csU = getComputedStyle(els.under);
+        const ur = els.under.getBoundingClientRect();
+        const ut = (els.under.textContent || '').replace(/\s+/g, ' ').trim();
+        underShowsTarget = !els.under.hidden && csU.display !== 'none' && csU.visibility !== 'hidden' &&
+          parseFloat(csU.opacity) > 0 && ur.width > 0 && ur.height > 0 && ut.includes(nextSnippet);
+      }
+    }
+    const dragProgressOk = dragAngles.length === 4 && dragAngles.every(function(a){ return Number.isFinite(a); }) &&
+      dragAngles[0] > 1 && dragAngles[0] < dragAngles[1] && dragAngles[1] < dragAngles[2] && dragAngles[2] < dragAngles[3];
+    ok('page turn follows drag progress', dragProgressOk && underShowsTarget,
+      'angles=' + dragAngles.map(function(a){ return Math.round(a * 10) / 10; }).join(',') + ' under=' + underShowsTarget + ' target=' + nextSnippet.slice(0, 20));
+    pe(swipe, 'pointercancel', cx2 + 150, cy2);
+    await wait(80);
+
+    await resetNav();
+    const frontBeforeShort = els.front.textContent;
+    pe(swipe, 'pointerdown', cx2, cy2);
+    pe(swipe, 'pointermove', cx2 + 45, cy2);
+    await wait(35);
+    pe(swipe, 'pointerup', cx2 + 45, cy2);
+    await wait(380);
+    const swipeAfterShort = getComputedStyle(swipe).transform;
+    const shortOk = state.idx === 0 && state.flipped === false && !card.classList.contains('flipped') &&
+      swipe.style.transform === '' && (swipeAfterShort === 'none' || swipeAfterShort === 'matrix(1, 0, 0, 1, 0, 0)') &&
+      (els.under.textContent || '').trim() === '' && els.under.style.transform === '' &&
+      els.front.textContent === frontBeforeShort;
+    ok('short drag returns without navigation', shortOk,
+      'idx=' + state.idx + ' swipe=' + swipe.style.transform + ' computed=' + swipeAfterShort + ' under=' + (els.under.textContent || '').trim().slice(0, 20) + ' sameFront=' + (els.front.textContent === frontBeforeShort));
+
+    await resetNav();
+    pe(swipe, 'pointerdown', cx2, cy2);
+    for (const step of [35, 75, 115, 150]) { pe(swipe, 'pointermove', cx2 + step, cy2); await wait(20); }
+    const dragRightSigned = turnSignedDeg(swipe);
+    const dragRightOrigin = turnOriginX(swipe);
+    pe(swipe, 'pointercancel', cx2 + 150, cy2);
+    await wait(80);
+    await resetNav();
+    pe(swipe, 'pointerdown', cx2, cy2);
+    for (const step of [35, 75, 115, 150]) { pe(swipe, 'pointermove', cx2 - step, cy2); await wait(20); }
+    const dragLeftSigned = turnSignedDeg(swipe);
+    const dragLeftOrigin = turnOriginX(swipe);
+    pe(swipe, 'pointercancel', cx2 - 150, cy2);
+    await wait(80);
+    const dragWidth = swipe.offsetWidth;
+    ok('page turn swings with drag direction',
+      dragRightSigned > 5 && dragRightOrigin > dragWidth * 0.75 &&
+      dragLeftSigned < -5 && dragLeftOrigin < dragWidth * 0.25,
+      'rightAngle=' + Math.round(dragRightSigned) + ' rightOrigin=' + Math.round(dragRightOrigin) + '/' + dragWidth +
+      ' leftAngle=' + Math.round(dragLeftSigned) + ' leftOrigin=' + Math.round(dragLeftOrigin));
+
+    await resetNav();
+    const edgeEl = document.getElementById('edgeShadow');
+    pe(swipe, 'pointerdown', cx2, cy2);
+    pe(swipe, 'pointermove', cx2 + 35, cy2);
+    await wait(20);
+    const shadowSmall = edgeEl ? parseFloat(getComputedStyle(edgeEl).opacity) : 0;
+    for (const step of [75, 115, 150]) { pe(swipe, 'pointermove', cx2 + step, cy2); await wait(20); }
+    const shadowFar = edgeEl ? parseFloat(getComputedStyle(edgeEl).opacity) : 0;
+    const shadowEdge = edgeEl ? (edgeEl.classList.contains('right') ? 'right' : edgeEl.classList.contains('left') ? 'left' : '') : '';
+    pe(swipe, 'pointercancel', cx2 + 150, cy2);
+    await wait(80);
+    const shadowAfter = edgeEl ? parseFloat(getComputedStyle(edgeEl).opacity) : 0;
+    ok('page turn hinge edge shadow follows drag progress',
+      !!edgeEl && shadowSmall > 0 && shadowFar > shadowSmall && shadowFar <= 1 &&
+      shadowEdge === 'right' && shadowAfter === 0,
+      'small=' + shadowSmall + ' far=' + shadowFar + ' edge=' + shadowEdge + ' after=' + shadowAfter);
+
+    const navProbes = [];
+    const swipeDriver = function(dir){
+      let active = false;
+      return async function(phase){
+        if (phase) {
+          pe(swipe, 'pointerdown', cx2, cy2);
+          for (let i = 1; i <= 6; i++) { pe(swipe, 'pointermove', cx2 + dir * i * 30, cy2); await wait(16); }
+          active = true;
+        } else if (active) {
+          pe(swipe, 'pointerup', cx2 + dir * 180, cy2);
+          active = false;
+        }
+      };
+    };
+    const clickDriver = function(id){
+      return async function(phase){ if (phase) document.getElementById(id).click(); };
+    };
+    const keyDriver = function(key){
+      return async function(phase){
+        if (phase) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true }));
+      };
+    };
+    const runNavProbe = async function(name, dir, driver){
+      await resetNav();
+      const expIdx = (0 + dir + state.deck.length) % state.deck.length;
+      const target = state.deck[expIdx];
+      const targetTxt = plainText(target.front).slice(0, 40);
+      await driver(true);
+      await wait(90);
+      const duringAngle = turnDeg(swipe);
+      const duringSigned = turnSignedDeg(swipe);
+      const duringOrigin = turnOriginX(swipe);
+      const duringShadeEl = document.getElementById('edgeShadow');
+      const duringShadow = duringShadeEl ? parseFloat(getComputedStyle(duringShadeEl).opacity) : 0;
+      const duringShadowEdge = duringShadeEl ? (duringShadeEl.classList.contains('right') ? 'right' : duringShadeEl.classList.contains('left') ? 'left' : '') : '';
+      const duringUnder = (els.under.textContent || '').replace(/\s+/g, ' ').trim().includes(targetTxt);
+      await driver(false);
+      await waitIdle();
+      await wait(120);
+      const cardAngle = turnDeg(card);
+      const frontTxt = (els.front.textContent || '').replace(/\s+/g, ' ').trim();
+      const pass = duringAngle > 3 && duringUnder && state.idx === expIdx && state.flipped === false &&
+        !card.classList.contains('flipped') && cardAngle < 1 && frontTxt.includes(targetTxt) &&
+        (els.under.textContent || '').trim() === '';
+      navProbes.push({ name: name, dir: dir, pass: pass, duringSigned: duringSigned, duringOrigin: duringOrigin,
+        duringShadow: duringShadow, duringShadowEdge: duringShadowEdge,
+        detail: name + ': angle=' + Math.round(duringAngle) + ' signed=' + Math.round(duringSigned) + ' origin=' + Math.round(duringOrigin) +
+          ' under=' + duringUnder + ' idx=' + state.idx + '/' + expIdx +
+          ' flipped=' + card.classList.contains('flipped') + ' cardAngle=' + Math.round(cardAngle) + ' front=' + frontTxt.includes(targetTxt) });
+    };
+    await runNavProbe('swipe-next', 1, swipeDriver(1));
+    await runNavProbe('swipe-prev', -1, swipeDriver(-1));
+    await runNavProbe('button-next', 1, clickDriver('next'));
+    await runNavProbe('button-prev', -1, clickDriver('prev'));
+    await runNavProbe('key-right', 1, keyDriver('ArrowRight'));
+    await runNavProbe('key-left', -1, keyDriver('ArrowLeft'));
+    ok('swipe, buttons and arrow keys use page turn',
+      navProbes.length === 6 && navProbes.every(function(p){ return p.pass; }),
+      navProbes.map(function(p){ return p.detail; }).join(' | '));
+    ok('page turn navigation swings with direction',
+      navProbes.length === 6 && navProbes.every(function(p){
+        const w = swipe.offsetWidth;
+        return p.dir > 0 ? p.duringSigned > 5 && p.duringOrigin > w * 0.75 : p.duringSigned < -5 && p.duringOrigin < w * 0.25;
+      }),
+      navProbes.map(function(p){ return p.name + ':' + Math.round(p.duringSigned) + '/' + Math.round(p.duringOrigin); }).join(' | '));
+    ok('page turn hinge edge shadow follows navigation direction',
+      navProbes.length === 6 && navProbes.every(function(p){
+        return p.duringShadow > 0 && p.duringShadow <= 1 && p.duringShadowEdge === (p.dir > 0 ? 'right' : 'left');
+      }),
+      navProbes.map(function(p){ return p.name + ':' + p.duringShadow + '/' + p.duringShadowEdge; }).join(' | '));
+
+    await resetNav();
+    const progressKeyNav = 'fc:' + state.id + ':progress:v1';
+    const savedProgressNav = localStorage.getItem(progressKeyNav);
+    localStorage.setItem(progressKeyNav, '{}');
+    state.known = loadKnown(state.id);
+    state.idx = 0;
+    state.flipped = false;
+    render(true);
+    await wait(80);
+    document.getElementById('mark').click();
+    await wait(80);
+    const markedCardId = state.deck[0].id;
+    const savedAfterMark = localStorage.getItem(progressKeyNav) || '';
+    const knownTextAfterMark = document.getElementById('knownCount').textContent;
+    document.getElementById('next').click();
+    await waitIdle();
+    const savedAfterNext = localStorage.getItem(progressKeyNav) || '';
+    const nextKeepsKnown = state.idx === 1 && savedAfterNext === savedAfterMark && savedAfterNext.includes(markedCardId) &&
+      document.getElementById('knownCount').textContent === knownTextAfterMark &&
+      !document.getElementById('mark').classList.contains('on');
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    await waitIdle();
+    const savedAfterKeyBack = localStorage.getItem(progressKeyNav) || '';
+    const keyBackKeepsKnown = state.idx === 0 && savedAfterKeyBack === savedAfterMark &&
+      savedAfterKeyBack.includes(markedCardId) &&
+      document.getElementById('knownCount').textContent === knownTextAfterMark &&
+      document.getElementById('mark').classList.contains('on');
+    ok('navigation preserves known progress', nextKeepsKnown && keyBackKeepsKnown,
+      'idx=' + state.idx + ' nextSame=' + (savedAfterNext === savedAfterMark) + ' backSame=' + (savedAfterKeyBack === savedAfterMark) +
+      ' hasCard=' + savedAfterKeyBack.includes(markedCardId) + ' count=' + document.getElementById('knownCount').textContent +
+      ' markOn=' + document.getElementById('mark').classList.contains('on'));
+    if (savedProgressNav === null) localStorage.removeItem(progressKeyNav); else localStorage.setItem(progressKeyNav, savedProgressNav);
+    state.known = loadKnown(state.id);
+    state.idx = 0;
+    state.flipped = false;
+    render(true);
+    await waitIdle();
   } catch (err) {
     results.push({ name: 'suite crashed', pass: false, detail: String((err && err.stack) || err) });
   }
@@ -722,6 +953,8 @@ async function hocMeoSuite() {
     ok('tips page resolves subject from registry', !!subject, subject ? subject.name : 'no luat-ck in SUBJECTS');
     const nameEl = document.getElementById('subjectName');
     ok('tips page shows subject name', !!nameEl && !!subject && nameEl.textContent === subject.name, nameEl ? nameEl.textContent : 'no #subjectName');
+    const tipsBg = getComputedStyle(document.body).backgroundImage;
+    ok('tips page solid paper background', tipsBg === 'none', tipsBg);
     ok('registry declares tips src for luat-ck', !!subject && !!subject.tips && subject.tips.src === 'LUT/tips.js',
       subject && subject.tips ? 'tips.src=' + subject.tips.src : 'no tips field in registry');
 
@@ -764,6 +997,13 @@ async function hocMeoSuite() {
   return { results: results };
 }
 
+await mkdir(SHOTS, { recursive: true });
+async function shot(name) {
+  const res = await cdp.send('Page.captureScreenshot', { format: 'png' });
+  await writeFile(join(SHOTS, name), Buffer.from(res.data, 'base64'));
+  log('  [shot] ' + name);
+}
+
 let failed = 0;
 try {
   const suite = await evalExpr('(' + pageSuite.toString() + ')()');
@@ -787,12 +1027,26 @@ try {
       const scrollOk = !!opened && !!m && m.listSH > m.listCH;
       log((scrollOk ? '  [PASS] ' : '  [FAIL] ') + 'card picker menu scrolls internally at ' + w + 'x' + h + (m ? ' - ' + m.listSH + ' > ' + m.listCH : ' - no #posList'));
       if (!scrollOk) failed++;
-      const drag = await evalExpr('(function(){ var d = document.documentElement; if (typeof setDragVisual !== "function") return null; setDragVisual(260); var r = { sw: d.scrollWidth, iw: window.innerWidth }; els.swipe.style.transform = ""; resetUnder(); return r; })()');
+      const drag = await evalExpr('(function(){ var d = document.documentElement; if (typeof setDragVisual !== "function") return null; setDragVisual(260); var r = { sw: d.scrollWidth, iw: window.innerWidth }; settle(); resetUnder(); return r; })()');
       const dragOk = !!opened && !!drag && drag.sw <= drag.iw;
       log((dragOk ? '  [PASS] ' : '  [FAIL] ') + 'drag 260px with picker open: no horizontal overflow' + (drag ? ' - ' + drag.sw + ' vs ' + drag.iw : ''));
       if (!dragOk) failed++;
+      const noHOverflow = !!m && m.sw <= m.iw + 1;
+      const noVScroll = (w === 390 && h === 844) || (w === 764 && h === 485) ? !!m && m.sh <= m.ih + 1 : true;
+      const responsiveOk = noHOverflow && noVScroll;
+      log((responsiveOk ? '  [PASS] ' : '  [FAIL] ') + 'flashcards responsive layout at target sizes at ' + w + 'x' + h + (m ? ' - ' + m.sh + 'x' + m.sw + ' in ' + m.ih + 'x' + m.iw : ' - no metrics'));
+      if (!responsiveOk) failed++;
       await evalExpr('(function(){ var wrap = document.getElementById("posWrap"); if (wrap && wrap.classList.contains("open")) document.getElementById("posBtn").click(); return true; })()');
       await sleep(150);
+      await shot('10-flashcards-' + w + 'x' + h + '.png');
+      const turnShotName = '11-page-turn-' + w + 'x' + h + '.png';
+      const turnReady = await evalExpr('(function(){ if (typeof setDragVisual !== "function" || typeof settle !== "function") return null; setDragVisual(180); var swipe = document.getElementById("swipe"); var edge = document.getElementById("edgeShadow"); var tr = getComputedStyle(swipe).transform; var angle = 0; try { var m = new DOMMatrixReadOnly(tr); angle = Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI); } catch(e) { angle = 0; } return { angle: angle, shadow: edge ? parseFloat(getComputedStyle(edge).opacity) : 0, under: (document.getElementById("under").textContent || "").trim().length > 0 }; })()');
+      const turnOk = !!turnReady && turnReady.angle > 5 && turnReady.shadow > 0 && turnReady.under;
+      if (turnOk) { await sleep(100); await shot(turnShotName); }
+      log((turnOk ? '  [PASS] ' : '  [FAIL] ') + 'page-turn QA frame at ' + w + 'x' + h + (turnReady ? ' - ' + JSON.stringify(turnReady) + ' -> ' + turnShotName : ' - no state'));
+      if (!turnOk) failed++;
+      await evalExpr('(function(){ if (typeof settle === "function") settle(); resetUnder(); return true; })()');
+      await sleep(80);
     }
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await sleep(200);
@@ -910,12 +1164,6 @@ try {
     console.error('  [FAIL] scroll check: ' + (err && err.message ? err.message : err));
   }
 
-  await mkdir(SHOTS, { recursive: true });
-  async function shot(name) {
-    const res = await cdp.send('Page.captureScreenshot', { format: 'png' });
-    await writeFile(join(SHOTS, name), Buffer.from(res.data, 'base64'));
-    log('  [shot] ' + name);
-  }
   await shot('01-front.png');
   await evalExpr('(function(){ document.getElementById("flip").click(); return true; })()');
   await sleep(700);
@@ -948,6 +1196,10 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 764, height: 1600, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
   await sleep(350);
+  const printState = await evalExpr('(function(){ var shown = function(el){ if (!el) return false; var cs = getComputedStyle(el); var r = el.getBoundingClientRect(); return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 0 && r.height > 0; }; var hidden = function(el){ if (!el) return true; var cs = getComputedStyle(el); return cs.display === "none" || cs.visibility === "hidden"; }; return { front: shown(document.getElementById("front")), back: shown(document.getElementById("back")), headerHidden: hidden(document.querySelector("header")), navHidden: hidden(document.querySelector("nav")), hintHidden: hidden(document.getElementById("hint")) }; })()');
+  const printOk = !!printState && printState.front && printState.back && printState.headerHidden && printState.navHidden && printState.hintHidden;
+  log((printOk ? '  [PASS] ' : '  [FAIL] ') + 'print shows both faces without controls' + (printState ? ' - ' + JSON.stringify(printState) : ''));
+  if (!printOk) failed++;
   await shot('05-print.png');
   await cdp.send('Emulation.setEmulatedMedia', { media: '' });
   await cdp.send('Emulation.clearDeviceMetricsOverride');
@@ -984,6 +1236,10 @@ try {
       log((tpass ? '  [PASS] ' : '  [FAIL] ') + 'tips page no horizontal overflow at ' + w + 'x' + h + ' - ' + (tfit ? tfit.sw + ' vs ' + tfit.iw : 'no metrics'));
       if (!tpass) failed++;
       if (w === 390) await shot('08-tips-mobile.png');
+      await evalExpr('(function(){ window.scrollTo(0, 0); return true; })()');
+      await sleep(100);
+      const tipShot = { '390x844': '13', '764x485': '14', '1280x800': '15' }[w + 'x' + h];
+      await shot(tipShot + '-tips-' + w + 'x' + h + '.png');
     }
     await cdp.send('Emulation.clearDeviceMetricsOverride');
     await sleep(250);
@@ -1010,6 +1266,81 @@ try {
   } catch (err) {
     failed++;
     console.error('  [FAIL] hoc-meo suite: ' + (err && err.message ? err.message : err));
+  }
+
+  // ===== Task 2: reduced motion captured at load still navigates =====
+  try {
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    const rmLoaded = cdp.waitEvent('Page.loadEventFired', 25000);
+    await cdp.send('Page.navigate', { url: ORIGIN + '/flashcards.html' });
+    await rmLoaded;
+    await sleep(500);
+    let rmReady = false;
+    for (let i = 0; i < 60 && !rmReady; i++) {
+      rmReady = await evalExpr('(function(){ return typeof state !== "undefined" && !!state.id && state.deck.length > 1; })()');
+      if (!rmReady) await sleep(100);
+    }
+    const rmStart = await evalExpr(`(function(){
+      var card = document.getElementById('card');
+      var swipe = document.getElementById('swipe');
+      var before = state.idx;
+      var len = state.deck.length;
+      var target = state.deck[(before + 1) % len];
+      var tmp = document.createElement('div');
+      tmp.innerHTML = target.front;
+      var snippet = (tmp.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 40);
+      window.__rmCalls = [];
+      window.__rmOrigAnimate = Element.prototype.animate;
+      Element.prototype.animate = function(kf, opts){
+        window.__rmCalls.push(opts && typeof opts.duration === 'number' ? opts.duration : 0);
+        return window.__rmOrigAnimate.apply(this, arguments);
+      };
+      window.__rmProbe = { before: before, len: len, targetIdx: (before + 1) % len, snippet: snippet };
+      return { reduced: REDUCED === true, before: before, len: len, targetIdx: (before + 1) % len, targetSnippet: snippet,
+        cardTransition: getComputedStyle(card).transitionDuration,
+        swipeTransition: getComputedStyle(swipe).transitionDuration };
+    })()`);
+    await evalExpr('(function(){ document.getElementById("next").click(); return true; })()');
+    await sleep(160);
+    const rmAfter = await evalExpr(`(function(){
+      var card = document.getElementById('card');
+      var swipe = document.getElementById('swipe');
+      var front = document.getElementById('front');
+      var under = document.getElementById('under');
+      var p = window.__rmProbe;
+      var tr = getComputedStyle(card).transform;
+      var cardAngle = 0;
+      if (tr && tr !== 'none') {
+        try { var m = new DOMMatrixReadOnly(tr); cardAngle = Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI); }
+        catch (e) { cardAngle = NaN; }
+      }
+      var st = getComputedStyle(swipe).transform;
+      return { idx: state.idx, busy: state.busy, flipped: state.flipped,
+        cardFlipped: card.classList.contains('flipped'), cardAngle: cardAngle,
+        swipeInline: swipe.style.transform, swipeComputed: st, transformOrigin: swipe.style.transformOrigin,
+        underEmpty: (under.textContent || '').trim() === '' && under.style.transform === '',
+        frontHasTarget: (front.textContent || '').replace(/\\s+/g, ' ').trim().includes(p.snippet),
+        animCalls: window.__rmCalls.slice(),
+        activeAnimations: (document.getAnimations ? document.getAnimations().length : 0),
+        swipeAnims: (swipe.getAnimations ? swipe.getAnimations().length : 0) };
+    })()`);
+    const zeroAll = function(v){ return String(v).split(',').every(function(s){ return parseFloat(s) === 0; }); };
+    const rmOk = !!rmStart && rmStart.reduced === true && zeroAll(rmStart.cardTransition) && zeroAll(rmStart.swipeTransition) &&
+      !!rmAfter && rmAfter.idx === rmStart.targetIdx && rmAfter.busy === false && rmAfter.flipped === false &&
+      !rmAfter.cardFlipped && Math.abs(rmAfter.cardAngle) < 1 &&
+      rmAfter.swipeInline === '' && (rmAfter.swipeComputed === 'none' || rmAfter.swipeComputed === 'matrix(1, 0, 0, 1, 0, 0)') &&
+      rmAfter.transformOrigin === '' && rmAfter.underEmpty && rmAfter.frontHasTarget &&
+      rmAfter.animCalls.every(function(d){ return d <= 50; }) &&
+      rmAfter.activeAnimations === 0 && rmAfter.swipeAnims === 0;
+    log((rmOk ? '  [PASS] ' : '  [FAIL] ') + 'reduced motion still navigates' +
+      (rmOk ? ' - ' + JSON.stringify({ reduced: rmStart && rmStart.reduced, idx: rmAfter && rmAfter.idx, cardTransition: rmStart && rmStart.cardTransition, calls: rmAfter && rmAfter.animCalls }) :
+        ' - start=' + JSON.stringify(rmStart) + ' after=' + JSON.stringify(rmAfter)));
+    if (!rmOk) failed++;
+    await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] });
+  } catch (err) {
+    failed++;
+    console.error('  [FAIL] reduced motion still navigates: ' + (err && err.message ? err.message : err));
+    try { await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] }); } catch {}
   }
 } catch (err) {
   failed++;

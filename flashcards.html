@@ -24,6 +24,7 @@
     --line:#DCD3C2; --line-strong:#CFC4B0;
     --radius:14px;
     --shadow-card:0 10px 30px rgba(42,38,32,.09), 0 2px 6px rgba(42,38,32,.04);
+    --edge-shade:rgba(42,38,32,.30);
     --ease-flip:cubic-bezier(.2,.75,.25,1);
     --serif:'Lora',Georgia,'Times New Roman',serif;
   }
@@ -34,9 +35,7 @@
     margin:0; overflow-x:hidden; overscroll-behavior-x:none;
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
     color:var(--ink); height:100vh; height:100dvh; display:flex; flex-direction:column;
-    background:
-      radial-gradient(900px 520px at 12% -12%, #FBF7EC 0%, rgba(251,247,236,0) 60%),
-      var(--bg);
+    background:var(--bg);
   }
   button{font:inherit}
   :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:10px}
@@ -136,14 +135,21 @@
   .under{
     position:absolute; inset:0; border-radius:var(--radius); background:var(--card);
     border:1px solid var(--line); box-shadow:0 8px 20px rgba(42,38,32,.05);
-    transform:translateY(16px) scale(.955); pointer-events:none;
+    transform:translateY(16px) scale(.955); pointer-events:none; overflow:hidden; z-index:0;
   }
   .swipe{
-    position:absolute; inset:0; border-radius:var(--radius);
+    position:absolute; inset:0; border-radius:var(--radius); z-index:1;
     box-shadow:var(--shadow-card); touch-action:pan-y; cursor:grab;
     will-change:transform; user-select:none;
   }
   .swipe.dragging{cursor:grabbing}
+  .edge-shadow{
+    position:absolute; top:6px; bottom:6px; width:20px; border-radius:999px;
+    pointer-events:none; background:var(--edge-shade); filter:blur(8px);
+    opacity:0; z-index:2;
+  }
+  .edge-shadow.left{left:-3px}
+  .edge-shadow.right{right:-3px}
   .card{
     position:absolute; inset:0; border-radius:var(--radius);
     transform-style:preserve-3d; transition:transform .52s var(--ease-flip);
@@ -161,14 +167,16 @@
   .face.back{transform:rotateY(180deg); overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent}
   .face.back::-webkit-scrollbar{width:8px}
   .face.back::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px}
+  .under .under-face{border:0; border-radius:inherit; box-shadow:none; background:transparent; overflow:hidden}
 
-  .q{font-family:var(--serif); font-size:clamp(20px,2.4vw,25px); font-weight:600; line-height:1.42; letter-spacing:0; margin:.3em 0; color:var(--ink)}
-  .back{font-size:clamp(15px,1.7vw,16.5px); line-height:1.7; color:var(--ink)}
-  .back ul{margin:.4em 0 .8em; padding-left:1.15em}
-  .back li{margin:.38em 0}
-  .tag{font-weight:700; color:var(--accent); margin:1.1em 0 .2em; font-size:.98em}
+  .q{font-family:var(--serif); font-size:clamp(21px,2.5vw,27px); font-weight:700; line-height:1.36; letter-spacing:-.005em; margin:.22em 0; color:var(--ink)}
+  .back{font-size:clamp(15px,1.65vw,16.5px); line-height:1.72; color:var(--ink)}
+  .back ul{margin:.55em 0 .95em; padding-left:1.25em}
+  .back li{margin:.46em 0}
+  .back li::marker{color:var(--accent)}
+  .tag{font-weight:700; color:var(--accent); margin:1.35em 0 .45em; font-size:.95em; line-height:1.45; letter-spacing:.005em}
   .tag:first-child{margin-top:0}
-  .src{margin-top:1.3em; padding-top:.85em; border-top:1px dashed var(--line); color:var(--muted-2); font-size:.82em; line-height:1.55}
+  .src{margin-top:1.55em; padding-top:.95em; border-top:1px dashed var(--line); color:var(--muted-2); font-size:.82em; line-height:1.6}
   /* Chế độ ngắn (môn rút gọn): đáp án nằm ngay trên mặt trước, không lật. */
   .face.front.short{justify-content:flex-start}
   .face.front.short .q{font-size:clamp(18px,2vw,22px)}
@@ -217,7 +225,7 @@
     .subject-btn{max-width:60vw; font-size:14px}
   }
   @media (prefers-reduced-motion: reduce){
-    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list, .tips-btn{transition:none}
+    .card, .subject-list, .chev, .act, .subject-btn, .pos-btn, .pos-list, .tips-btn, .swipe, .under, .under .face{transition:none}
   }
   @media (max-height:560px){
     .act{width:48px; height:48px}
@@ -229,7 +237,7 @@
     .q{font-size:clamp(17px,2.2vw,21px)}
   }
   @media print{
-    header, nav, .hint, .under{display:none !important}
+    header, nav, .hint, .under, .edge-shadow{display:none !important}
     html,body{height:auto; overflow:visible}
     body{background:#fff; display:block; min-height:0; height:auto}
     main{display:block; padding:0 16px; overflow:visible}
@@ -288,6 +296,7 @@
         <div class="face front" id="front"></div>
         <div class="face back" id="back"></div>
       </div>
+      <div class="edge-shadow" id="edgeShadow" aria-hidden="true"></div>
     </div>
   </div>
   <div class="hint" id="hint">Kéo để chuyển thẻ · chạm để lật</div>
@@ -331,27 +340,55 @@
 <script>
 // ===== BỘ ANIMATION DÙNG CHUNG (JS) =====
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pageTurnOrigin(dir){ return dir > 0 ? 'right center' : 'left center'; }
+function setTurnShadow(dir, progress){
+  const shade = els.edgeShadow;
+  if (!shade) return;
+  const p = Math.max(0, Math.min(1, progress));
+  shade.classList.toggle('right', dir > 0 && p > 0);
+  shade.classList.toggle('left', dir < 0 && p > 0);
+  shade.style.opacity = String(p * 0.8);
+}
+function clearTurnShadow(){
+  const shade = els.edgeShadow;
+  if (!shade) return;
+  shade.classList.remove('left', 'right');
+  shade.style.opacity = '0';
+}
 const Anim = {
-  flip(cardEl, toBack){ cardEl.classList.toggle('flipped', toBack); },
+  flip(cardEl, toBack){
+    if (REDUCED){
+      cardEl.classList.add('noflip');
+      cardEl.classList.toggle('flipped', toBack);
+      void cardEl.offsetWidth;
+      cardEl.classList.remove('noflip');
+      return;
+    }
+    cardEl.classList.toggle('flipped', toBack);
+  },
   out(el, dir){
-    const w = (el.offsetWidth || 320) + 80;
+    if (REDUCED) return Promise.resolve();
     const from = el.style.transform || 'none';
+    el.style.transformOrigin = pageTurnOrigin(dir);
+    setTurnShadow(dir, 0.9);
     return el.animate([
       { transform: from, opacity: 1 },
-      { transform: 'translateX(' + (dir * w) + 'px) rotate(' + (dir * 16) + 'deg)', opacity: .85 }
-    ], { duration: REDUCED ? 1 : 260, easing: 'cubic-bezier(.35,0,.75,1)', fill: 'forwards' }).finished.catch(function(){});
+      { transform: 'translateX(' + (dir * 24) + 'px) rotateY(' + (dir * 78) + 'deg)', opacity: .92 }
+    ], { duration: 320, easing: 'cubic-bezier(.35,0,.75,1)', fill: 'forwards' }).finished.catch(function(){});
   },
   enter(el){
+    if (REDUCED) return Promise.resolve();
     return el.animate([
       { transform: 'translateY(18px) scale(.96)', opacity: .5 },
       { transform: 'none', opacity: 1 }
-    ], { duration: REDUCED ? 1 : 300, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
+    ], { duration: 300, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
   },
   back(el, from){
+    if (REDUCED) return Promise.resolve();
     return el.animate([
       { transform: from || 'none' },
       { transform: 'none' }
-    ], { duration: REDUCED ? 1 : 220, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
+    ], { duration: 220, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished.catch(function(){});
   },
   pulse(el){
     if (REDUCED) return;
@@ -369,7 +406,7 @@ const loaders = {};
 const state = { id: null, subjectId: null, deck: [], idx: 0, known: {}, flipped: false, busy: false, drag: null, loading: false, short: false };
 
 const $ = function(id){ return document.getElementById(id); };
-const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back'), under:$('under'),
+const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back'), under:$('under'), edgeShadow:$('edgeShadow'),
   pos:$('pos'), knownCount:$('knownCount'),
   subjectWrap:$('subjectWrap'), subjectBtn:$('subjectBtn'), subjectName:$('subjectName'), subjectList:$('subjectList'),
   posWrap:$('posWrap'), posBtn:$('posBtn'), posList:$('posList'),
@@ -488,15 +525,28 @@ function resetFlipInstant(){
   els.card.classList.remove('noflip');
 }
 
+function frontMarkup(c, on){
+  return c ? (on ? c.front + '<div class="short-a">' + c.back + '</div>' : c.front) : '<p class="q">Chưa có thẻ trong môn này.</p>';
+}
+
+function renderUnder(dir){
+  if (state.deck.length < 2){ els.under.innerHTML = ''; return; }
+  const len = state.deck.length;
+  const idx = (state.idx + dir + len) % len;
+  const c = state.deck[idx];
+  const on = shortOn();
+  els.under.innerHTML = '<div class="face front under-face' + (on ? ' short' : '') + '">' + frontMarkup(c, on) + '</div>';
+}
+
 function render(resetFlip){
   const c = current();
   const on = shortOn();
-  els.front.innerHTML = c ? (on ? c.front + '<div class="short-a">' + c.back + '</div>' : c.front) : '<p class="q">Chưa có thẻ trong môn này.</p>';
+  els.front.innerHTML = frontMarkup(c, on);
   els.back.innerHTML = (c && !on) ? c.back : '';
   els.front.classList.toggle('short', on);
   updateMeta();
   applyModeUI();
-  if (resetFlip) resetFlipInstant();
+  if (resetFlip){ resetFlipInstant(); resetUnder(); }
 }
 
 function doFlip(){
@@ -518,22 +568,35 @@ function toggleKnown(){
 function settle(){
   els.swipe.getAnimations().forEach(function(a){ a.cancel(); });
   els.swipe.style.transform = '';
+  els.swipe.style.transformOrigin = '';
+  clearTurnShadow();
+}
+
+function commitNav(dir){
+  settle();
+  state.idx = (state.idx + dir + state.deck.length) % state.deck.length;
+  state.flipped = false;
+  render(true);
 }
 
 function animateNav(dir){
   if (state.busy || state.deck.length < 2) return;
   state.busy = true;
+  if (REDUCED){
+    commitNav(dir);
+    state.busy = false;
+    return;
+  }
+  renderUnder(dir);
   Anim.out(els.swipe, dir).then(function(){
-    settle();
-    state.idx = (state.idx + dir + state.deck.length) % state.deck.length;
-    state.flipped = false;
-    render(true);
+    commitNav(dir);
     return Anim.enter(els.swipe);
   }).then(function(){
     settle();
     state.busy = false;
   }).catch(function(){
     settle();
+    resetUnder();
     state.busy = false;
   });
 }
@@ -542,8 +605,14 @@ function animateNav(dir){
 function currentTransform(){ return els.swipe.style.transform || 'none'; }
 
 function setDragVisual(dx){
-  const rot = Math.max(-12, Math.min(12, dx * 0.05));
-  els.swipe.style.transform = 'translateX(' + dx + 'px) rotate(' + rot + 'deg)';
+  const dir = dx > 0 ? 1 : -1;
+  const width = els.swipe.offsetWidth || 480;
+  const ratio = Math.max(-1, Math.min(1, dx / Math.max(160, width * 0.45)));
+  const angle = ratio * 78;
+  els.swipe.style.transformOrigin = pageTurnOrigin(dir);
+  els.swipe.style.transform = 'translateX(' + (dx * 0.12) + 'px) rotateY(' + angle + 'deg)';
+  setTurnShadow(dir, Math.abs(ratio) * 0.9);
+  renderUnder(dir);
   const p = Math.min(1, Math.abs(dx) / 220);
   els.under.style.transform = 'translateY(' + (16 - 9 * p) + 'px) scale(' + (0.955 + 0.04 * p) + ')';
 }
@@ -551,6 +620,7 @@ function setDragVisual(dx){
 function resetUnder(){
   els.under.style.transition = '';
   els.under.style.transform = '';
+  els.under.innerHTML = '';
 }
 
 els.swipe.addEventListener('pointerdown', function(e){
@@ -576,6 +646,17 @@ window.addEventListener('pointermove', function(e){
   setDragVisual(dx);
 });
 
+function returnSwipe(from){
+  if (REDUCED){
+    settle();
+    resetUnder();
+    return;
+  }
+  els.swipe.style.transform = '';
+  resetUnder();
+  Anim.back(els.swipe, from).then(function(){ settle(); });
+}
+
 function endDrag(e){
   const d = state.drag;
   if (!d || e.pointerId !== d.id) return;
@@ -592,23 +673,16 @@ function endDrag(e){
   }
 
   if (state.deck.length < 2){
-    const from = currentTransform();
-    els.swipe.style.transform = '';
-    Anim.back(els.swipe, from).then(settle);
-    resetUnder();
+    returnSwipe(currentTransform());
     return;
   }
 
   const far = moved > Math.min(120, els.swipe.offsetWidth * 0.28);
   const fast = velocity > 0.6 && moved > 70;
   if (far || fast){
-    resetUnder();
     animateNav(d.dx > 0 ? 1 : -1);
   } else {
-    const from = currentTransform();
-    els.swipe.style.transform = '';
-    Anim.back(els.swipe, from).then(settle);
-    resetUnder();
+    returnSwipe(currentTransform());
   }
 }
 
@@ -618,7 +692,7 @@ window.addEventListener('pointercancel', function(e){
   if (!d || e.pointerId !== d.id) return;
   state.drag = null;
   els.swipe.classList.remove('dragging');
-  els.swipe.style.transform = '';
+  settle();
   resetUnder();
 });
 
