@@ -12,7 +12,7 @@ Bộ thẻ ghi nhớ (vuốt/lật) để ôn môn Luật Chứng khoán và th�
 
 ## Cấu trúc
 
-- `flashcards.html` — app duy nhất (UI + animation kit dùng chung).
+- `flashcards.html` — app chính (UI + animation kit dùng chung); `hoc-meo.html` — trang Mẹo học (nạp `subjects.js` + `<môn>/tips.js`).
 - `subjects.js` — danh sách môn cho dropdown.
 - `<môn>/cards.js` — dữ liệu thẻ của môn (ví dụ `LUT/cards.js`).
 - `check.mjs` — harness kiểm tra bằng Chrome headless.
@@ -25,6 +25,8 @@ Bộ thẻ ghi nhớ (vuốt/lật) để ôn môn Luật Chứng khoán và th�
    ```js
    { id: "id-moi", name: "Tên môn", src: "folder-moi/cards.js" }
    ```
+
+   Môn có mẹo học thì thêm `<môn>/tips.js` (khuôn `LUT/tips.js`) và trường `tips: { src: "folder-moi/tips.js" }`.
 
 3. Mở `flashcards.html` và chọn môn trong dropdown.
 

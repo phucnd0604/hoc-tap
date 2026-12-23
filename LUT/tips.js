@@ -24,7 +24,7 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd1-3",
           keyword: "Phân chia Luật Chứng khoán và Luật Doanh nghiệp",
-          tip: "Chạm đến \"công chúng\" là Luật Chứng khoán: chào bán ra công chúng (cho từ 100 nhà đầu tư trở lên, không kể nhà đầu tư chứng khoán chuyên nghiệp, hoặc cho nhà đầu tư không xác định) hoặc chào bán riêng lẻ cho công ty đại chúng, công ty chứng khoán, công ty quản lý quỹ. Còn lại (chào bán riêng lẻ của tổ chức phát hành thông thường) theo Luật Doanh nghiệp.",
+          tip: "Chạm đến \"công chúng\" là Luật Chứng khoán: chào bán ra công chúng (cho từ 100 nhà đầu tư trở lên, không kể nhà đầu tư chứng khoán chuyên nghiệp, hoặc cho nhà đầu tư không xác định) hoặc chào bán riêng lẻ của công ty đại chúng, công ty chứng khoán, công ty quản lý quỹ. Còn lại (chào bán riêng lẻ của tổ chức phát hành không thuộc nhóm trên) theo Luật Doanh nghiệp.",
           ref: "slide 15 · khoản 19, 20 Điều 4; Điều 14–16, 30, 31 Luật Chứng khoán 2019 · Điều 123–125 Luật Doanh nghiệp 2020"
         },
         {
@@ -77,8 +77,8 @@ window.TIPS_DATA["luat-ck"] = {
         },
         {
           id: "tip-cd2-5",
-          keyword: "Ngưỡng 35% thuộc Hội đồng quản trị – 10% với cổ đông 51% thuộc Đại hội đồng cổ đông",
-          tip: "Giao dịch từ 35% tổng giá trị tài sản trở lên (hoặc lũy kế 12 tháng từ 35% trở lên) với người quản lý, cổ đông sở hữu trên 10% vốn hoặc người có liên quan: Hội đồng quản trị thông qua. Giao dịch vay, bán tài sản lớn hơn 10% tổng giá trị tài sản với cổ đông sở hữu từ 51% trở lên: Đại hội đồng cổ đông chấp thuận.",
+          keyword: "Trên 35% thuộc Đại hội đồng cổ đông – dưới 35% thuộc Hội đồng quản trị",
+          tip: "Giao dịch từ 35% tổng giá trị tài sản trở lên (hoặc lũy kế 12 tháng từ 35% trở lên) với thành viên Hội đồng quản trị, thành viên Ban kiểm soát, Giám đốc, Tổng giám đốc, người quản lý khác, cổ đông sở hữu trên 10% vốn cổ phần phổ thông và người có liên quan của họ: phải được Đại hội đồng cổ đông chấp thuận; giao dịch dưới 35% do Hội đồng quản trị chấp thuận. Kèm ngưỡng riêng: hợp đồng, giao dịch vay, bán tài sản có giá trị lớn hơn 10% tổng giá trị tài sản với cổ đông sở hữu từ 51% cổ phần có quyền biểu quyết trở lên cũng phải được Đại hội đồng cổ đông chấp thuận.",
           ref: "slide 45, 46, 57, 58, 62–65 · Luật Doanh nghiệp 2020 · Thông tư 116/2020/TT-BTC"
         },
         {
@@ -228,7 +228,7 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd6-2",
           keyword: "Niêm yết cổ phiếu: đôi 30 tỷ – 30 tỷ, sinh lời 5%, 2 năm có lãi",
-          tip: "Điều kiện niêm yết: vốn điều lệ đã góp từ 30 tỷ đồng trở lên và giá trị vốn hóa tối thiểu 30 tỷ đồng (phải đạt đồng thời cả đôi); tỷ lệ sinh lời trên vốn chủ sở hữu (ROE) năm liền trước tối thiểu 5%; 2 năm liền trước có lãi; tối thiểu 15% cổ phiếu do ít nhất 100 cổ đông không phải cổ đông lớn nắm giữ (vốn từ 1.000 tỷ đồng thì 10%).",
+          tip: "Điều kiện niêm yết: vốn điều lệ đã góp từ 30 tỷ đồng trở lên và giá trị vốn hóa tối thiểu 30 tỷ đồng (phải đạt đồng thời cả đôi); tỷ lệ sinh lời trên vốn chủ sở hữu (ROE) năm liền trước tối thiểu 5%; 2 năm liền trước có lãi; tối thiểu 15% cổ phiếu do ít nhất 100 cổ đông không phải cổ đông lớn nắm giữ (vốn từ 1.000 tỷ đồng thì 10%). Tổ chức đăng ký niêm yết còn phải được Đại hội đồng cổ đông thông qua niêm yết và đã giao dịch tối thiểu 2 năm, trừ tổ chức đã chào bán cổ phiếu ra công chúng hoặc doanh nghiệp cổ phần hóa.",
           ref: "slide 15, 16 · điểm a, b, c, d khoản 1 Điều 109 Nghị định 155/2020/NĐ-CP"
         },
         {
@@ -241,13 +241,13 @@ window.TIPS_DATA["luat-ck"] = {
           id: "tip-cd6-4",
           keyword: "Hủy niêm yết bắt buộc: 1 năm ngừng kinh doanh – 12 tháng không giao dịch – 3 năm lỗ",
           tip: "Ba mốc thời gian hay ra đề: ngừng hoặc bị ngừng hoạt động sản xuất, kinh doanh chính từ 1 năm; cổ phiếu không có giao dịch trong 12 tháng; kết quả kinh doanh thua lỗ 3 năm liên tục hoặc vốn chủ sở hữu âm — đều bị hủy niêm yết bắt buộc.",
-          ref: "Nghị định 155/2020/NĐ-CP (điểm b, d, e khoản 1 Điều 120) · Điều 12 Luật Chứng khoán 2019"
+          ref: "slide 17 · điểm b, d, e khoản 1 Điều 120 Nghị định 155/2020/NĐ-CP · Điều 12 Luật Chứng khoán 2019"
         },
         {
           id: "tip-cd6-5",
           keyword: "Hủy niêm yết tự nguyện sau 2 năm; niêm yết lại sau 2 năm trên hệ thống giao dịch cho chứng khoán chưa niêm yết",
           tip: "Chỉ được hủy niêm yết tự nguyện sau tối thiểu 2 năm kể từ ngày được chấp thuận niêm yết, và phải được Đại hội đồng cổ đông thông qua (trên 50% số phiếu biểu quyết của cổ đông không phải cổ đông lớn). Cổ phiếu bị hủy niêm yết chỉ đăng ký niêm yết lại sau khi giao dịch tối thiểu 2 năm trên hệ thống giao dịch cho chứng khoán chưa niêm yết (Upcom).",
-          ref: "Nghị định 155/2020/NĐ-CP (khoản 1 Điều 121; khoản 1 Điều 122) · Điều 12 Luật Chứng khoán 2019"
+          ref: "slide 17 · khoản 1 Điều 121; khoản 1 Điều 122 Nghị định 155/2020/NĐ-CP · Điều 12 Luật Chứng khoán 2019"
         },
         {
           id: "tip-cd6-6",
@@ -294,7 +294,7 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd7-6",
           keyword: "Quỹ hỗ trợ thanh toán đóng góp lũy kế tối đa 15–20 tỷ đồng",
-          tip: "Trước đối tác bù trừ trung tâm, quỹ hỗ trợ thanh toán do thành viên lưu ký đóng góp: mức cố định ban đầu 120 triệu đồng, hằng năm 0,01% giá trị giao dịch được thanh toán (tối đa 2,5 tỷ đồng/năm), lũy kế tối đa 15 tỷ đồng với thành viên lưu ký là ngân hàng, 20 tỷ đồng với thành viên khác.",
+          tip: "Trước đối tác bù trừ trung tâm, quỹ hỗ trợ thanh toán do thành viên lưu ký đóng góp: mức cố định ban đầu 120 triệu đồng; hằng năm 0,01% tổng giá trị giao dịch được thanh toán (không tính tự doanh), tối đa 2,5 tỷ đồng/năm; mức lũy kế tối đa 15 tỷ đồng với thành viên lưu ký là ngân hàng hoặc công ty chứng khoán chỉ có nghiệp vụ môi giới, 20 tỷ đồng với công ty chứng khoán có nghiệp vụ môi giới và tự doanh.",
           ref: "slide 32–34 (bản rà soát Thông tư 145) · Điều 35 Thông tư 119/2020/TT-BTC"
         }
       ]
@@ -348,7 +348,7 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd9-1",
           keyword: "Giám sát thị trường ba cấp từ năm 2021",
-          tip: "Ủy ban Chứng khoán Nhà nước giám sát toàn thị trường; Sở giao dịch chứng khoán giám sát hoạt động giao dịch; Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam giám sát đăng ký, lưu ký, bù trừ, thanh toán và tỷ lệ sở hữu nước ngoài. Trước năm 2021 chỉ có hai cấp.",
+          tip: "Trước năm 2021: giám sát hai cấp (Ủy ban Chứng khoán Nhà nước; Sở giao dịch chứng khoán và Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam), theo chế độ hậu kiểm. Từ Luật Chứng khoán 2019: giám sát ba cấp — (1) Ủy ban Chứng khoán Nhà nước; (2) Sở giao dịch chứng khoán và Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam; (3) công ty chứng khoán.",
           ref: "slide 19, 20 (bản 05.2026) · Điều 9, Điều 46, Điều 55, Điều 89, Điều 116 Luật Chứng khoán 2019"
         },
         {
@@ -366,7 +366,7 @@ window.TIPS_DATA["luat-ck"] = {
         {
           id: "tip-cd9-4",
           keyword: "Bốn tội danh Điều 209–212 Bộ luật Hình sự",
-          tip: "Tội thao túng thị trường chứng khoán (Điều 209); tội công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán (Điều 210); tội lợi dụng thông tin nội bộ để giao dịch chứng khoán (Điều 211); tội lạm dụng vị trí, quyền hạn để giao dịch chứng khoán (Điều 212). Pháp nhân thương mại phạt tiền tối đa 10 tỷ đồng; tù có thời hạn tối đa 7 năm (riêng Điều 209 là 5 năm).",
+          tip: "Tội thao túng thị trường chứng khoán (Điều 209); tội công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán (Điều 210); tội lợi dụng thông tin nội bộ để giao dịch chứng khoán (Điều 211); tội lạm dụng vị trí, quyền hạn để giao dịch chứng khoán (Điều 212). Cá nhân tù có thời hạn tối đa 7 năm (riêng Điều 209 là 5 năm); pháp nhân thương mại phạt tiền tối đa 10 tỷ đồng (Điều 210, Điều 211), riêng Điều 209 tối đa 5 tỷ đồng.",
           ref: "slide 17–21 (bản 2022) · Điều 209, Điều 210, Điều 211, Điều 212; Điều 27 Bộ luật Hình sự 2015"
         },
         {
@@ -435,7 +435,7 @@ window.TIPS_DATA["luat-ck"] = {
     { id: "num-6", value: "1 năm", label: "Không đăng ký lưu ký, không niêm yết hoặc đăng ký giao dịch trong 1 năm thì bị hủy tư cách công ty đại chúng", ref: "CD2 · điểm d khoản 1 Điều 38 Luật Chứng khoán 2019" },
     { id: "num-7", value: "2 năm liên tục", label: "Không công bố báo cáo tài chính năm đã kiểm toán (hoặc nghị quyết Đại hội đồng cổ đông thường niên) thì bị hủy tư cách công ty đại chúng", ref: "CD2 · điểm b, c khoản 1 Điều 38 Luật Chứng khoán 2019" },
     { id: "num-8", value: "20%", label: "Mô hình 2: tối thiểu 20% thành viên Hội đồng quản trị là thành viên độc lập, thay Ban kiểm soát bằng Ủy ban kiểm toán", ref: "CD2 · khoản 1 Điều 137 Luật Doanh nghiệp 2020 · Thông tư 116/2020/TT-BTC" },
-    { id: "num-9", value: "35% tổng tài sản", label: "Ngưỡng giao dịch với người có liên quan do Hội đồng quản trị thông qua; giao dịch trên 10% tổng tài sản với cổ đông từ 51% thuộc Đại hội đồng cổ đông", ref: "CD2 · Luật Doanh nghiệp 2020 · Thông tư 116/2020/TT-BTC" },
+    { id: "num-9", value: "35% tổng tài sản", label: "Giao dịch từ 35% tổng giá trị tài sản trở lên với thành viên Hội đồng quản trị, Ban kiểm soát, Giám đốc, Tổng giám đốc, người quản lý khác, cổ đông trên 10% và người có liên quan: Đại hội đồng cổ đông chấp thuận; dưới 35% do Hội đồng quản trị chấp thuận", ref: "CD2 · Luật Doanh nghiệp 2020 · Thông tư 116/2020/TT-BTC" },
     { id: "num-10", value: "25 – 50 – 165 – 10 tỷ đồng", label: "Vốn điều lệ tối thiểu của công ty chứng khoán: môi giới, tự doanh, bảo lãnh phát hành, tư vấn đầu tư; nhiều nghiệp vụ thì cộng dồn", ref: "CD3 · khoản 1 Điều 74 Luật Chứng khoán 2019 · Điều 175 Nghị định 155/2020/NĐ-CP" },
     { id: "num-11", value: "180%", label: "Tỷ lệ vốn khả dụng tối thiểu của công ty chứng khoán; cảnh báo từ 150%, kiểm soát từ 120%, kiểm soát đặc biệt dưới 120%", ref: "CD3 · Điều 92 Luật Chứng khoán 2019 · Thông tư 91/2020/TT-BTC" },
     { id: "num-12", value: "100% vốn chủ và 15 lần vốn điều lệ", label: "Tổng giá trị hợp đồng bảo lãnh phát hành không vượt quá 100% vốn chủ sở hữu và 15 lần vốn điều lệ", ref: "CD3 · khoản 3 Điều 72 Luật Chứng khoán 2019" },
