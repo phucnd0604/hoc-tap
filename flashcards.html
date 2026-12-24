@@ -156,19 +156,14 @@
     transform-style:preserve-3d; will-change:transform;
   }
   .card.flipped{transform:rotateY(180deg)}
-  /* Bóng gấp: phủ lên mặt giấy, tối dần về phía nếp giữa; bề rộng chạy theo góc xoay (WAAPI). */
+  /* Lớp phủ tối đều mặt thẻ khi xoay; độ đậm chạy theo |sin(góc)| (WAAPI). */
   .shade{
     position:absolute; inset:0; border-radius:var(--radius); overflow:hidden;
-    pointer-events:none; opacity:0;
+    pointer-events:none; opacity:0; background:rgba(42,38,32,.3);
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
   }
   .sh-front{transform:rotateY(0deg) translateZ(1px)}
   .sh-back{transform:rotateY(180deg) translateZ(1px)}
-  .fold{
-    position:absolute; top:0; bottom:0; left:50%; width:50%;
-    transform-origin:left center; transform:scaleX(0);
-    background:linear-gradient(to right, rgba(42,38,32,.55), rgba(42,38,32,.18) 45%, rgba(42,38,32,0) 85%);
-  }
   .face{
     position:absolute; inset:0; padding:clamp(24px,3.8vw,40px);
     background:var(--card); border-radius:var(--radius); border:1px solid var(--line);
@@ -308,8 +303,8 @@
       <div class="card" id="card">
         <div class="face front" id="front"></div>
         <div class="face back" id="back"></div>
-        <div class="shade sh-front" aria-hidden="true"><span class="fold"></span></div>
-        <div class="shade sh-back" aria-hidden="true"><span class="fold"></span></div>
+        <div class="shade sh-front" aria-hidden="true"></div>
+        <div class="shade sh-back" aria-hidden="true"></div>
       </div>
       <div class="edge-shadow" id="edgeShadow" aria-hidden="true"></div>
     </div>
@@ -385,45 +380,27 @@ function yAngle(el){
     return a;
   } catch(e){ return 0; }
 }
-function foldScale(el){
-  const tr = getComputedStyle(el).transform;
-  if (!tr || tr === 'none') return 0;
-  try { return new DOMMatrixReadOnly(tr).m11; } catch(e){ return 0; }
-}
-// Bóng gấp: độ đậm + bề rộng theo |sin(góc xoay)| — như StPageFlip (100-progress)*2.5*W
+// Lớp phủ tối đều: độ đậm theo |sin(góc xoay)|
 function shadeLevel(angle){ return Math.abs(Math.sin(angle * Math.PI / 180)); }
 function shadeAnimate(shade, angles, dur, easings){
   if (!shade) return;
-  const fold = shade.querySelector('.fold');
-  const keys = angles.map(function(a){ const s = shadeLevel(a); return { o: 0.8 * s, s: s }; });
-  keys[0].o = parseFloat(getComputedStyle(shade).opacity) || 0;   // nối tiếp mượt khi đang lật dở
-  if (fold) keys[0].s = foldScale(fold);
-  const kfO = keys.map(function(k, i){ const kf = { opacity: k.o }; if (i < keys.length - 1) kf.easing = easings[i]; return kf; });
+  const keys = angles.map(function(a){ return 0.8 * shadeLevel(a); });
+  keys[0] = parseFloat(getComputedStyle(shade).opacity) || 0;   // nối tiếp mượt khi đang lật dở
+  const kfO = keys.map(function(k, i){ const kf = { opacity: k }; if (i < keys.length - 1) kf.easing = easings[i]; return kf; });
   shade.animate(kfO, { duration: dur });
-  if (fold){
-    const kfS = keys.map(function(k, i){ const kf = { transform: 'scaleX(' + k.s + ')' }; if (i < keys.length - 1) kf.easing = easings[i]; return kf; });
-    fold.animate(kfS, { duration: dur });
-  }
+  shade.style.opacity = '';
 }
 function clearShades(){
   [els.shF, els.shB].forEach(function(shade){
     if (!shade) return;
     shade.getAnimations().forEach(function(a){ a.cancel(); });
     shade.style.opacity = '';
-    const fold = shade.querySelector('.fold');
-    if (fold){
-      fold.getAnimations().forEach(function(a){ a.cancel(); });
-      fold.style.transform = '';
-    }
   });
 }
-// Đặt bóng gấp theo góc xoay hiện tại (dùng khi kéo thẻ, không chạy animation)
+// Đặt lớp tối theo góc xoay hiện tại (dùng khi kéo thẻ, không chạy animation)
 function applyShade(shade, angle){
   if (!shade) return;
-  const s = shadeLevel(angle);
-  shade.style.opacity = String(0.8 * s);
-  const fold = shade.querySelector('.fold');
-  if (fold) fold.style.transform = 'scaleX(' + s + ')';
+  shade.style.opacity = String(0.8 * shadeLevel(angle));
 }
 
 const Anim = {

@@ -223,12 +223,11 @@ async function pageSuite() {
     await wait(80);
     ok('flip returns front', !card.classList.contains('flipped'));
 
-    // lật thật: animation 3D + bóng gấp bám nếp giữa (chế độ 1 page của StPageFlip)
+    // lật thật: animation 3D + lớp phủ tối đều theo góc xoay, không có dải bóng gấp giữa thẻ
     const shadeFront = card.querySelector('.sh-front');
     const shadeBack = card.querySelector('.sh-back');
-    const foldEl = shadeFront && shadeFront.querySelector('.fold');
-    ok('flip has fold shade layers', !!shadeFront && !!shadeBack && !!foldEl && !!shadeBack.querySelector('.fold'),
-      'front=' + !!shadeFront + ' back=' + !!shadeBack);
+    ok('flip has shade layers and no center fold', !!shadeFront && !!shadeBack && !card.querySelector('.fold'),
+      'front=' + !!shadeFront + ' back=' + !!shadeBack + ' fold=' + !!card.querySelector('.fold'));
     resetFlipInstant();
     document.getElementById('flip').click();
     await wait(200);
@@ -238,13 +237,11 @@ async function pageSuite() {
       try { var m = new DOMMatrixReadOnly(tr); angle = Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI); } catch(e){ angle = -1; }
       var oF = shadeFront ? parseFloat(getComputedStyle(shadeFront).opacity) || 0 : 0;
       var oB = shadeBack ? parseFloat(getComputedStyle(shadeBack).opacity) || 0 : 0;
-      var fw = foldEl ? foldEl.getBoundingClientRect().width : 0;
-      var cw = card.getBoundingClientRect().width || 1;
-      return { angle: Math.round(angle), oF: +oF.toFixed(2), oB: +oB.toFixed(2), foldRatio: +(fw / (cw * 0.5)).toFixed(2),
+      return { angle: Math.round(angle), oF: +oF.toFixed(2), oB: +oB.toFixed(2),
         anims: document.getAnimations ? document.getAnimations().length : 0 };
     })();
-    ok('flip animates 3D with fold shade following the turn',
-      midFlip.anims > 0 && midFlip.angle > 5 && midFlip.angle < 179 && Math.max(midFlip.oF, midFlip.oB) > 0.05 && midFlip.foldRatio > 0.05,
+    ok('flip animates 3D with shade following the turn',
+      midFlip.anims > 0 && midFlip.angle > 5 && midFlip.angle < 179 && Math.max(midFlip.oF, midFlip.oB) > 0.05,
       JSON.stringify(midFlip));
     await wait(650);
     const endFlip = (function(){
