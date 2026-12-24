@@ -223,6 +223,41 @@ async function pageSuite() {
     await wait(80);
     ok('flip returns front', !card.classList.contains('flipped'));
 
+    // lật thật: animation 3D + lớp phủ tối đều theo góc xoay, không có dải bóng gấp giữa thẻ
+    const shadeFront = card.querySelector('.sh-front');
+    const shadeBack = card.querySelector('.sh-back');
+    ok('flip has shade layers and no center fold', !!shadeFront && !!shadeBack && !card.querySelector('.fold'),
+      'front=' + !!shadeFront + ' back=' + !!shadeBack + ' fold=' + !!card.querySelector('.fold'));
+    resetFlipInstant();
+    document.getElementById('flip').click();
+    await wait(200);
+    const midFlip = (function(){
+      var tr = getComputedStyle(card).transform;
+      var angle = 0;
+      try { var m = new DOMMatrixReadOnly(tr); angle = Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI); } catch(e){ angle = -1; }
+      var oF = shadeFront ? parseFloat(getComputedStyle(shadeFront).opacity) || 0 : 0;
+      var oB = shadeBack ? parseFloat(getComputedStyle(shadeBack).opacity) || 0 : 0;
+      return { angle: Math.round(angle), oF: +oF.toFixed(2), oB: +oB.toFixed(2),
+        anims: document.getAnimations ? document.getAnimations().length : 0 };
+    })();
+    ok('flip animates 3D with shade following the turn',
+      midFlip.anims > 0 && midFlip.angle > 5 && midFlip.angle < 179 && Math.max(midFlip.oF, midFlip.oB) > 0.05,
+      JSON.stringify(midFlip));
+    await wait(650);
+    const endFlip = (function(){
+      var oF = shadeFront ? parseFloat(getComputedStyle(shadeFront).opacity) || 0 : 0;
+      var oB = shadeBack ? parseFloat(getComputedStyle(shadeBack).opacity) || 0 : 0;
+      return { flipped: card.classList.contains('flipped'), oF: oF, oB: oB };
+    })();
+    ok('flip shade fades out at rest', endFlip.flipped && endFlip.oF < 0.01 && endFlip.oB < 0.01, JSON.stringify(endFlip));
+    document.getElementById('flip').click();
+    await wait(650);
+    const backAngle = (function(){
+      var tr = getComputedStyle(card).transform;
+      try { var m = new DOMMatrixReadOnly(tr); return Math.abs(Math.atan2(m.m13, m.m11) * 180 / Math.PI); } catch(e){ return 0; }
+    })();
+    ok('flip back settles to front', !card.classList.contains('flipped') && backAngle < 1, 'angle=' + Math.round(backAngle));
+
     const key = 'fc:' + state.id + ':progress:v1';
     const c0 = state.deck[state.idx];
     document.getElementById('mark').click();
@@ -1047,6 +1082,19 @@ try {
       if (!turnOk) failed++;
       await evalExpr('(function(){ if (typeof settle === "function") settle(); resetUnder(); return true; })()');
       await sleep(80);
+      // QA lật thẻ: chụp giữa chừng lúc mặt trước gập và lúc mặt sau vừa hiện
+      const flipAnims = await evalExpr('(function(){ document.getElementById("flip").click(); var a = document.getAnimations(); a.forEach(function(x){ x.pause(); x.currentTime = 170; }); return a.length; })()');
+      await sleep(60);
+      await shot('12-flip-turn-' + w + 'x' + h + '.png');
+      await evalExpr('(function(){ document.getAnimations().forEach(function(x){ x.currentTime = 420; }); return true; })()');
+      await sleep(60);
+      await shot('13-flip-back-' + w + 'x' + h + '.png');
+      await evalExpr('(function(){ document.getAnimations().forEach(function(x){ x.finish(); }); return true; })()');
+      await sleep(120);
+      await evalExpr('(function(){ document.getElementById("flip").click(); return true; })()');
+      await sleep(750);
+      log((flipAnims > 0 ? '  [PASS] ' : '  [FAIL] ') + 'flip QA frames at ' + w + 'x' + h + ' - anims=' + flipAnims);
+      if (!(flipAnims > 0)) failed++;
     }
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await sleep(200);

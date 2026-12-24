@@ -12,7 +12,8 @@
   /* =====================================================================
      BỘ ANIMATION DÙNG CHUNG (ANIMATION KIT)
      Mọi thẻ, mọi môn dùng chung — không sửa khi thêm môn mới.
-       - Lật thẻ 3D : .card.flipped (rotateY 180deg)
+       - Lật thẻ 3D : .card.flipped (rotateY 180deg) + WAAPI Anim.flip(); bóng gấp .shade/.fold
+         bám nếp giữa, độ đậm & bề rộng theo |sin(góc)| như StPageFlip (chế độ 1 page).
        - Vuốt ra     : Anim.out()
        - Thẻ vào     : Anim.enter()
        - Bật lại     : Anim.back()
@@ -131,7 +132,7 @@
 
   /* ---------- Sân khấu thẻ ---------- */
   main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 18px 4px; width:100%; overflow:hidden}
-  .stage{position:relative; width:min(640px,100%); flex:1 1 auto; min-height:0; max-height:680px; perspective:1500px}
+  .stage{position:relative; width:min(640px,100%); flex:1 1 auto; min-height:0; max-height:680px; perspective:1800px}
   .under{
     position:absolute; inset:0; border-radius:var(--radius); background:var(--card);
     border:1px solid var(--line); box-shadow:0 8px 20px rgba(42,38,32,.05);
@@ -152,11 +153,17 @@
   .edge-shadow.right{right:-3px}
   .card{
     position:absolute; inset:0; border-radius:var(--radius);
-    transform-style:preserve-3d; transition:transform .52s var(--ease-flip);
-    will-change:transform;
+    transform-style:preserve-3d; will-change:transform;
   }
-  .card.noflip{transition:none}
   .card.flipped{transform:rotateY(180deg)}
+  /* Lớp phủ tối đều mặt thẻ khi xoay; độ đậm chạy theo |sin(góc)| (WAAPI). */
+  .shade{
+    position:absolute; inset:0; border-radius:var(--radius); overflow:hidden;
+    pointer-events:none; opacity:0; background:rgba(42,38,32,.3);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  }
+  .sh-front{transform:rotateY(0deg) translateZ(1px)}
+  .sh-back{transform:rotateY(180deg) translateZ(1px)}
   .face{
     position:absolute; inset:0; padding:clamp(24px,3.8vw,40px);
     background:var(--card); border-radius:var(--radius); border:1px solid var(--line);
@@ -243,6 +250,7 @@
     main{display:block; padding:0 16px; overflow:visible}
     .face.front{overflow:visible}
     .stage{height:auto; perspective:none; width:100%}
+    .shade{display:none !important}
     .swipe{position:static; box-shadow:none}
     .card{position:static; transform:none !important; transition:none}
     .face{position:static; display:block !important; transform:none !important; background:transparent; border:0; border-radius:0; overflow:visible; padding:0 0 14px}
@@ -295,6 +303,8 @@
       <div class="card" id="card">
         <div class="face front" id="front"></div>
         <div class="face back" id="back"></div>
+        <div class="shade sh-front" aria-hidden="true"></div>
+        <div class="shade sh-back" aria-hidden="true"></div>
       </div>
       <div class="edge-shadow" id="edgeShadow" aria-hidden="true"></div>
     </div>
@@ -340,6 +350,10 @@
 <script>
 // ===== BỘ ANIMATION DÙNG CHUNG (JS) =====
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FLIP_MS = 620;
+const FLIP_EASE_IN = 'cubic-bezier(.42,0,.75,.55)';   // 0→90deg: bật lên, tăng tốc tới lúc dựng đứng
+const FLIP_EASE_OUT = 'cubic-bezier(.25,.45,.35,1)';  // 90→180deg: hạ cánh, giảm tốc
+
 function pageTurnOrigin(dir){ return dir > 0 ? 'right center' : 'left center'; }
 function setTurnShadow(dir, progress){
   const shade = els.edgeShadow;
@@ -355,22 +369,68 @@ function clearTurnShadow(){
   shade.classList.remove('left', 'right');
   shade.style.opacity = '0';
 }
+// Góc xoay Y (độ) hiện tại của phần tử có transform 3D
+function yAngle(el){
+  const tr = getComputedStyle(el).transform;
+  if (!tr || tr === 'none') return 0;
+  try {
+    const m = new DOMMatrixReadOnly(tr);
+    let a = Math.atan2(m.m13, m.m11) * 180 / Math.PI;
+    if (a < -90) a += 360;
+    return a;
+  } catch(e){ return 0; }
+}
+// Lớp phủ tối đều: độ đậm theo |sin(góc xoay)|
+function shadeLevel(angle){ return Math.abs(Math.sin(angle * Math.PI / 180)); }
+function shadeAnimate(shade, angles, dur, easings){
+  if (!shade) return;
+  const keys = angles.map(function(a){ return 0.8 * shadeLevel(a); });
+  keys[0] = parseFloat(getComputedStyle(shade).opacity) || 0;   // nối tiếp mượt khi đang lật dở
+  const kfO = keys.map(function(k, i){ const kf = { opacity: k }; if (i < keys.length - 1) kf.easing = easings[i]; return kf; });
+  shade.animate(kfO, { duration: dur });
+  shade.style.opacity = '';
+}
+function clearShades(){
+  [els.shF, els.shB].forEach(function(shade){
+    if (!shade) return;
+    shade.getAnimations().forEach(function(a){ a.cancel(); });
+    shade.style.opacity = '';
+  });
+}
+// Đặt lớp tối theo góc xoay hiện tại (dùng khi kéo thẻ, không chạy animation)
+function applyShade(shade, angle){
+  if (!shade) return;
+  shade.style.opacity = String(0.8 * shadeLevel(angle));
+}
+
 const Anim = {
+  flipAnim: null,
   flip(cardEl, toBack){
-    if (REDUCED){
-      cardEl.classList.add('noflip');
-      cardEl.classList.toggle('flipped', toBack);
-      void cardEl.offsetWidth;
-      cardEl.classList.remove('noflip');
-      return;
-    }
+    const from = yAngle(cardEl);   // phải đọc trước khi toggle class, kẻo keyframe thành [180,180,180]
     cardEl.classList.toggle('flipped', toBack);
+    if (REDUCED) return;
+    const to = toBack ? 180 : 0;
+    const angles = [from, (from + to) / 2, to];
+    if (this.flipAnim){ this.flipAnim.cancel(); this.flipAnim = null; }
+    clearShades();
+    this.flipAnim = cardEl.animate([
+      { transform: 'rotateY(' + angles[0] + 'deg) translateZ(0px)', easing: FLIP_EASE_IN },
+      { transform: 'rotateY(' + angles[1] + 'deg) translateZ(26px)', easing: FLIP_EASE_OUT },
+      { transform: 'rotateY(' + angles[2] + 'deg) translateZ(0px)' }
+    ], { duration: FLIP_MS });
+    shadeAnimate(els.shF, angles, FLIP_MS, [FLIP_EASE_IN, FLIP_EASE_OUT]);
+    shadeAnimate(els.shB, angles, FLIP_MS, [FLIP_EASE_IN, FLIP_EASE_OUT]);
+  },
+  reset(){
+    if (this.flipAnim){ this.flipAnim.cancel(); this.flipAnim = null; }
+    clearShades();
   },
   out(el, dir){
     if (REDUCED) return Promise.resolve();
     const from = el.style.transform || 'none';
     el.style.transformOrigin = pageTurnOrigin(dir);
     setTurnShadow(dir, 0.9);
+    shadeAnimate(state.flipped ? els.shB : els.shF, [0, 78, 78], 320, ['cubic-bezier(.35,0,.75,1)', 'linear']);
     return el.animate([
       { transform: from, opacity: 1 },
       { transform: 'translateX(' + (dir * 24) + 'px) rotateY(' + (dir * 78) + 'deg)', opacity: .92 }
@@ -412,6 +472,8 @@ const els = { card:$('card'), swipe:$('swipe'), front:$('front'), back:$('back')
   posWrap:$('posWrap'), posBtn:$('posBtn'), posList:$('posList'),
   prev:$('prev'), flip:$('flip'), next:$('next'), mark:$('mark'),
   modeWrap:$('modeWrap'), modeToggle:$('modeToggle'), modeLabel:$('modeLabel'), flipWrap:$('flipWrap'), hint:$('hint') };
+els.shF = els.card.querySelector('.sh-front');
+els.shB = els.card.querySelector('.sh-back');
 
 let menuIndex = 0;
 let posIndex = 0;
@@ -519,10 +581,9 @@ function updateMeta(){
 }
 
 function resetFlipInstant(){
-  els.card.classList.add('noflip');
+  Anim.reset();
   els.card.classList.remove('flipped');
   void els.card.offsetWidth;
-  els.card.classList.remove('noflip');
 }
 
 function frontMarkup(c, on){
@@ -570,6 +631,7 @@ function settle(){
   els.swipe.style.transform = '';
   els.swipe.style.transformOrigin = '';
   clearTurnShadow();
+  clearShades();
 }
 
 function commitNav(dir){
@@ -612,6 +674,7 @@ function setDragVisual(dx){
   els.swipe.style.transformOrigin = pageTurnOrigin(dir);
   els.swipe.style.transform = 'translateX(' + (dx * 0.12) + 'px) rotateY(' + angle + 'deg)';
   setTurnShadow(dir, Math.abs(ratio) * 0.9);
+  applyShade(state.flipped ? els.shB : els.shF, angle);
   renderUnder(dir);
   const p = Math.min(1, Math.abs(dx) / 220);
   els.under.style.transform = 'translateY(' + (16 - 9 * p) + 'px) scale(' + (0.955 + 0.04 * p) + ')';
